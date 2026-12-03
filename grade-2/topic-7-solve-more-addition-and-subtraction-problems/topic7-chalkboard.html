@@ -65,20 +65,29 @@ footer{text-align:right;padding:0 clamp(14px,3vw,36px) 12px;color:var(--dim);fon
 canvas.draw{position:absolute;inset:0;pointer-events:none;z-index:5;touch-action:none}
 body.pen canvas.draw{pointer-events:auto;cursor:crosshair}
 /* pen toolbar */
-#penBtn{position:fixed;left:8px;top:40%;z-index:20;width:48px;height:48px;border-radius:50%;background:var(--yel);color:#222;border:none;font-size:24px;cursor:pointer;box-shadow:0 3px 10px #0007}
-#tools{position:fixed;left:8px;top:calc(40% + 56px);z-index:20;display:none;flex-direction:column;gap:6px;background:#2b1d10ee;border:2px solid var(--wood);border-radius:14px;padding:8px;max-height:55vh;overflow-y:auto}
+#penBtn{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:10000;width:40px;height:56px;border-radius:12px 0 0 12px;background:#6b5a48;color:#222;border:2px solid var(--wood);border-right:0;font-size:20px;cursor:pointer;box-shadow:0 3px 10px #0007;padding:0}
+body.pen #penBtn{background:var(--yel)}
+body:has(#tools.open) #penBtn{display:none}
+#tools{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:10000;display:none;flex-direction:column;align-items:center;gap:4px;width:48px;padding:6px 3px;background:#2b1d10f2;border:2px solid var(--wood);border-right:0;border-radius:12px 0 0 12px;max-height:calc(100vh - 16px);overflow-y:auto;scrollbar-width:none;box-shadow:0 6px 18px #0008}
 #tools.open{display:flex}
-#tools button{width:40px;height:40px;border-radius:10px;border:2px solid transparent;background:#ffffff14;color:var(--chalk);font:inherit;font-size:16px;cursor:pointer}
-#tools button.on{border-color:var(--yel)}
-#tools .c{border-radius:50%}
-#tools hr{width:100%;border:0;border-top:1px solid #ffffff33;margin:2px 0}
-@media(max-width:600px){body{font-size:18px}.pic{font-size:40px}#penBtn{top:auto;bottom:14px}#tools{top:auto;bottom:70px}}
+#tools button{flex:none;width:38px;height:34px;border-radius:9px;border:2px solid transparent;background:#ffffff14;color:var(--chalk);font:inherit;font-size:16px;line-height:1;cursor:pointer;padding:0}
+#tools button.on{border-color:var(--yel);background:#ffffff2a}
+#tools #hideTools{height:28px;font-size:18px;background:transparent;color:var(--dim)}
+#tools #penOn{font-size:15px}
+#tools .c{width:26px;height:26px;border-radius:50%;border-color:#0004}
+#tools .c.on{border-color:var(--yel);box-shadow:0 0 0 2px #2b1d10,0 0 0 4px var(--yel)}
+#tools .w{height:28px}
+#tools .w i{display:block;width:22px;margin:auto;background:currentColor;border-radius:9px}
+#tools .w.on i{background:var(--yel)}
+#tools hr{flex:none;width:80%;border:0;border-top:1px solid #ffffff33;margin:2px 0}
+@media(max-width:600px){body{font-size:18px}.pic{font-size:40px}}
 @media(prefers-reduced-motion:reduce){input.ans.no{animation:none}}
 </style>
 </head>
 <body data-grade="2">
-<button id="penBtn" aria-label="Open pen tools" title="Pen tools">✏️</button>
+<button id="penBtn" aria-label="Show pen tools" title="Show pen tools">✏️</button>
 <div id="tools" aria-label="Pen tools">
+  <button id="hideTools" title="Hide the tools (the pen keeps writing)" aria-label="Hide the tools">»</button>
   <button id="penOn" title="Pen on / off">On</button>
   <hr>
   <button class="c on" data-c="#f4f1e8" style="background:#f4f1e8" title="White chalk"></button>
@@ -88,9 +97,10 @@ body.pen canvas.draw{pointer-events:auto;cursor:crosshair}
   <button class="c" data-c="#9be89b" style="background:#9be89b" title="Green chalk"></button>
   <button class="c" data-c="#ff8a80" style="background:#ff8a80" title="Red chalk"></button>
   <hr>
-  <button class="w on" data-w="4" title="Thin">S</button>
-  <button class="w" data-w="8" title="Medium">M</button>
-  <button class="w" data-w="14" title="Thick">L</button>
+  <button class="w" data-w="2" title="Extra thin" aria-label="Extra thin"><i style="height:2px"></i></button>
+  <button class="w on" data-w="4" title="Thin" aria-label="Thin"><i style="height:4px"></i></button>
+  <button class="w" data-w="8" title="Medium" aria-label="Medium"><i style="height:8px"></i></button>
+  <button class="w" data-w="14" title="Thick" aria-label="Thick"><i style="height:14px"></i></button>
   <hr>
   <button id="eraser" title="Eraser">⌫</button>
   <button id="undo" title="Undo">↶</button>
@@ -231,7 +241,8 @@ $$("canvas.draw").forEach(c=>{
 const active=()=>$(".panel:not([hidden]) canvas.draw");
 const penOn=$("#penOn");
 function setPen(on){document.body.classList.toggle("pen",on);penOn.textContent=on?"On":"Off";penOn.classList.toggle("on",on)}
-$("#penBtn").onclick=()=>{const t=$("#tools"),o=!t.classList.contains("open");t.classList.toggle("open",o);setPen(o);sizeAll()};
+$("#penBtn").onclick=()=>{$("#tools").classList.add("open");setPen(true);sizeAll()};
+$("#hideTools").onclick=()=>$("#tools").classList.remove("open");
 penOn.onclick=()=>setPen(!document.body.classList.contains("pen"));
 $$("#tools .c").forEach(b=>b.onclick=()=>{color=b.dataset.c;erase=false;$("#eraser").classList.remove("on");$$("#tools .c").forEach(x=>x.classList.toggle("on",x===b));setPen(true)});
 $$("#tools .w").forEach(b=>b.onclick=()=>{width=+b.dataset.w;$$("#tools .w").forEach(x=>x.classList.toggle("on",x===b))});
