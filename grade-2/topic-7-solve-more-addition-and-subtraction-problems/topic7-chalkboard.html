@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 7 Chalkboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="../../shared/theme.css">
+<script src="../../shared/theme.js" defer></script>
+<style>
+/* VOICE: playful classroom, Grade 2 friendly
+   IDEA: a real school chalkboard in a wooden frame with a chalk tray
+   PICTURE: the board itself, problems chalked on it
+   COLOUR and TYPE: board green-black, chalk white, yellow, pink, sky; Cabin Sketch + Patrick Hand
+   LAYOUT: frame full width, tabs as chalk-tray labels, grid of problem cards */
+:root{color-scheme:dark;--board:#1f3a2e;--board2:#183026;--chalk:#f4f1e8;--dim:#c9d3cc;--yel:#ffe27a;--pink:#ff9ec7;--sky:#8fd3ff;--grn:#9be89b;--red:#ff8a80;--wood:#8a5a2b;--wood2:#5e3b1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#3b2a1a;color:var(--chalk);font:20px/1.45 "Patrick Hand","Comic Sans MS",cursive;overflow-x:clip}
+.frame{margin:clamp(6px,2vw,22px);border:clamp(10px,2vw,20px) solid var(--wood);border-radius:14px;box-shadow:inset 0 0 0 4px var(--wood2),0 10px 30px #0008;background:radial-gradient(ellipse at 30% 20%,#2a4a3b,var(--board) 55%,var(--board2));position:relative}
+header{padding:18px clamp(14px,3vw,36px) 6px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;justify-content:space-between}
+h1{font:700 clamp(30px,5vw,50px)/1.05 "Cabin Sketch",cursive;margin:0;text-wrap:balance}
+.sub{color:var(--dim);font-size:18px}
+.score{font-size:22px;color:var(--yel);white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px clamp(14px,3vw,36px)}
+nav button,.btn{font:inherit;font-size:19px;color:var(--chalk);background:#ffffff12;border:2px dashed #ffffff55;border-radius:12px;padding:8px 16px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--chalk);color:var(--board);border-style:solid}
+.btn.y{border-color:var(--yel);color:var(--yel)}.btn.p{border-color:var(--pink);color:var(--pink)}.btn.s{border-color:var(--sky);color:var(--sky)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.panel{position:relative;padding:10px clamp(14px,3vw,36px) 30px;min-height:70vh}
+.panel[hidden]{display:none}
+.tip{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;border:2px solid #ffffff30;border-radius:14px;padding:10px 16px;margin:6px 0 16px}
+.tip b{color:var(--yel);font-weight:400;font-size:24px}
+.tip span{color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{border:2px solid #ffffff28;border-radius:14px;padding:12px 14px;background:#00000018;position:relative}
+.num{position:absolute;top:-12px;left:12px;background:var(--board);padding:0 8px;color:var(--pink);font-size:18px}
+.eq{font-size:clamp(26px,3.2vw,32px);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 0 4px;white-space:nowrap}
+input.ans{width:80px;font:inherit;font-size:28px;text-align:center;color:var(--yel);background:transparent;border:none;border-bottom:3px dashed var(--chalk);padding:0 4px}
+input.ans.ok{color:var(--grn);border-bottom-color:var(--grn)}
+input.ans.no{color:var(--red);border-bottom-color:var(--red);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{text-align:center;min-height:28px;font-size:19px}
+.fb.ok{color:var(--grn)}.fb.no{color:var(--red)}
+.key{color:var(--yel);opacity:.85;font-size:17px;text-align:center}
+.wp{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start}
+.pic{font-size:52px;line-height:1;padding-top:6px}
+.wp p{margin:4px 0;font-size:21px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;grid-column:1/-1}
+.row label{font-size:20px}
+.bar{grid-column:1/-1;margin-top:8px;display:none}
+.bar.show{display:block}
+.bar .b{display:flex;border:2px solid var(--chalk);height:44px;font-size:22px}
+.bar .b div{display:flex;align-items:center;justify-content:center;border-right:2px solid var(--chalk)}
+.bar .b div:last-child{border-right:0}
+.bar .b+.b{margin-top:6px}
+.q{color:var(--pink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.board-blank{min-height:78vh}
+footer{text-align:right;padding:0 clamp(14px,3vw,36px) 12px;color:var(--dim);font-size:18px}
+.tray{height:16px;margin:0 6%;background:linear-gradient(var(--wood),var(--wood2));border-radius:0 0 8px 8px;position:relative}
+.tray i{position:absolute;top:-6px;height:8px;width:46px;border-radius:4px}
+canvas.draw{position:absolute;inset:0;pointer-events:none;z-index:5;touch-action:none}
+body.pen canvas.draw{pointer-events:auto;cursor:crosshair}
+/* pen toolbar */
+#penBtn{position:fixed;left:8px;top:40%;z-index:20;width:48px;height:48px;border-radius:50%;background:var(--yel);color:#222;border:none;font-size:24px;cursor:pointer;box-shadow:0 3px 10px #0007}
+#tools{position:fixed;left:8px;top:calc(40% + 56px);z-index:20;display:none;flex-direction:column;gap:6px;background:#2b1d10ee;border:2px solid var(--wood);border-radius:14px;padding:8px;max-height:55vh;overflow-y:auto}
+#tools.open{display:flex}
+#tools button{width:40px;height:40px;border-radius:10px;border:2px solid transparent;background:#ffffff14;color:var(--chalk);font:inherit;font-size:16px;cursor:pointer}
+#tools button.on{border-color:var(--yel)}
+#tools .c{border-radius:50%}
+#tools hr{width:100%;border:0;border-top:1px solid #ffffff33;margin:2px 0}
+@media(max-width:600px){body{font-size:18px}.pic{font-size:40px}#penBtn{top:auto;bottom:14px}#tools{top:auto;bottom:70px}}
+@media(prefers-reduced-motion:reduce){input.ans.no{animation:none}}
+</style>
+</head>
+<body data-grade="2">
+<button id="penBtn" aria-label="Open pen tools" title="Pen tools">✏️</button>
+<div id="tools" aria-label="Pen tools">
+  <button id="penOn" title="Pen on / off">On</button>
+  <hr>
+  <button class="c on" data-c="#f4f1e8" style="background:#f4f1e8" title="White chalk"></button>
+  <button class="c" data-c="#ffe27a" style="background:#ffe27a" title="Yellow chalk"></button>
+  <button class="c" data-c="#ff9ec7" style="background:#ff9ec7" title="Pink chalk"></button>
+  <button class="c" data-c="#8fd3ff" style="background:#8fd3ff" title="Blue chalk"></button>
+  <button class="c" data-c="#9be89b" style="background:#9be89b" title="Green chalk"></button>
+  <button class="c" data-c="#ff8a80" style="background:#ff8a80" title="Red chalk"></button>
+  <hr>
+  <button class="w on" data-w="4" title="Thin">S</button>
+  <button class="w" data-w="8" title="Medium">M</button>
+  <button class="w" data-w="14" title="Thick">L</button>
+  <hr>
+  <button id="eraser" title="Eraser">⌫</button>
+  <button id="undo" title="Undo">↶</button>
+  <button id="clear" title="Clear this tab">🗑</button>
+</div>
+
+<div class="frame">
+  <header>
+    <div>
+      <h1>Chalkboard Challenge</h1>
+      <div class="sub">Topic 7 · Lesson 7-2 Mixed Practice &amp; Lesson 7-6 Make True Equations</div>
+    </div>
+    <div class="score" id="score">⭐ 0 / 21</div>
+  </header>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-t="eq">15 Equations</button>
+    <button role="tab" aria-selected="false" data-t="wp">6 Word Problems</button>
+    <button role="tab" aria-selected="false" data-t="blank">Blank Board</button>
+  </nav>
+
+  <section class="panel" id="eq">
+    <canvas class="draw"></canvas>
+    <div class="tip"><b>First step, check the sign! ➕ ➖</b><span>The = sign means both sides have the same value. Find each side, then find the missing number.</span></div>
+    <div class="grid" id="eqGrid"></div>
+    <div class="actions">
+      <button class="btn y" data-check="eq">Check all</button>
+      <button class="btn s" data-show="eq">Show answers (teacher)</button>
+      <button class="btn p" data-reset="eq">Try again</button>
+    </div>
+  </section>
+
+  <section class="panel" id="wp" hidden>
+    <canvas class="draw"></canvas>
+    <div class="tip"><b>First step, check the sign! ➕ ➖</b><span>Read the story. Does it join, take away, or compare? Use a bar diagram and an equation to help.</span></div>
+    <div class="grid" id="wpGrid"></div>
+    <div class="actions">
+      <button class="btn y" data-check="wp">Check all</button>
+      <button class="btn s" data-show="wp">Show answers (teacher)</button>
+      <button class="btn p" data-reset="wp">Try again</button>
+    </div>
+  </section>
+
+  <section class="panel board-blank" id="blank" hidden>
+    <canvas class="draw"></canvas>
+    <div class="sub">Open the pen ✏️ and write anywhere.</div>
+  </section>
+
+  <footer>T.Rana Elsisi</footer>
+  <div class="tray"><i style="left:12%;background:#f4f1e8"></i><i style="left:22%;background:#ffe27a"></i><i style="left:32%;background:#ff9ec7"></i><i style="right:14%;width:70px;height:12px;top:-8px;background:#6b6b6b"></i></div>
+</div>
+
+<script>
+{
+const EQ=[
+ ["9","+","_","=","8","+","7",6],
+ ["16","−","8","=","10","−","_",2],
+ ["_","−","5","=","14","−","6",13],
+ ["12","+","6","=","_","+","9",9],
+ ["30","+","20","=","60","−","_",10],
+ ["25","+","10","=","45","−","_",10],
+ ["18","−","9","=","_","+","4",5],
+ ["40","+","15","=","_","+","30",25],
+ ["47","−","7","=","20","+","_",20],
+ ["_","+","13","=","50","−","7",30],
+ ["34","+","12","=","50","−","_",4],
+ ["63","−","20","=","33","+","_",10],
+ ["28","+","30","=","17","+","_",41],
+ ["75","−","25","=","_","+","26",24],
+ ["8","+","10","+","12","=","_","+","20",10]
+];
+const WP=[
+ {pic:"⭐",t:"Omar has 26 fewer stickers this week than last week. Last week he had 63 stickers. How many stickers does Omar have this week?",u:"stickers",top:[63],bot:["?",26],a:37},
+ {pic:"📿",t:"Sara has 45 beads. Mona has 18 more beads than Sara. How many beads does Mona have?",u:"beads",top:["?"],bot:[45,18],a:63},
+ {pic:"📚",t:"The class library has 52 books. 27 are story books. The rest are science books. How many science books are there?",u:"science books",top:[52],bot:[27,"?"],a:25},
+ {pic:"🐚",t:"Lina had some shells. She found 24 more shells at the beach. Now she has 59 shells. How many shells did Lina have at first?",u:"shells",top:[59],bot:["?",24],a:35},
+ {pic:"📖",t:"Yousef read 38 pages. Ali read 15 fewer pages than Yousef. How many pages did Ali read?",u:"pages",top:[38],bot:["?",15],a:23},
+ {pic:"🚌",t:"There are 34 boys and 28 girls on the school bus. How many children are on the bus?",u:"children",top:["?"],bot:[34,28],a:62}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cell=v=>v==="_"?'<input class="ans" inputmode="numeric" maxlength="3" aria-label="missing number">':`<span>${v}</span>`;
+$("#eqGrid").innerHTML=EQ.map((e,i)=>`<div class="card" data-a="${e[e.length-1]}"><span class="num">${i+1}</span><div class="eq">${e.slice(0,-1).map(cell).join("")}</div><div class="fb"></div><div class="key" hidden>Answer: ${e[e.length-1]}</div></div>`).join("");
+const bar=(arr,w)=>`<div class="b">${arr.map(v=>`<div style="flex:${v==="?"?1:v}" class="${v==="?"?"q":""}">${v}</div>`).join("")}</div>`;
+$("#wpGrid").innerHTML=WP.map((p,i)=>{
+ const known=p.bot.filter(v=>v!=="?").reduce((a,b)=>a+b,0);
+ const topW=p.top[0]==="?"?known+1:p.top[0];
+ const botArr=p.bot.map(v=>v==="?"?Math.max(topW-known,8):v);
+ return `<div class="card wp" data-a="${p.a}"><span class="num">${i+1}</span><div class="pic" aria-hidden="true">${p.pic}</div><p>${p.t}</p>
+ <div class="bar"><div class="b"><div style="flex:1" class="${p.top[0]==="?"?"q":""}">${p.top[0]}</div></div><div class="b">${p.bot.map((v,j)=>`<div style="flex:${botArr[j]}" class="${v==="?"?"q":""}">${v}</div>`).join("")}</div></div>
+ <div class="row"><input class="ans" inputmode="numeric" maxlength="3" aria-label="answer"><label>${p.u}</label><button class="btn s" data-bar>Bar diagram</button></div>
+ <div class="fb" style="grid-column:1/-1"></div><div class="key" hidden style="grid-column:1/-1">Answer: ${p.a} ${p.u}</div></div>`}).join("");
+
+const done=new Set();
+const score=()=>$("#score").textContent=`⭐ ${done.size} / 21`;
+const cheers=["Great job! 🌟","Super! 🎉","You got it! ✨","Excellent! 👏","Wow! 🥳"];
+function check(card,id){
+ const inp=card.querySelector("input.ans"),fb=card.querySelector(".fb"),v=inp.value.trim();
+ if(!v){return}
+ inp.classList.remove("ok","no");void inp.offsetWidth;
+ if(+v===+card.dataset.a){inp.classList.add("ok");fb.className="fb ok";fb.textContent=cheers[Math.floor(Math.random()*cheers.length)];done.add(id)}
+ else{inp.classList.add("no");fb.className="fb no";fb.textContent="Not yet. Check the sign and try again!";done.delete(id)}
+ score();
+}
+const cards=t=>$$(`#${t} .card`);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input.ans")){const c=e.target.closest(".card"),t=c.closest(".panel").id;check(c,t+cards(t).indexOf(c))}});
+document.addEventListener("change",e=>{if(e.target.matches("input.ans")){const c=e.target.closest(".card"),t=c.closest(".panel").id;check(c,t+cards(t).indexOf(c))}});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.check){const t=b.dataset.check;cards(t).forEach((c,i)=>check(c,t+i))}
+ if(b.dataset.show){const t=b.dataset.show,k=$$(`#${t} .key`),h=k[0].hidden;k.forEach(x=>x.hidden=!h);b.textContent=h?"Hide answers":"Show answers (teacher)";sizeAll()}
+ if(b.dataset.reset){const t=b.dataset.reset;cards(t).forEach((c,i)=>{const n=c.querySelector("input.ans");n.value="";n.className="ans";c.querySelector(".fb").textContent="";done.delete(t+i)});score()}
+ if(b.hasAttribute("data-bar")){b.closest(".card").querySelector(".bar").classList.toggle("show");sizeAll()}
+ if(b.dataset.t){$$("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));$$(".panel").forEach(p=>p.hidden=p.id!==b.dataset.t);sizeAll()}
+});
+
+/* pen layer */
+let color="#f4f1e8",width=4,erase=false;
+const hist=new Map();
+function size(c){
+ const p=c.parentElement;if(p.hidden)return;
+ const dpr=window.devicePixelRatio||1,w=p.scrollWidth,h=p.scrollHeight;
+ if(c.width===Math.round(w*dpr)&&c.height===Math.round(h*dpr))return;
+ const tmp=document.createElement("canvas");tmp.width=c.width;tmp.height=c.height;
+ if(c.width&&c.height)tmp.getContext("2d").drawImage(c,0,0);
+ c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);c.style.width=w+"px";c.style.height=h+"px";
+ const x=c.getContext("2d");x.drawImage(tmp,0,0);
+}
+function sizeAll(){requestAnimationFrame(()=>$$("canvas.draw").forEach(size))}
+const ro=new ResizeObserver(sizeAll);$$(".panel").forEach(p=>ro.observe(p));
+window.addEventListener("resize",sizeAll);
+$$("canvas.draw").forEach(c=>{
+ const x=c.getContext("2d");let drawing=false,last=null;hist.set(c,[]);
+ const pos=e=>{const r=c.getBoundingClientRect(),d=c.width/r.width;return[(e.clientX-r.left)*d,(e.clientY-r.top)*d,d]};
+ c.addEventListener("pointerdown",e=>{drawing=true;c.setPointerCapture(e.pointerId);const h=hist.get(c);try{h.push(x.getImageData(0,0,c.width,c.height));if(h.length>15)h.shift()}catch(_){}last=pos(e)});
+ c.addEventListener("pointermove",e=>{if(!drawing)return;const p=pos(e);x.globalCompositeOperation=erase?"destination-out":"source-over";x.strokeStyle=color;x.lineWidth=(erase?width*4:width)*p[2];x.lineCap=x.lineJoin="round";x.globalAlpha=erase?1:.92;x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p});
+ const end=()=>drawing=false;c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);
+});
+const active=()=>$(".panel:not([hidden]) canvas.draw");
+const penOn=$("#penOn");
+function setPen(on){document.body.classList.toggle("pen",on);penOn.textContent=on?"On":"Off";penOn.classList.toggle("on",on)}
+$("#penBtn").onclick=()=>{const t=$("#tools"),o=!t.classList.contains("open");t.classList.toggle("open",o);setPen(o);sizeAll()};
+penOn.onclick=()=>setPen(!document.body.classList.contains("pen"));
+$$("#tools .c").forEach(b=>b.onclick=()=>{color=b.dataset.c;erase=false;$("#eraser").classList.remove("on");$$("#tools .c").forEach(x=>x.classList.toggle("on",x===b));setPen(true)});
+$$("#tools .w").forEach(b=>b.onclick=()=>{width=+b.dataset.w;$$("#tools .w").forEach(x=>x.classList.toggle("on",x===b))});
+$("#eraser").onclick=()=>{erase=!erase;$("#eraser").classList.toggle("on",erase);setPen(true)};
+$("#undo").onclick=()=>{const c=active(),h=hist.get(c);if(h&&h.length){const d=h.pop();if(d.width===c.width&&d.height===c.height)c.getContext("2d").putImageData(d,0,0)}};
+$("#clear").onclick=()=>{const c=active();c.getContext("2d").clearRect(0,0,c.width,c.height);hist.set(c,[])};
+sizeAll();
+}
+</script>
+</body>
+</html>

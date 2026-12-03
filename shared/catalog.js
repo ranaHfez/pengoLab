@@ -435,6 +435,13 @@ window.CATALOG = {
        "kind": "Interactive lesson",
        "href": "grade-2/topic-7-solve-more-addition-and-subtraction-problems/7-6-make-true-equations.html",
        "added": "2026-11-24"
+      },
+      {
+       "lesson": "",
+       "title": "Chalkboard Challenge (7-2 & 7-6)",
+       "kind": "Practice game",
+       "href": "grade-2/topic-7-solve-more-addition-and-subtraction-problems/topic7-chalkboard.html",
+       "added": "2026-12-03"
       }
      ]
     }
