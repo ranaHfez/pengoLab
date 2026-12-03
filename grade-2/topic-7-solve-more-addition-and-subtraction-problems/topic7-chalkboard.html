@@ -32,7 +32,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-of
 .tip{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;border:2px solid #ffffff30;border-radius:14px;padding:10px 16px;margin:6px 0 16px}
 .tip b{color:var(--yel);font-weight:400;font-size:24px}
 .tip span{color:var(--dim)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
 .card{border:2px solid #ffffff28;border-radius:14px;padding:12px 14px;background:#00000018;position:relative}
 .num{position:absolute;top:-12px;left:12px;background:var(--board);padding:0 8px;color:var(--pink);font-size:18px}
 .eq{font-size:clamp(26px,3.2vw,32px);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 0 4px;white-space:nowrap}
@@ -55,6 +55,8 @@ input.ans.no{color:var(--red);border-bottom-color:var(--red);animation:shake .35
 .bar .b div:last-child{border-right:0}
 .bar .b+.b{margin-top:6px}
 .q{color:var(--pink)}
+.work{grid-column:1/-1;min-height:clamp(150px,22vh,240px);margin:10px 0 4px;border:2px dashed #ffffff30;border-radius:12px;position:relative}
+.work::before{content:"✏️ Work space";position:absolute;top:6px;left:10px;font-size:16px;color:var(--dim);opacity:.7}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
 .board-blank{min-height:78vh}
 footer{text-align:right;padding:0 clamp(14px,3vw,36px) 12px;color:var(--dim);font-size:18px}
@@ -98,7 +100,7 @@ body.pen canvas.draw{pointer-events:auto;cursor:crosshair}
 <div class="frame">
   <header>
     <div>
-      <h1>Chalkboard Challenge</h1>
+      <h1>Chalkboard Practice</h1>
       <div class="sub">Topic 7 · Lesson 7-2 Mixed Practice &amp; Lesson 7-6 Make True Equations</div>
     </div>
     <div class="score" id="score">⭐ 0 / 21</div>
@@ -169,7 +171,7 @@ const WP=[
 ];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const cell=v=>v==="_"?'<input class="ans" inputmode="numeric" maxlength="3" aria-label="missing number">':`<span>${v}</span>`;
-$("#eqGrid").innerHTML=EQ.map((e,i)=>`<div class="card" data-a="${e[e.length-1]}"><span class="num">${i+1}</span><div class="eq">${e.slice(0,-1).map(cell).join("")}</div><div class="fb"></div><div class="key" hidden>Answer: ${e[e.length-1]}</div></div>`).join("");
+$("#eqGrid").innerHTML=EQ.map((e,i)=>`<div class="card" data-a="${e[e.length-1]}"><span class="num">${i+1}</span><div class="eq">${e.slice(0,-1).map(cell).join("")}</div><div class="work"></div><div class="fb"></div><div class="key" hidden>Answer: ${e[e.length-1]}</div></div>`).join("");
 const bar=(arr,w)=>`<div class="b">${arr.map(v=>`<div style="flex:${v==="?"?1:v}" class="${v==="?"?"q":""}">${v}</div>`).join("")}</div>`;
 $("#wpGrid").innerHTML=WP.map((p,i)=>{
  const known=p.bot.filter(v=>v!=="?").reduce((a,b)=>a+b,0);
@@ -178,6 +180,7 @@ $("#wpGrid").innerHTML=WP.map((p,i)=>{
  return `<div class="card wp" data-a="${p.a}"><span class="num">${i+1}</span><div class="pic" aria-hidden="true">${p.pic}</div><p>${p.t}</p>
  <div class="bar"><div class="b"><div style="flex:1" class="${p.top[0]==="?"?"q":""}">${p.top[0]}</div></div><div class="b">${p.bot.map((v,j)=>`<div style="flex:${botArr[j]}" class="${v==="?"?"q":""}">${v}</div>`).join("")}</div></div>
  <div class="row"><input class="ans" inputmode="numeric" maxlength="3" aria-label="answer"><label>${p.u}</label><button class="btn s" data-bar>Bar diagram</button></div>
+ <div class="work"></div>
  <div class="fb" style="grid-column:1/-1"></div><div class="key" hidden style="grid-column:1/-1">Answer: ${p.a} ${p.u}</div></div>`}).join("");
 
 const done=new Set();

@@ -134,7 +134,7 @@
       ],
       gotIt: "فهمت! 👍",
       kinds: {
-        "Interactive lesson": "درس تفاعلي", "Lesson plan": "خطة درس", "Games": "ألعاب", "Practice game": "لعبة تدريب",
+        "Interactive lesson": "درس تفاعلي", "Lesson plan": "خطة درس", "Games": "ألعاب", "Practice game": "لعبة تدريب", "Practice": "تدريبات",
         "Video": "فيديو", "Quiz": "اختبار", "Interactive tool": "أداة تفاعلية", "Printable PDF": "ملف للطباعة",
         "Printable poster": "ملصق للطباعة"
       }
@@ -177,7 +177,7 @@
     tools: { color: "var(--rm-pink)", icon: "icon-print.png", side: "teacher-and-pengo.jpg", sideAlt: "A teacher and Pengo looking at a hundred chart" }
   };
   function gradeLabel(k) { return k === "games" ? t("games") : k === "tools" ? t("tools") : t("g", { g: k }); }
-  var KIND_ICON = { "Games": "icon-game.png", "Practice game": "icon-game.png", "Quiz": "icon-quiz.png", "Printable PDF": "icon-print.png", "Printable poster": "icon-print.png" };
+  var KIND_ICON = { "Games": "icon-game.png", "Practice game": "icon-game.png", "Quiz": "icon-quiz.png", "Practice": "icon-quiz.png", "Printable PDF": "icon-print.png", "Printable poster": "icon-print.png" };
   var tabs = $("tabs"), view = $("view"), search = $("search");
 
   var counts = { games: C.games.length, tools: TOOLS.length };
