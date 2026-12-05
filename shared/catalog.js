@@ -215,6 +215,34 @@ window.CATALOG = {
        "kind": "Interactive lesson",
        "href": "grade-1/topic-7-extend-the-counting-sequence/7-1-count-by-10s-to-120.html",
        "added": "2026-11-24"
+      },
+      {
+       "lesson": "7-2",
+       "title": "Count by 1s to 120",
+       "kind": "Interactive lesson",
+       "href": "grade-1/topic-7-extend-the-counting-sequence/7-2-count-by-1s-to-120.html",
+       "added": "2026-12-05"
+      },
+      {
+       "lesson": "7-3",
+       "title": "Count on a Number Chart to 120",
+       "kind": "Interactive lesson",
+       "href": "grade-1/topic-7-extend-the-counting-sequence/7-3-count-on-a-number-chart-to-120.html",
+       "added": "2026-12-05"
+      },
+      {
+       "lesson": "7-4",
+       "title": "Count by 1s or 10s to 120",
+       "kind": "Interactive lesson",
+       "href": "grade-1/topic-7-extend-the-counting-sequence/7-4-count-by-1s-or-10s-to-120.html",
+       "added": "2026-12-05"
+      },
+      {
+       "lesson": "7-6",
+       "title": "Count and Write Numerals",
+       "kind": "Interactive lesson",
+       "href": "grade-1/topic-7-extend-the-counting-sequence/7-6-count-and-write-numerals.html",
+       "added": "2026-12-05"
       }
      ]
     }
@@ -444,6 +472,34 @@ window.CATALOG = {
        "added": "2026-12-03"
       }
      ]
+    },
+    {
+     "topic": 8,
+     "name": "Work with Time and Money",
+     "folder": "grade-2/topic-8-work-with-time-and-money",
+     "lessons": [
+      {
+       "lesson": "8-6",
+       "title": "Tell and Write Time to Five Minutes",
+       "kind": "Interactive lesson",
+       "href": "grade-2/topic-8-work-with-time-and-money/8-6-tell-and-write-time-to-five-minutes.html",
+       "added": "2026-12-05"
+      },
+      {
+       "lesson": "8-7",
+       "title": "Tell Time Before and After the Hour",
+       "kind": "Interactive lesson",
+       "href": "grade-2/topic-8-work-with-time-and-money/8-7-tell-time-before-and-after-the-hour.html",
+       "added": "2026-12-05"
+      },
+      {
+       "lesson": "8-8",
+       "title": "A.M. and P.M.",
+       "kind": "Interactive lesson",
+       "href": "grade-2/topic-8-work-with-time-and-money/8-8-a-m-and-p-m.html",
+       "added": "2026-12-05"
+      }
+     ]
     }
    ]
   },
@@ -657,6 +713,27 @@ window.CATALOG = {
        "kind": "Interactive lesson",
        "href": "grade-3/topic-7-represent-and-interpret-data/7-1-read-picture-graphs-and-bar-graphs.html",
        "added": "2026-11-24"
+      },
+      {
+       "lesson": "7-2",
+       "title": "Make Picture Graphs",
+       "kind": "Interactive lesson",
+       "href": "grade-3/topic-7-represent-and-interpret-data/7-2-make-picture-graphs.html",
+       "added": "2026-12-05"
+      },
+      {
+       "lesson": "7-3",
+       "title": "Make Bar Graphs",
+       "kind": "Interactive lesson",
+       "href": "grade-3/topic-7-represent-and-interpret-data/7-3-make-bar-graphs.html",
+       "added": "2026-12-05"
+      },
+      {
+       "lesson": "7-4",
+       "title": "Solve Word Problems Using Graphs",
+       "kind": "Interactive lesson",
+       "href": "grade-3/topic-7-represent-and-interpret-data/7-4-solve-word-problems-using-graphs.html",
+       "added": "2026-12-05"
       }
      ]
     }
@@ -678,7 +755,7 @@ window.CATALOG = {
    "title": "Cover It! Area Game",
    "skill": "Area",
    "href": "games/cover-it-area-game.html",
-       "added": "2026-11-16"
+   "added": "2026-11-16"
   },
   {
    "title": "Frog Hops: Subtraction on a Number Line",
@@ -746,7 +823,7 @@ window.CATALOG = {
    "title": "What is Area? (poster)",
    "kind": "Printable poster",
    "href": "student-tools/area-definition.png",
-       "added": "2026-11-15"
+   "added": "2026-11-15"
   }
  ]
 };
