@@ -718,21 +718,21 @@ window.CATALOG = {
        "lesson": "7-2",
        "title": "Make Picture Graphs",
        "kind": "Interactive lesson",
-       "href": "grade-3/topic-7-represent-and-interpret-data/7-2-make-picture-graphs.html",
+       "href": "grade-3/topic-7-represent-and-interpret-data/7-2-make-picture-graphs/index.html",
        "added": "2026-12-05"
       },
       {
        "lesson": "7-3",
        "title": "Make Bar Graphs",
        "kind": "Interactive lesson",
-       "href": "grade-3/topic-7-represent-and-interpret-data/7-3-make-bar-graphs.html",
+       "href": "grade-3/topic-7-represent-and-interpret-data/7-3-make-bar-graphs/index.html",
        "added": "2026-12-05"
       },
       {
        "lesson": "7-4",
        "title": "Solve Word Problems Using Graphs",
        "kind": "Interactive lesson",
-       "href": "grade-3/topic-7-represent-and-interpret-data/7-4-solve-word-problems-using-graphs.html",
+       "href": "grade-3/topic-7-represent-and-interpret-data/7-4-solve-word-problems-using-graphs/index.html",
        "added": "2026-12-05"
       }
      ]
