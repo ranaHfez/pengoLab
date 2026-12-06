@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Teaching Clock</title>
+<link rel="stylesheet" href="../../shared/theme.css">
+<script src="../../shared/theme.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful classroom wall, big and clear from the back row
+   IDEA: the classroom wall clock next to a digital alarm clock
+   PICTURE: a huge analog clock whose hands you drag, a digital clock that follows it
+   COLOUR and TYPE: sunflower yellow ground, red = hours, blue = minutes; Baloo 2 + Orbitron digits
+   LAYOUT: clock and digital side by side, controls in one row below; stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d1a33);--ink:light-dark(#1f1a3d,#fff6d6);--card:light-dark(#ffffff,#2b2750);--hr:#e8262e;--mn:#1666e0;--ok:#16a34a;--soft:light-dark(#fff3c4,#3a3466)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(4vw,16px) 0 max(4vw,70px)}
+header h1{margin:0;font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:800}
+.sig{font-weight:700;opacity:.8}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;padding:12px max(4vw,16px) 8px max(4vw,70px);max-width:1600px;margin:auto}
+.clockwrap{display:flex;justify-content:center}
+#clock{width:min(100%,82vh,820px);aspect-ratio:1;touch-action:none;user-select:none;filter:drop-shadow(0 14px 0 rgba(0,0,0,.18))}
+#clock .grab{cursor:grab}
+.hand{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.dragging .hand{transition:none}
+.digi{background:#141228;border-radius:34px;padding:clamp(18px,3vw,36px);box-shadow:0 14px 0 rgba(0,0,0,.25);color:#fff;text-align:center}
+.digi .lab{font-size:clamp(18px,2vw,26px);color:#ffd23f;font-weight:700;min-height:1.4em}
+.screen{background:#05040d;border-radius:20px;padding:clamp(10px,2vw,24px) 8px;display:flex;justify-content:center;align-items:baseline;gap:.05em;font-family:Orbitron,monospace;font-weight:900;font-size:clamp(64px,9.5vw,170px);line-height:1;white-space:nowrap}
+.screen .h{color:#ff4d55;text-shadow:0 0 24px rgba(255,77,85,.55)}
+.screen .m{color:#4d9bff;text-shadow:0 0 24px rgba(77,155,255,.55)}
+.screen .c{color:#fff;animation:blink 1s steps(1) infinite}
+.screen .ap{font-size:.3em;color:#ffd23f;margin-inline-start:.25em;font-family:"Baloo 2",sans-serif;font-weight:800}
+@keyframes blink{50%{opacity:.15}}
+.words{font-size:clamp(26px,3vw,44px);font-weight:800;margin-top:14px;line-height:1.15}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;font-size:clamp(17px,1.6vw,22px)}
+.help div{border-radius:16px;padding:8px 10px;font-weight:700}
+.help .rh{background:rgba(255,77,85,.18);color:#ffb3b6}.help .rm{background:rgba(77,155,255,.18);color:#b3d3ff}
+.help b{display:block;font-size:1.5em;line-height:1.1}
+.hidden .screen span:not(.ap),.hidden .words,.hidden .help b{filter:blur(18px)}
+.ampm{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.ampm button{border:0;border-radius:999px;padding:6px 22px;font-size:22px;font-weight:800;background:#2f2b55;color:#fff}
+.ampm button.on{background:#ffd23f;color:#141228}
+</style>
+<header><h1>What time is it?</h1><span class="sig">T.Rana Elsisi</span></header>
+<section class="stage">
+  <div class="clockwrap"><svg id="clock" viewBox="-270 -270 540 540" aria-label="Analog clock, drag the hands"></svg></div>
+  <div class="digi" id="digi">
+    <div class="lab" id="lab">Digital clock</div>
+    <div class="screen"><span class="h" id="dh">7</span><span class="c">:</span><span class="m" id="dm">00</span><span class="ap" id="dap">a.m.</span></div>
+    <div class="words" id="words">7 o'clock</div>
+    <div class="help">
+      <div class="rh">Hour hand (short)<b id="hh">7</b></div>
+      <div class="rm">Minute hand (long)<b id="hm">12 → 0 min</b></div>
+    </div>
+    <div class="ampm"><button id="am" class="on">a.m.</button><button id="pm">p.m.</button></div>
+  </div>
+</section>
+
+<style>
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px max(4vw,16px) 28px max(4vw,70px)}
+.controls button{min-height:56px;border:0;border-radius:18px;padding:6px 18px;font-size:clamp(18px,1.6vw,24px);font-weight:800;background:var(--card);color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.controls button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.controls .r{color:var(--hr)}.controls .b{color:var(--mn)}
+.controls .big{background:#1f1a3d;color:#ffd23f}
+.controls .on{outline:4px solid #1f1a3d}
+.chal{display:none;margin:0 auto;max-width:900px;text-align:center;padding:0 16px 10px}
+.chal.show{display:block}
+.chal .msg{font-size:clamp(28px,3.4vw,46px);font-weight:800;min-height:1.3em}
+.burst{position:fixed;inset:0;pointer-events:none;display:grid;place-items:center;z-index:30}
+.burst span{font-size:clamp(60px,10vw,140px);font-weight:800;color:#fff;background:var(--ok);padding:10px 40px;border-radius:40px;animation:pop 1.6s ease forwards}
+@keyframes pop{0%{transform:scale(.3);opacity:0}20%{transform:scale(1.1);opacity:1}80%{opacity:1}100%{transform:scale(1);opacity:0}}
+@media(max-width:860px){.stage{grid-template-columns:1fr}#clock{width:min(100%,92vw)}}
+</style>
+<div class="chal" id="chal"><div class="msg" id="cmsg"></div></div>
+<div class="controls">
+  <button class="r" data-add="-60">− 1 hour</button>
+  <button class="b" data-add="-5">− 5 min</button>
+  <button class="b" data-add="-1">− 1 min</button>
+  <button class="b" data-add="1">+ 1 min</button>
+  <button class="b" data-add="5">+ 5 min</button>
+  <button class="r" data-add="60">+ 1 hour</button>
+  <button id="now">Time now</button>
+  <button id="rand">Random time</button>
+  <button id="ring" class="on">Minute numbers</button>
+  <button id="halves">Past / To</button>
+  <button id="step">Drag: 1 min</button>
+  <button id="hide">Hide digital</button>
+  <button id="chBtn" class="big">Challenge: make the time</button>
+  <button id="check" class="big" style="display:none">Check ✓</button>
+</div>
+
+<style>
+#ink{position:fixed;inset:0;width:100vw;height:100vh;z-index:20;pointer-events:none;touch-action:none}
+#ink.on{pointer-events:auto;cursor:crosshair}
+.penbtn{position:fixed;left:10px;top:12px;z-index:25;width:48px;height:48px;border-radius:14px;border:0;background:#1f1a3d;color:#ffd23f;font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.tools{position:fixed;left:10px;top:70px;z-index:25;display:none;flex-direction:column;gap:8px;background:var(--card);padding:8px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.tools.show{display:flex}
+.tools button{width:44px;height:44px;border-radius:12px;border:2px solid transparent;background:var(--soft);color:var(--ink);font-size:15px;font-weight:800}
+.tools button.sel{border-color:var(--ink)}
+.tools .sw{border-radius:50%}
+</style>
+<canvas id="ink"></canvas>
+<button class="penbtn" id="penbtn" title="Pen tools" aria-label="Pen tools">✎</button>
+<div class="tools" id="tools">
+  <button id="penOn" title="Pen on / off">On</button>
+  <button class="sw sel" data-c="#e8262e" style="background:#e8262e"></button>
+  <button class="sw" data-c="#1666e0" style="background:#1666e0"></button>
+  <button class="sw" data-c="#16a34a" style="background:#16a34a"></button>
+  <button class="sw" data-c="#111111" style="background:#111"></button>
+  <button class="sw" data-c="#ff8a00" style="background:#ff8a00"></button>
+  <button data-s="4">S</button>
+  <button data-s="8" class="sel">M</button>
+  <button data-s="16">L</button>
+  <button id="eraser" title="Eraser">⌫</button>
+  <button id="clr" title="Clear all">Clear</button>
+</div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('clock');
+const $=id=>document.getElementById(id);
+let t=7*60; // minutes, can grow without limit so hands turn smoothly
+const mod=(a,n)=>((a%n)+n)%n;
+let stepMin=1, showRing=true, showHalves=false, hideDigi=false, chal=null;
+
+// ---- build clock face ----
+let s=`<defs><radialGradient id="fg" cx="45%" cy="40%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff7dc"/></radialGradient></defs>
+<circle r="262" fill="#1f1a3d"/><circle r="250" fill="#e8262e"/>
+<circle r="236" fill="#dceaff" id="mring"/>
+<circle r="206" fill="url(#fg)"/>
+<g id="halvesG" style="display:none">
+ <path d="M0 0 L0 -206 A206 206 0 0 1 0 206 Z" fill="#ffe08a" opacity=".55"/>
+ <path d="M0 0 L0 206 A206 206 0 0 1 0 -206 Z" fill="#b8f0c8" opacity=".55"/>
+ <text x="95" y="10" text-anchor="middle" font-size="30" font-weight="800" fill="#b07a00">past</text>
+ <text x="-95" y="10" text-anchor="middle" font-size="30" font-weight="800" fill="#0f7a3a">to</text>
+</g>`;
+for(let i=0;i<60;i++){const a=i*6*Math.PI/180,big=i%5===0,r1=big?180:192,r2=203;
+ s+=`<line x1="${Math.sin(a)*r1}" y1="${-Math.cos(a)*r1}" x2="${Math.sin(a)*r2}" y2="${-Math.cos(a)*r2}" stroke="${big?'#1f1a3d':'#1666e0'}" stroke-width="${big?6:2.5}" stroke-linecap="round"/>`;}
+s+='<g id="minNums">';
+for(let i=0;i<12;i++){const a=i*30*Math.PI/180;
+ s+=`<text x="${Math.sin(a)*221}" y="${-Math.cos(a)*221+8}" text-anchor="middle" font-size="22" font-weight="800" fill="#1666e0">${i*5}</text>`;}
+s+='</g>';
+for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;
+ s+=`<text x="${Math.sin(a)*148}" y="${-Math.cos(a)*148+17}" text-anchor="middle" font-size="50" font-weight="800" fill="#e8262e" font-family="Baloo 2,sans-serif">${i}</text>`;}
+s+=`<g class="hand grab" id="hrH"><path d="M-11 22 L-9 -100 L0 -118 L9 -100 L11 22 Z" fill="#e8262e" stroke="#9e1016" stroke-width="3"/></g>
+<g class="hand grab" id="mnH"><path d="M-7 26 L-6 -170 L0 -190 L6 -170 L7 26 Z" fill="#1666e0" stroke="#0b3d8f" stroke-width="3"/></g>
+<circle r="16" fill="#1f1a3d"/><circle r="6" fill="#ffd23f"/>`;
+svg.innerHTML=s;
+const hrH=$('hrH'),mnH=$('mnH');
+
+function words(h,m){
+ const nx=h%12+1;
+ if(m===0)return `${h} o'clock`;
+ if(m===15)return `quarter past ${h}`;
+ if(m===30)return `half past ${h}`;
+ if(m===45)return `quarter to ${nx}`;
+ if(m<30)return `${m} minute${m>1?'s':''} past ${h}`;
+ const k=60-m;return `${k} minute${k>1?'s':''} to ${nx}`;
+}
+function render(){
+ hrH.style.transform=`rotate(${t*0.5}deg)`;
+ mnH.style.transform=`rotate(${t*6}deg)`;
+ const tm=mod(t,1440),h24=Math.floor(tm/60),m=tm%60,h=h24%12||12,pm=h24>=12;
+ if(!chal){
+  $('dh').textContent=h;$('dm').textContent=String(m).padStart(2,'0');$('dap').textContent=pm?'p.m.':'a.m.';
+  $('words').textContent=words(h,m);
+ }
+ $('hh').textContent=m===0?`${h}`:`after ${h}`;
+ const pt=m/5;
+ $('hm').textContent=Number.isInteger(pt)?`${pt||12} → ${m} min`:`${m} min`;
+ $('am').classList.toggle('on',!pm);$('pm').classList.toggle('on',pm);
+}
+function setT(v){t=v;render();}
+
+// ---- buttons ----
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>setT(t+ +b.dataset.add)));
+$('now').addEventListener('click',()=>{const d=new Date(),want=d.getHours()*60+d.getMinutes();setT(t+mod(want-mod(t,1440),1440));});
+$('rand').addEventListener('click',()=>{const want=Math.floor(Math.random()*288)*5;setT(t+mod(want-mod(t,1440),1440));});
+$('am').addEventListener('click',()=>{if(mod(t,1440)>=720)setT(t-720);});
+$('pm').addEventListener('click',()=>{if(mod(t,1440)<720)setT(t+720);});
+$('ring').addEventListener('click',e=>{showRing=!showRing;$('minNums').style.display=showRing?'':'none';$('mring').setAttribute('fill',showRing?'#dceaff':'#fff');e.currentTarget.classList.toggle('on',showRing);});
+$('halves').addEventListener('click',e=>{showHalves=!showHalves;$('halvesG').style.display=showHalves?'':'none';e.currentTarget.classList.toggle('on',showHalves);});
+$('step').addEventListener('click',e=>{stepMin=stepMin===1?5:1;e.currentTarget.textContent=`Drag: ${stepMin} min`;});
+$('hide').addEventListener('click',e=>{hideDigi=!hideDigi;$('digi').classList.toggle('hidden',hideDigi);e.currentTarget.textContent=hideDigi?'Show digital':'Hide digital';});
+
+// ---- challenge ----
+function newChal(){
+ const want=Math.floor(Math.random()*144)*5; // 12-hour, nearest 5 min
+ chal={h:Math.floor(want/60)||12,m:want%60};
+ $('lab').textContent='Make this time on the clock:';
+ $('dh').textContent=chal.h;$('dm').textContent=String(chal.m).padStart(2,'0');$('dap').textContent='';
+ $('words').textContent=words(chal.h,chal.m);
+ $('cmsg').textContent='Move the hands, then press Check';$('cmsg').style.color='';
+ $('digi').classList.remove('hidden');
+}
+$('chBtn').addEventListener('click',()=>{
+ if(chal){chal=null;$('lab').textContent='Digital clock';$('chBtn').textContent='Challenge: make the time';$('check').style.display='none';$('chal').classList.remove('show');$('digi').classList.toggle('hidden',hideDigi);render();return;}
+ $('chBtn').textContent='Stop challenge';$('check').style.display='';$('chal').classList.add('show');newChal();
+});
+$('check').addEventListener('click',()=>{
+ const tm=mod(t,720),h=Math.floor(tm/60)||12,m=tm%60;
+ if(h===chal.h&&m===chal.m){
+  if(window.RM){RM.sound.win();RM.progress.done(3);}const d=document.createElement('div');d.className='burst';d.innerHTML='<span>Great job! ★</span>';document.body.appendChild(d);setTimeout(()=>d.remove(),1700);
+  $('cmsg').textContent='Correct! Here is a new one.';$('cmsg').style.color='var(--ok)';setTimeout(newChal,1700);
+ }else{
+  const tip=m!==chal.m?'Check the long blue minute hand.':'Check the short red hour hand.';
+  if(window.RM)RM.sound.wrong();$('cmsg').textContent='Try again! '+tip;$('cmsg').style.color='var(--hr)';
+ }
+});
+
+// ---- dragging hands ----
+let drag=null;
+function ang(e){const r=svg.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;return mod(Math.atan2(x,-y)*180/Math.PI,360);}
+svg.addEventListener('pointerdown',e=>{
+ const a=ang(e),r=svg.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,dist=Math.hypot(dx,dy)/(r.width/2)*270;
+ const dA=x=>{const d=Math.abs(mod(x,360)-a);return Math.min(d,360-d);};
+ const dh=dA(t*0.5),dm=dA(t*6);
+ drag=(dh<dm&&dist<135)||(dh<12&&dm>20)?'h':'m';
+ svg.setPointerCapture(e.pointerId);svg.classList.add('dragging');move(e);
+});
+function move(e){
+ if(!drag)return;const a=ang(e);
+ if(drag==='m'){
+  let m=Math.round(a/6/stepMin)*stepMin%60;const cur=mod(t,60);let d=m-cur;
+  if(d>30)d-=60;if(d<-30)d+=60;if(d)setT(t+d);
+ }else{
+  const h=Math.floor(a/30)%12,cur=Math.floor(mod(t,720)/60);let d=h-cur;
+  if(d>6)d-=12;if(d<-6)d+=12;if(d)setT(t+d*60);
+ }
+}
+svg.addEventListener('pointermove',move);
+const end=()=>{drag=null;svg.classList.remove('dragging');};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+render();
+
+// ---- pen: write anywhere ----
+const cv=$('ink'),cx=cv.getContext('2d');let pen=false,col='#e8262e',size=8,erase=false,down=false,last=null;
+function fit(){const dpr=devicePixelRatio||1,old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0);
+ cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx.drawImage(old,0,0,old.width/dpr,old.height/dpr);}
+fit();addEventListener('resize',fit);
+$('penbtn').addEventListener('click',()=>{const sh=$('tools').classList.toggle('show');if(!sh&&pen)togglePen();});
+function togglePen(){pen=!pen;cv.classList.toggle('on',pen);$('penOn').textContent=pen?'Off':'On';$('penOn').classList.toggle('sel',pen);$('penbtn').style.background=pen?'#e8262e':'';}
+$('penOn').addEventListener('click',togglePen);
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{col=b.dataset.c;erase=false;$('eraser').classList.remove('sel');document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('sel',x===b));if(!pen)togglePen();}));
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{size=+b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('sel',x===b));}));
+$('eraser').addEventListener('click',()=>{erase=!erase;$('eraser').classList.toggle('sel',erase);if(!pen)togglePen();});
+$('clr').addEventListener('click',()=>cx.clearRect(0,0,cv.width,cv.height));
+cv.addEventListener('pointerdown',e=>{down=true;last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!down)return;cx.globalCompositeOperation=erase?'destination-out':'source-over';
+ cx.strokeStyle=col;cx.lineWidth=erase?size*4:size;cx.lineCap=cx.lineJoin='round';cx.beginPath();cx.moveTo(...last);cx.lineTo(e.clientX,e.clientY);cx.stroke();last=[e.clientX,e.clientY];});
+cv.addEventListener('pointerup',()=>down=false);cv.addEventListener('pointercancel',()=>down=false);
+}
+</script>
+</body>
+</html>

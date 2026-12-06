@@ -498,6 +498,13 @@ window.CATALOG = {
        "kind": "Interactive lesson",
        "href": "grade-2/topic-8-work-with-time-and-money/8-8-a-m-and-p-m.html",
        "added": "2026-12-05"
+      },
+      {
+       "lesson": "",
+       "title": "Big Teaching Clock (analog + digital)",
+       "kind": "Interactive tool",
+       "href": "grade-2/topic-8-work-with-time-and-money/big-teaching-clock.html",
+       "added": "2026-12-06"
       }
      ]
     }
