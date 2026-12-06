@@ -34,7 +34,7 @@ header h1{margin:0;font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:8
 #clock .grab{cursor:grab}
 .hand{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
 .dragging .hand{transition:none}
-.digi{background:#141228;border-radius:34px;padding:clamp(18px,3vw,36px);box-shadow:0 14px 0 rgba(0,0,0,.25);color:#fff;text-align:center}
+.digi{position:relative;background:#141228;border-radius:34px;padding:clamp(18px,3vw,36px);box-shadow:0 14px 0 rgba(0,0,0,.25);color:#fff;text-align:center}
 .digi .lab{font-size:clamp(18px,2vw,26px);color:#ffd23f;font-weight:700;min-height:1.4em}
 .screen{background:#05040d;border-radius:20px;padding:clamp(10px,2vw,24px) 8px;display:flex;justify-content:center;align-items:baseline;gap:.05em;font-family:Orbitron,monospace;font-weight:900;font-size:clamp(64px,9.5vw,170px);line-height:1;white-space:nowrap}
 .screen .h{color:#ff4d55;text-shadow:0 0 24px rgba(255,77,85,.55)}
@@ -47,14 +47,16 @@ header h1{margin:0;font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:8
 .help div{border-radius:16px;padding:8px 10px;font-weight:700}
 .help .rh{background:rgba(255,77,85,.18);color:#ffb3b6}.help .rm{background:rgba(77,155,255,.18);color:#b3d3ff}
 .help b{display:block;font-size:1.5em;line-height:1.1}
-.hidden .screen span:not(.ap),.hidden .words,.hidden .help b{filter:blur(18px)}
+.cover{position:relative}
+.digi.hidden>*{visibility:hidden}
+.digi.hidden::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(120px,22vw,320px)/1 "Baloo 2",sans-serif;color:#fff;background:#1f1a3d;border-radius:34px;cursor:pointer;box-shadow:0 14px 0 rgba(0,0,0,.25)}
 .ampm{display:flex;gap:8px;justify-content:center;margin-top:14px}
 .ampm button{border:0;border-radius:999px;padding:6px 22px;font-size:22px;font-weight:800;background:#2f2b55;color:#fff}
 .ampm button.on{background:#ffd23f;color:#141228}
 </style>
 <header><h1>What time is it?</h1><span class="sig">T.Rana Elsisi</span></header>
 <section class="stage">
-  <div class="clockwrap"><svg id="clock" viewBox="-270 -270 540 540" aria-label="Analog clock, drag the hands"></svg></div>
+  <div class="clockwrap" id="anaBox"><svg id="clock" viewBox="-270 -270 540 540" aria-label="Analog clock, drag the hands"></svg></div>
   <div class="digi" id="digi">
     <div class="lab" id="lab">Digital clock</div>
     <div class="screen"><span class="h" id="dh">7</span><span class="c">:</span><span class="m" id="dm">00</span><span class="ap" id="dap">a.m.</span></div>
@@ -95,6 +97,7 @@ header h1{margin:0;font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:8
   <button id="ring" class="on">Minute numbers</button>
   <button id="halves">Past / To</button>
   <button id="step">Drag: 1 min</button>
+  <button id="hideA">Hide analog</button>
   <button id="hide">Hide digital</button>
   <button id="chBtn" class="big">Challenge: make the time</button>
   <button id="check" class="big" style="display:none">Check ✓</button>
@@ -156,7 +159,8 @@ for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;
  s+=`<text x="${Math.sin(a)*148}" y="${-Math.cos(a)*148+17}" text-anchor="middle" font-size="50" font-weight="800" fill="#e8262e" font-family="Baloo 2,sans-serif">${i}</text>`;}
 s+=`<g class="hand grab" id="hrH"><path d="M-11 22 L-9 -100 L0 -118 L9 -100 L11 22 Z" fill="#e8262e" stroke="#9e1016" stroke-width="3"/></g>
 <g class="hand grab" id="mnH"><path d="M-7 26 L-6 -170 L0 -190 L6 -170 L7 26 Z" fill="#1666e0" stroke="#0b3d8f" stroke-width="3"/></g>
-<circle r="16" fill="#1f1a3d"/><circle r="6" fill="#ffd23f"/>`;
+<circle r="16" fill="#1f1a3d"/><circle r="6" fill="#ffd23f"/>
+<g id="qcover" style="display:none;cursor:pointer"><circle r="264" fill="#1f1a3d"/><text y="95" text-anchor="middle" font-size="300" font-weight="800" fill="#fff" font-family="Baloo 2,sans-serif">?</text></g>`;
 svg.innerHTML=s;
 const hrH=$('hrH'),mnH=$('mnH');
 
@@ -193,7 +197,13 @@ $('pm').addEventListener('click',()=>{if(mod(t,1440)<720)setT(t+720);});
 $('ring').addEventListener('click',e=>{showRing=!showRing;$('minNums').style.display=showRing?'':'none';$('mring').setAttribute('fill',showRing?'#dceaff':'#fff');e.currentTarget.classList.toggle('on',showRing);});
 $('halves').addEventListener('click',e=>{showHalves=!showHalves;$('halvesG').style.display=showHalves?'':'none';e.currentTarget.classList.toggle('on',showHalves);});
 $('step').addEventListener('click',e=>{stepMin=stepMin===1?5:1;e.currentTarget.textContent=`Drag: ${stepMin} min`;});
-$('hide').addEventListener('click',e=>{hideDigi=!hideDigi;$('digi').classList.toggle('hidden',hideDigi);e.currentTarget.textContent=hideDigi?'Show digital':'Hide digital';});
+function setDigi(v){hideDigi=v;$('digi').classList.toggle('hidden',v);$('hide').textContent=v?'Show digital':'Hide digital';$('hide').classList.toggle('on',v);}
+let anaHidden=false;
+function setAna(v){anaHidden=v;$('qcover').style.display=v?'':'none';$('hideA').textContent=v?'Show analog':'Hide analog';$('hideA').classList.toggle('on',v);}
+$('hide').addEventListener('click',()=>setDigi(!hideDigi));
+$('hideA').addEventListener('click',()=>setAna(!anaHidden));
+$('digi').addEventListener('click',()=>{if(hideDigi)setDigi(false);});
+
 
 // ---- challenge ----
 function newChal(){
@@ -203,7 +213,7 @@ function newChal(){
  $('dh').textContent=chal.h;$('dm').textContent=String(chal.m).padStart(2,'0');$('dap').textContent='';
  $('words').textContent=words(chal.h,chal.m);
  $('cmsg').textContent='Move the hands, then press Check';$('cmsg').style.color='';
- $('digi').classList.remove('hidden');
+ $('digi').classList.remove('hidden');setAna(false);
 }
 $('chBtn').addEventListener('click',()=>{
  if(chal){chal=null;$('lab').textContent='Digital clock';$('chBtn').textContent='Challenge: make the time';$('check').style.display='none';$('chal').classList.remove('show');$('digi').classList.toggle('hidden',hideDigi);render();return;}
@@ -224,6 +234,7 @@ $('check').addEventListener('click',()=>{
 let drag=null;
 function ang(e){const r=svg.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;return mod(Math.atan2(x,-y)*180/Math.PI,360);}
 svg.addEventListener('pointerdown',e=>{
+ if(anaHidden){setAna(false);return;}
  const a=ang(e),r=svg.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,dist=Math.hypot(dx,dy)/(r.width/2)*270;
  const dA=x=>{const d=Math.abs(mod(x,360)-a);return Math.min(d,360-d);};
  const dh=dA(t*0.5),dm=dA(t*6);
