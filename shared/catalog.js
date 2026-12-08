@@ -770,6 +770,12 @@ window.CATALOG = {
    "href": "games/frog-hops.html"
   },
   {
+   "title": "Number Town: Regrouping Step by Step",
+   "skill": "Regrouping",
+   "href": "games/number-town-regrouping.html",
+   "added": "2026-12-08"
+  },
+  {
    "title": "Rex's Snack Time",
    "skill": "Subtraction",
    "href": "games/rexs-snack-time.html"

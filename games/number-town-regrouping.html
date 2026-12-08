@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number Town Regrouping</title>
+<meta name="claude:search" content="A step-by-step maths game for young children that walks through two-digit addition and subtraction with regrouping, one small step at a time. The child types their name, a friendly character reads every step aloud and cheers them on by name, base-ten blocks move between a Tens house and a Ones house, and stickers are earned after each problem. Also called a carrying and borrowing game or a regrouping trainer.">
+<!-- Shared template: Home button, sounds, progress. Keep this. -->
+<link rel="stylesheet" href="../shared/theme.css">
+<script src="../shared/theme.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, loud with praise, one step at a time, nothing extra on screen
+   IDEA: Number Town — a Tens house and a Ones house; 10 ones go home to the tens
+   PICTURE: the big vertical sum beside the two houses full of blocks
+   COLOUR+TYPE: sky blue ground, blue tens, orange ones, green "new" blocks, sun yellow; Baloo 2
+   LAYOUT: buddy + speech bubble on top, sum + answer pad left, houses + steps right; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#cdeBff,#0f1d3a);--card:light-dark(#fff,#1b2c52);--ink:light-dark(#1d2b4f,#eef3ff);--mute:light-dark(#5a6a8f,#a9b6d6);--t:#2f6fed;--o:#ff7a45;--n:#1fae6b;--sun:#ffc53d;--pink:#e83e8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;min-height:48px;color:inherit}
+button:focus-visible,input:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-grade="games">
+
+<style>
+.buddy{width:96px;height:96px;flex:none}
+.buddy.hop{animation:hop .5s ease 2}
+@keyframes hop{50%{transform:translateY(-14px) rotate(-4deg)}}
+#start{max-width:620px;margin:0 auto;padding:28px 18px;text-align:center}
+#start h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:6px 0 4px;color:var(--t)}
+#start .sub{color:var(--mute);margin:0 0 18px}
+.sbuddy{width:150px;height:150px}
+.sbub{background:var(--card);border-radius:24px;padding:14px 18px;font-size:22px;font-weight:700;margin:10px auto 16px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.nrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#nm{font:inherit;font-size:26px;font-weight:700;padding:8px 16px;border-radius:18px;border:4px solid var(--t);width:min(100%,320px);text-align:center;background:var(--card);color:var(--ink)}
+.big{background:var(--sun);color:#3a2a00;font-weight:800;font-size:24px;padding:6px 26px;box-shadow:0 6px 0 #d89b00}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #d89b00}
+.soft{background:var(--card);font-weight:700;padding:4px 16px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.modes button{font-size:24px;font-weight:800;color:#fff;padding:14px 6px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.tip{font-size:14px;color:var(--mute);margin-top:22px}
+</style>
+<section id="start">
+  <svg class="sbuddy buddy" id="sB" viewBox="0 0 100 100" aria-hidden="true"><use href="#bud"/></svg>
+  <h1>Number Town</h1>
+  <p class="sub">Adding and taking away with regrouping</p>
+  <div class="sbub" id="sbub">Hi! I'm Sunny. What's your name?</div>
+  <div id="nameBox">
+    <div class="nrow">
+      <input id="nm" maxlength="16" placeholder="Your name" autocomplete="off" aria-label="Your name">
+    </div>
+    <div class="nrow" style="margin-top:14px">
+      <button class="soft" id="hear">🔊 Hear my name</button>
+      <button class="big" id="go">Let's go!</button>
+    </div>
+  </div>
+  <div id="modeBox" class="hide">
+    <div class="modes">
+      <button data-m="+" style="background:var(--t)">+ Add</button>
+      <button data-m="-" style="background:var(--o)">− Take away</button>
+      <button data-m="mix" style="background:var(--n)">Mix</button>
+    </div>
+  </div>
+  <p class="tip">Tip: type the name the way it sounds, then tap "Hear my name". Turn the sound on.</p>
+</section>
+
+<style>
+#game{max-width:1120px;margin:0 auto;padding:12px max(2vw,10px) 24px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stars{display:flex;gap:4px;flex:1;font-size:28px;line-height:1}
+.stars span{filter:grayscale(1);opacity:.35;transition:.3s}
+.stars span.on{filter:none;opacity:1;transform:scale(1.15)}
+.top .soft{font-size:16px;min-height:44px;padding:2px 12px}
+@media(max-width:640px){.stars{flex-basis:100%;justify-content:center}.top{justify-content:center}.top .soft{font-size:14px;padding:2px 9px}}
+.say{display:flex;gap:12px;align-items:center;margin:10px 0 12px}
+.bub{flex:1;background:var(--card);border-radius:24px;padding:12px 18px;font-size:clamp(20px,3.2vw,28px);font-weight:700;white-space:pre-line;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.08);min-height:72px}
+.bub::before{content:"";position:absolute;left:-14px;top:26px;border:10px solid transparent;border-right:14px solid var(--card)}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+.panel{background:var(--card);border-radius:26px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.duo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.duo{grid-template-columns:minmax(0,1fr)}.buddy{width:64px;height:64px}}
+</style>
+<section id="game" class="hide">
+  <div class="top">
+    <div class="stars" id="stars"></div>
+    <button class="soft" id="rep">🔁 Say again</button>
+    <button class="soft" id="vt">🗣️ Voice on</button>
+    <button class="soft" id="st">🎵 Sounds on</button>
+  </div>
+  <div class="say">
+    <svg class="buddy" id="gB" viewBox="0 0 100 100" aria-hidden="true"><use href="#bud"/></svg>
+    <div class="bub" id="bub" aria-live="polite"></div>
+  </div>
+
+<style>
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,84px));justify-content:center;gap:2px 8px;font-weight:800;font-size:clamp(46px,8vw,70px);line-height:1}
+@media(max-width:640px){.board{grid-template-columns:repeat(3,minmax(0,64px))}.ans{min-height:60px!important}.mk{min-height:30px!important;font-size:26px!important}}
+.cnth{text-align:center;font-size:30px;font-weight:800;color:var(--pink)}
+.cnth small{display:block;font-size:17px;color:var(--mute)}
+.ctip{text-align:center;font-size:15px;color:var(--mute);margin:0 0 8px}
+.board .h{font-size:16px;text-align:center;font-weight:800;padding:4px 0;border-radius:10px;color:#fff}
+.h.ct{background:var(--t)}.h.co{background:var(--o)}
+.cell{text-align:center;border-radius:16px;padding:2px 0;transition:opacity .3s,background .3s;position:relative}
+.mk{font-size:30px;min-height:38px;color:var(--pink)}
+.mk.g{color:var(--n)}
+.line{grid-column:1/-1;height:7px;background:var(--ink);border-radius:4px;margin:4px 0}
+.ans{min-height:84px;border:4px dashed var(--mute);color:var(--n)}
+.sg{color:var(--pink)}
+.lit{animation:lit .8s ease 2;background:light-dark(#ffe9f3,#4a1d35)}
+@keyframes lit{50%{transform:scale(1.2)}}
+.stk{text-decoration:line-through 6px var(--pink);opacity:.55}
+.f-o .ct,.f-t .co,.f-s .ct,.f-s .co{opacity:.22}
+.f-o .co.d,.f-o .ans.co{background:light-dark(#fff1ea,#4a2a1e)}
+.f-t .ct.d,.f-t .ans.ct{background:light-dark(#e9f0ff,#1f3466)}
+.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.25)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#act{margin-top:14px}
+.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.choices button{font-size:30px;font-weight:800;min-width:130px;min-height:72px;background:var(--sun);color:#3a2a00;box-shadow:0 6px 0 #d89b00}
+.choices button:active{transform:translateY(4px);box-shadow:0 2px 0 #d89b00}
+.actbtn{display:block;margin:0 auto;font-size:28px;font-weight:800;padding:10px 26px;background:var(--n);color:#fff;box-shadow:0 6px 0 #138a52;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.disp{margin:0 auto 10px;width:150px;height:70px;border-radius:18px;border:4px solid var(--t);font-size:48px;font-weight:800;display:grid;place-items:center;background:light-dark(#f4f8ff,#13213f)}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,84px));gap:10px;justify-content:center}
+.pad button{font-size:32px;font-weight:800;min-height:62px;background:light-dark(#eef3ff,#26396a);box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.pad button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.pad .ok{background:var(--n);color:#fff}
+.pad .del{background:light-dark(#ffe3e3,#5a2430)}
+</style>
+  <div class="play">
+    <div class="panel">
+     <div class="duo">
+      <div class="board" id="board">
+        <div></div><div class="h ct">Tens</div><div class="h co">Ones</div>
+        <div class="cell mk"></div><div class="cell mk ct" id="markT"></div><div class="cell mk co" id="markO"></div>
+        <div class="cell"></div><div class="cell d ct" id="topT"></div><div class="cell d co" id="topO"></div>
+        <div class="cell d sg" id="sign"></div><div class="cell d ct" id="botT"></div><div class="cell d co" id="botO"></div>
+        <div class="line"></div>
+        <div></div><div class="cell ans ct" id="ansT"></div><div class="cell ans co" id="ansO"></div>
+      </div>
+      <div class="houses" id="houses">
+        <div class="house th" id="tH"><b>Tens house</b><span class="cnt" id="tN">0</span><div class="blk" id="tB" data-h="t"></div></div>
+        <div class="house oh" id="oH"><b>Ones house</b><span class="cnt" id="oN">0</span><div class="blk" id="oB" data-h="o"></div></div>
+      </div>
+     </div>
+      <div class="legend">Blue = top number · Orange = bottom number · Green = new</div>
+      <div id="act"></div>
+    </div>
+
+<style>
+.houses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.house{border-radius:0 0 18px 18px;padding:10px 8px 12px;position:relative;margin-top:34px;min-height:220px;transition:opacity .3s,box-shadow .3s}
+.house.want{opacity:1!important;box-shadow:0 0 0 6px var(--sun);animation:glow 1s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 12px rgba(255,197,61,.45)}}
+.blk i{cursor:pointer;position:relative;display:grid;place-items:center;font-style:normal}
+.blk i em{font-style:normal;font-weight:800;font-size:15px;color:#fff;background:var(--pink);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;position:absolute;z-index:1;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.blk i.sel{outline:3px solid var(--pink);outline-offset:1px}
+.house::before{content:"";position:absolute;left:-8px;right:-8px;top:-34px;height:36px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.th{background:light-dark(#e3ecff,#1f3466)}.th::before{background:var(--t)}
+.oh{background:light-dark(#ffeadf,#4a2a1e)}.oh::before{background:var(--o)}
+.house b{display:block;text-align:center;font-size:18px}
+.cnt{display:block;text-align:center;font-size:28px;font-weight:800;line-height:1.1}
+.th .cnt{color:var(--t)}.oh .cnt{color:var(--o)}
+.blk{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:6px}
+.rod{width:22px;height:110px;border-radius:5px;background:repeating-linear-gradient(to bottom,var(--c) 0 10px,rgba(0,0,0,.25) 10px 11px);box-shadow:inset -3px 0 0 rgba(0,0,0,.15)}
+.cube{width:30px;height:30px;border-radius:6px;background:var(--c);box-shadow:inset -3px -3px 0 rgba(0,0,0,.18)}
+.blk{gap:7px!important}
+@media(max-width:640px){.house{min-height:170px}.rod{width:20px;height:90px;background:repeating-linear-gradient(to bottom,var(--c) 0 8px,rgba(0,0,0,.25) 8px 9px)}.cube{width:27px;height:27px}}
+.a{--c:#4c8dff}.b{--c:#ff9f43}.n{--c:#22c47a}
+.x{opacity:.25;position:relative}
+.x::after{content:"";position:absolute;inset:-2px;background:linear-gradient(45deg,transparent 45%,var(--pink) 45% 55%,transparent 55%)}
+.fly{animation:fly .8s ease-in forwards}
+@keyframes fly{to{transform:translate(-150px,-30px) scale(.4) rotate(-30deg);opacity:0}}
+.drop{animation:drop .8s ease-in forwards}
+@keyframes drop{to{transform:translate(150px,30px) scale(.5) rotate(30deg);opacity:0}}
+.f-o .th,.f-t .oh{opacity:.4}
+.legend{font-size:14px;color:var(--mute);text-align:center;margin-top:8px}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.steps li{padding:6px 10px 6px 42px;border-radius:14px;position:relative;font-size:17px;font-weight:700;color:var(--mute)}
+.steps li::before{content:attr(data-k);position:absolute;left:8px;top:6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--mute);color:var(--card);font-size:15px}
+.steps li.now{background:light-dark(#fff6d6,#4a3b10);color:var(--ink)}
+.steps li.now::before{background:var(--sun);color:#3a2a00}
+.steps li.ok{color:var(--n)}
+.steps li.ok::before{content:"✓";background:var(--n);color:#fff}
+</style>
+    <div class="panel">
+      <b style="font-size:20px">My steps</b>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </div>
+</section>
+
+<style>
+#cele{position:fixed;inset:0;background:rgba(10,20,50,.55);display:grid;place-items:center;padding:16px;z-index:5}
+.cbox{background:var(--card);border-radius:30px;padding:24px 20px;text-align:center;max-width:460px;width:100%;animation:pop .5s}
+.cbox h2{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 6px;color:var(--pink)}
+.cbox .eq{font-size:40px;font-weight:800;color:var(--t)}
+.sticker{font-size:84px;line-height:1.1;animation:spin 1s ease}
+@keyframes spin{from{transform:rotate(-200deg) scale(0)}}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+#conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#end{max-width:620px;margin:0 auto;padding:30px 18px;text-align:center}
+#end h1{font-size:clamp(34px,7vw,50px);line-height:1.05;color:var(--pink);margin:8px 0}
+.album{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:60px;background:var(--card);border-radius:26px;padding:14px;margin:14px 0}
+</style>
+<div id="cele" class="hide"><div class="cbox">
+  <h2 id="cT"></h2><div class="eq" id="cE"></div>
+  <div class="sticker" id="cS"></div><p id="cP" style="margin:4px 0 14px;font-weight:700"></p>
+  <button class="big" id="nx">Next ➜</button>
+</div></div>
+<div id="conf"></div>
+
+<section id="end" class="hide">
+  <svg class="sbuddy buddy hop" viewBox="0 0 100 100" aria-hidden="true"><use href="#bud"/></svg>
+  <h1 id="eT"></h1>
+  <p id="eP" style="font-size:22px;font-weight:700;margin:0"></p>
+  <div class="album" id="album"></div>
+  <div class="nrow"><button class="big" id="again">Play again</button><button class="soft" id="chg">Change game</button></div>
+</section>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="bud">
+    <ellipse cx="50" cy="94" rx="28" ry="5" fill="rgba(0,0,0,.15)"/>
+    <path d="M24 30 L30 8 L42 24 Z M76 30 L70 8 L58 24 Z" fill="#f5a623"/>
+    <circle cx="50" cy="54" r="38" fill="#ffc53d"/>
+    <ellipse cx="50" cy="66" rx="24" ry="20" fill="#fff3c4"/>
+    <circle cx="36" cy="46" r="12" fill="#fff"/><circle cx="64" cy="46" r="12" fill="#fff"/>
+    <circle cx="38" cy="47" r="6" fill="#1d2b4f"/><circle cx="66" cy="47" r="6" fill="#1d2b4f"/>
+    <circle cx="40" cy="45" r="2" fill="#fff"/><circle cx="68" cy="45" r="2" fill="#fff"/>
+    <path d="M40 66 Q50 76 60 66" stroke="#1d2b4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="27" cy="62" r="5" fill="#ff8fab" opacity=".7"/><circle cx="73" cy="62" r="5" fill="#ff8fab" opacity=".7"/>
+  </g>
+</defs></svg>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const TOTAL=6, STK=['🦁','🚀','🌈','🦄','🐬','⭐','🍩','🦖','🎈','🐼','🏆','🐯'];
+let NAME='friend',mode='+',round=[],pi=0,P=null,steps=[],si=0,wrong=0,typed='',stickers=[],soundOn=true,voiceOn=true,idleT=null,busy=false,T=[],O=[];
+
+/* ---------- voice: pick the most natural English voice on this device ---------- */
+let voice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));let best=null,bs=-1;
+ for(const v of vs){let s=0;if(/natural|neural|online|premium|enhanced/i.test(v.name))s+=8;
+  if(/aria|jenny|ava|samantha|google us english|libby|sonia|emma|michelle|karen|serena|allison|joanna/i.test(v.name))s+=4;
+  if(/en[-_]US/i.test(v.lang))s+=2;if(/female/i.test(v.name))s+=1;if(/compact|espeak/i.test(v.name))s-=6;if(s>bs){bs=s;best=v}}voice=best}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t){if(!voiceOn||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';u.rate=.93;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+let lastShow='',lastSpeak='';
+function say(show,sp){lastShow=show;lastSpeak=sp||show;$('#bub').textContent=show;speak(lastSpeak);const b=$('#gB');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');idle()}
+
+/* ---------- sounds ---------- */
+let ac;function tone(f,d,type='sine',v=.15,w=0,f2){if(!soundOn)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={good:()=>{tone(660,.15);tone(880,.18,'sine',.15,.1);tone(1320,.25,'sine',.12,.2)},bad:()=>tone(260,.3,'triangle',.12,0,180),
+ whoosh:()=>tone(300,.6,'sawtooth',.06,0,1400),win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',.14,i*.12)),tap:()=>tone(600,.05,'square',.04)};
+
+const PR=['Great job, {n}!','Wow, {n}! You are a superstar!','Yes! Super smart, {n}!','Fantastic, {n}!','High five, {n}!','{n}, your brain is so strong!','I am so proud of you, {n}!','Awesome work, {n}!','You got it, {n}!','Brilliant, {n}!','{n}, you are a maths hero!','Look at you go, {n}!'];
+const OOPS=['Almost, {n}! Let\'s try again.','Good try, {n}! You can do it!','No problem, {n}. Mistakes help us learn!','Hmm, look again, {n}. I believe in you!'];
+const NUDGE=['{n}, I am here with you! You can do it!','Come on, {n}! Let\'s finish this step together!','{n}, look at me! One small step!'];
+const pick=a=>a[Math.floor(Math.random()*a.length)].replace(/\{n\}/g,NAME);
+function idle(){clearTimeout(idleT);if($('#game').classList.contains('hide')||busy)return;idleT=setTimeout(()=>{const n=pick(NUDGE);say(n+'\n'+lastShow.split('\n').pop(),n+' '+lastSpeak.split('. ').slice(-2).join('. '))},16000)}
+
+/* ---------- start ---------- */
+$('#hear').onclick=()=>{const n=$('#nm').value.trim();speak(n?`Hello ${n}!`:'Type your name first!')};
+$('#go').onclick=()=>{const n=$('#nm').value.trim();if(!n){$('#nm').classList.add('shake');setTimeout(()=>$('#nm').classList.remove('shake'),400);speak('Please type your name first!');return}
+ NAME=n.charAt(0).toUpperCase()+n.slice(1);sfx.win();$('#nameBox').classList.add('hide');$('#modeBox').classList.remove('hide');
+ const t=`Hi ${NAME}! I'm so happy to play with you! Do you want to add, take away, or mix?`;$('#sbub').textContent=t;speak(t)};
+$('#nm').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;startRound()});
+
+/* ---------- problems ---------- */
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function gen(op){if(op==='+'){const ao=r(1,9),bo=r(10-ao,9),at=r(1,7),bt=r(1,8-at);return{op,a:at*10+ao,b:bt*10+bo}}
+ const ao=r(0,8),bo=r(ao+1,9),at=r(3,9),bt=r(1,at-2);return{op,a:at*10+ao,b:bt*10+bo}}
+function startRound(){round=[];stickers=[];for(let i=0;i<TOTAL;i++)round.push(gen(mode==='mix'?(i%2?'-':'+'):mode));pi=0;
+ $('#start').classList.add('hide');$('#end').classList.add('hide');$('#game').classList.remove('hide');
+ $('#stars').innerHTML=round.map(()=>'<span>⭐</span>').join('');loadProblem()}
+
+const CHK={'+':['First step, check the sign','Add the ones','Found 10 ones? Tap them and send them home to the tens','Write the ones left','Add the tens (with the 1!)'],
+ '-':['First step, check the sign','Enough ones to take away?','Not enough? Tap 1 ten = 10 ones','Take away the ones','Take away the tens']};
+let picked=0;
+
+function loadProblem(){P=round[pi];const at=P.a/10|0,ao=P.a%10,bt=P.b/10|0,bo=P.b%10;
+ for(const id of['markT','markO','ansT','ansO'])$('#'+id).textContent='';
+ for(const id of['topT','topO','sign'])$('#'+id).classList.remove('stk','lit');
+ $('#markT').classList.toggle('g',P.op==='+');
+ $('#topT').textContent=at;$('#topO').textContent=ao;$('#botT').textContent=bt;$('#botO').textContent=bo;$('#sign').textContent=P.op==='+'?'+':'−';
+ T=[];O=[];for(let i=0;i<at;i++)T.push({c:'a'});for(let i=0;i<ao;i++)O.push({c:'a'});
+ if(P.op==='+'){for(let i=0;i<bt;i++)T.push({c:'b'});for(let i=0;i<bo;i++)O.push({c:'b'})}
+ drawB();steps=build(P,at,ao,bt,bo);si=0;
+ $('#steps').innerHTML=CHK[P.op].map((t,i)=>`<li data-k="${i+1}">${t}</li>`).join('');
+ showStep(pi===0?`Let's go, ${NAME}!`:`Problem ${pi+1}, ${NAME}! You are doing great!`)}
+
+function build(p,at,ao,bt,bo){const S=[{chk:0,f:'s',kind:'choice',show:'First step, check the sign!\nIs it + or − ?',speak:'First step, check the sign! Is it plus, or minus?',opts:['+','−'],ans:p.op==='+'?'+':'−',done:()=>$('#sign').classList.add('lit')}];
+ if(p.op==='+'){const s=ao+bo;
+  S.push({chk:1,f:'o',kind:'num',show:`Add the ones:\n${ao} + ${bo} = ?`,speak:`Now add the ones. ${ao} plus ${bo}. How many ones?`,ans:s,hint:'Count all the cubes in the Ones house!'});
+  S.push({chk:2,f:'o',kind:'choice',show:`${s} ones!\nCan we find 10 ones?`,speak:`${s} ones! Can we find 10 ones in there?`,opts:['Yes!','No'],ans:'Yes!'});
+  S.push({chk:2,f:'o',kind:'pick',h:'o',n:10,show:'We found 10 ones!\nTap 10 ones to make a ten 👆',speak:'Yes! We found 10 ones! The ten can not stay with the ones. Tap 10 cubes in the Ones house, and we will send them home to the tens!',run:sendHome});
+  S.push({chk:3,f:'o',kind:'num',show:'How many ones are left\nin the Ones house?',speak:'How many ones are left in the Ones house? You can tap them to count.',ans:s-10,hint:'Tap the cubes that are left and count them!',done:()=>put('ansO',s-10)});
+  S.push({chk:4,f:'t',kind:'num',show:`Add the tens:\n1 + ${at} + ${bt} = ?`,speak:`Now the tens. Don't forget the 1 we sent home! 1 plus ${at} plus ${bt}. Tap the rods to count them.`,ans:1+at+bt,hint:'Tap all the rods in the Tens house and count them!',done:()=>put('ansT',1+at+bt)});
+ }else{
+  S.push({chk:1,f:'o',kind:'choice',show:`Ones: ${ao} − ${bo}\nDo we have enough ones?`,speak:`Look at the ones. We have ${ao}. We need to take away ${bo}. Do we have enough ones?`,opts:['Yes','No, not enough!'],ans:'No, not enough!'});
+  S.push({chk:2,f:'t',kind:'pick',h:'t',n:1,show:'Not enough ones!\nTap 1 ten in the Tens house 👆',speak:'Not enough ones! Let\'s go to the Tens house. Tap 1 ten, and it will open into 10 ones!',run:borrow});
+  S.push({chk:3,f:'o',kind:'pick',h:'o',n:bo,cross:1,show:`We have ${ao+10} ones now.\nTap ${bo} ones to take them away 👆`,speak:`Now we have ${ao+10} ones. Tap ${bo} cubes to take them away!`});
+  S.push({chk:3,f:'o',kind:'num',show:`${ao+10} − ${bo} = ?\nHow many ones are left?`,speak:`How many ones are left? You can tap them to count.`,ans:ao+10-bo,hint:'Tap the cubes that are left and count them!',done:()=>put('ansO',ao+10-bo)});
+  S.push({chk:4,f:'t',kind:'pick',h:'t',n:bt,cross:1,show:`Now the tens: we have ${at-1}.\nTap ${bt} ten${bt>1?'s':''} to take away 👆`,speak:`Now the tens. We have ${at-1} tens. Tap ${bt} ${bt>1?'tens':'ten'} to take away!`});
+  S.push({chk:4,f:'t',kind:'num',show:`${at-1} − ${bt} = ?\nHow many tens are left?`,speak:'How many tens are left? You can tap them to count.',ans:at-1-bt,hint:'Tap the rods that are left and count them!',done:()=>put('ansT',at-1-bt)});
+ }return S}
+
+function put(id,v){const e=$('#'+id);e.textContent=v;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+const blk=(k,i,cls)=>`<i class="${cls} ${k.c}${k.x?' x':''}${k.p?' pop':''}${k.s&&!k.x?' sel':''}" data-i="${i}">${k.s?`<em>${k.s}</em>`:''}</i>`;
+function drawB(){$('#tB').innerHTML=T.map((k,i)=>blk(k,i,'rod')).join('');
+ $('#oB').innerHTML=O.map((k,i)=>blk(k,i,'cube')).join('');
+ T.forEach(k=>k.p=0);O.forEach(k=>k.p=0);
+ const tn=T.filter(k=>!k.x).length,on=O.filter(k=>!k.x).length;$('#tN').textContent=tn+(tn===1?' ten':' tens');$('#oN').textContent=on+(on===1?' one':' ones')}
+
+function sendHome(){busy=true;sfx.whoosh();speak(`Whoosh! Go home to the tens!`);[...$('#oB').children].filter((e,i)=>O[i].s).forEach((e,i)=>{e.style.animationDelay=i*50+'ms';e.classList.add('fly')});
+ setTimeout(()=>{O=O.filter(k=>!k.s);T.push({c:'n',p:1});drawB();put('markT','1');busy=false;correct()},1200)}
+function borrow(){busy=true;sfx.whoosh();const j=T.findIndex(k=>k.s);$('#tB').children[j].classList.add('drop');
+ setTimeout(()=>{T.splice(j,1);for(let i=0;i<10;i++)O.push({c:'n',p:1});drawB();const at=P.a/10|0,ao=P.a%10;
+  $('#topT').classList.add('stk');$('#topO').classList.add('stk');put('markT',at-1);put('markO',ao+10);busy=false;correct()},1000)}
+
+/* ---------- steps ---------- */
+function showStep(pre){const st=steps[si];wrong=0;typed='';picked=0;
+ T.forEach(k=>{if(!k.x)k.s=0});O.forEach(k=>{if(!k.x)k.s=0});drawB();
+ $('#board').className='board f-'+st.f;$('#houses').className='houses f-'+st.f;
+ $('#tH').classList.toggle('want',st.kind==='pick'&&st.h==='t');$('#oH').classList.toggle('want',st.kind==='pick'&&st.h==='o');
+ [...$('#steps').children].forEach((li,i)=>li.className=i<st.chk?'ok':i===st.chk?'now':'');
+ const a=$('#act');
+ if(st.kind==='choice')a.innerHTML='<div class="choices">'+st.opts.map(o=>`<button data-o="${o}">${o}</button>`).join('')+'</div>';
+ else if(st.kind==='pick')a.innerHTML=`<div class="cnth"><span id="pc">0</span> / ${st.n}<small>Tap the ${st.h==='t'?(st.n>1?'tens':'ten'):'ones'} in the ${st.h==='t'?'Tens':'Ones'} house 👆</small></div>`;
+ else a.innerHTML='<p class="ctip">Tip: tap the blocks to count them 👆</p><div class="disp" id="disp"></div><div class="pad">'+[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')+'<button class="del" data-k="d">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok">✓</button></div>';
+ a.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>choose(b));
+ a.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>key(b.dataset.k));
+ say((pre?pre+'\n':'')+st.show,(pre?pre+' ':'')+st.speak)}
+
+/* tapping blocks: take / gather in pick steps, count helper in number steps */
+const NUMW=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+function tapBlk(h,i){if(busy||!steps[si])return;const st=steps[si],arr=h==='t'?T:O,k=arr[i];if(!k||k.x||k.s)return;idle();
+ const tgt=st.kind==='pick'?st.h:st.kind==='num'?st.f:null;
+ if(!tgt){speak(`Not yet, ${NAME}! Look at Sunny first.`);return}
+ if(h!==tgt){const w=tgt==='t'?'Tens':'Ones';$('#bub').textContent=`Tap the ${w} house, ${NAME}! 👆`;speak(`Oops! Tap the ${w} house, ${NAME}!`);return}
+ picked++;k.s=picked;if(st.kind==='pick'&&st.cross)k.x=1;tone(500+picked*45,.12,'sine',.12);drawB();speak(NUMW[picked]||String(picked));
+ if(st.kind==='pick'){$('#pc').textContent=picked;if(picked>=st.n){busy=true;setTimeout(()=>{busy=false;if(st.run)st.run();else correct()},650)}}}
+['#tB','#oB'].forEach(s=>$(s).addEventListener('click',e=>{const t=e.target.closest('i[data-i]');if(t)tapBlk($(s).dataset.h,+t.dataset.i)}));
+
+function choose(b){if(busy)return;const st=steps[si];if(b.dataset.o===st.ans)correct();else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);oops()}}
+function key(k){if(busy)return;sfx.tap();const d=$('#disp');if(!d)return;
+ if(k==='d')typed=typed.slice(0,-1);else if(k==='ok'){if(typed==='')return;checkNum();return}else if(typed.length<2)typed+=k;d.textContent=typed;idle()}
+function checkNum(){const st=steps[si];if(+typed===st.ans)correct();else{const d=$('#disp');d.classList.add('shake');setTimeout(()=>{d.classList.remove('shake');d.textContent='';typed=''},400);oops()}}
+function oops(){sfx.bad();wrong++;const st=steps[si];const o=pick(OOPS);
+ if(st.kind==='num'&&wrong>=3)say(`${o}\nThe answer is ${st.ans}. Type ${st.ans}!`,`${o} The answer is ${st.ans}. Type ${st.ans}, ${NAME}!`);
+ else if(st.kind==='num'&&wrong===2)say(`${o}\n${st.hint}`,`${o} ${st.hint}`);
+ else say(`${o}\n${st.show}`,`${o} ${st.speak}`)}
+function correct(){sfx.good();const st=steps[si];st.done&&st.done();si++;
+ if(si>=steps.length){finish();return}showStep(pick(PR))}
+
+/* ---------- celebrate ---------- */
+function confetti(){const c=$('#conf'),cols=['#ff7a45','#2f6fed','#22c47a','#ffc53d','#e83e8c'];c.innerHTML='';
+ for(let i=0;i<60;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=cols[i%5];s.style.animationDelay=Math.random()*.6+'s';s.style.animationDuration=1.6+Math.random()*1.2+'s';c.appendChild(s)}setTimeout(()=>c.innerHTML='',3500)}
+function finish(){clearTimeout(idleT);[...$('#steps').children].forEach(li=>li.className='ok');$('#board').className='board';$('#houses').className='houses';
+ const res=P.op==='+'?P.a+P.b:P.a-P.b,sym=P.op==='+'?'+':'−',word=P.op==='+'?'plus':'take away';
+ const stk=STK[Math.floor(Math.random()*STK.length)];stickers.push(stk);$('#stars').children[pi].classList.add('on');
+ const big=pick(['Amazing, {n}!','You did it, {n}!','Super star, {n}!','WOW, {n}!','Champion {n}!']);
+ $('#cT').textContent=big;$('#cE').textContent=`${P.a} ${sym} ${P.b} = ${res}`;$('#cS').textContent=stk;
+ $('#cP').textContent=pi+1<TOTAL?`You earned a sticker! ${TOTAL-pi-1} more to go!`:'You earned the last sticker!';
+ setTimeout(()=>{sfx.win();confetti();$('#cele').classList.remove('hide');
+  speak(`${big} ${P.a} ${word} ${P.b} equals ${res}! You earned a sticker! I am so proud of you, ${NAME}!`)},500)}
+$('#nx').onclick=()=>{$('#cele').classList.add('hide');pi++;if(pi<TOTAL)loadProblem();else end()};
+function end(){try{window.RM&&RM.progress&&RM.progress.done(3)}catch(e){}$('#game').classList.add('hide');$('#end').classList.remove('hide');sfx.win();confetti();
+ $('#eT').textContent=`${NAME}, you are a Regrouping Champion!`;$('#eP').textContent=`You solved ${TOTAL} problems all by yourself!`;
+ $('#album').innerHTML=stickers.map(s=>`<span>${s}</span>`).join('');
+ speak(`Hooray! ${NAME}, you are a regrouping champion! You solved ${TOTAL} problems! Remember: first step, check the sign. Then start with the ones. Great job, ${NAME}!`)}
+$('#again').onclick=startRound;
+$('#chg').onclick=()=>{$('#end').classList.add('hide');$('#start').classList.remove('hide');$('#nameBox').classList.add('hide');$('#modeBox').classList.remove('hide');const t=`What do you want to play now, ${NAME}?`;$('#sbub').textContent=t;speak(t)};
+
+/* ---------- controls ---------- */
+$('#rep').onclick=()=>say(lastShow,lastSpeak);
+$('#vt').onclick=e=>{voiceOn=!voiceOn;e.target.textContent=voiceOn?'🗣️ Voice on':'🗣️ Voice off';if(!voiceOn)try{speechSynthesis.cancel()}catch(x){}};
+$('#st').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'🎵 Sounds on':'🎵 Sounds off'};
+document.addEventListener('keydown',e=>{if($('#game').classList.contains('hide')||!$('#cele').classList.contains('hide'))return;
+ if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('d');else if(e.key==='Enter')key('ok')});
+}
+</script>
+</body>
+</html>
