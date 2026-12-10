@@ -63,6 +63,7 @@ button{font:inherit;color:inherit}
 <div class="tb hidden" id="tb">
     <button class="ib" id="tPen" aria-pressed="false" title="Pen" aria-label="Pen"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
     <button class="ib" id="tEr" aria-pressed="false" title="Eraser" aria-label="Eraser"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M5 15l9-9 5 5-9 9H8z"/></svg></button>
+    <button class="ib" id="tLas" aria-pressed="false" title="Laser pointer (just to point, nothing is drawn)" aria-label="Laser pointer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="#ff1f3d" stroke="#ff1f3d"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M19 5l-2.5 2.5M7.5 16.5L5 19"/></svg></button>
     <div class="sep"></div>
     <button class="sw" data-c="#1d2b45" style="background:#1d2b45" aria-pressed="true" aria-label="Dark blue"></button>
     <button class="sw" data-c="#e63946" style="background:#e63946" aria-pressed="false" aria-label="Red"></button>
@@ -116,6 +117,8 @@ button{font:inherit;color:inherit}
 <style>
 #ink{position:absolute;left:0;top:0;pointer-events:none;z-index:20;touch-action:none}
 #ink.on{pointer-events:auto;cursor:crosshair}
+#ink.las{cursor:none}
+#laser{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:25}
 .tb{position:relative;z-index:30;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:6px 10px;margin:4px auto 0;width:max-content;max-width:96vw;background:var(--chip);border:2px solid var(--chipOn);border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
 .ib{width:44px;height:44px;border-radius:50%;border:2px solid transparent;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
 .ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -128,6 +131,7 @@ button{font:inherit;color:inherit}
 .sw{margin:0 3px}
 </style>
 <canvas id="ink"></canvas>
+<canvas id="laser"></canvas>
 
 
 <script>
@@ -237,11 +241,27 @@ function paint(s){if(s.pts.length<1)return;cx.save();cx.globalCompositeOperation
 function redraw(){cx.clearRect(0,0,cv.width,cv.height);for(const s of P.strokes)paint(s)}
 const ro=new ResizeObserver(sizeCanvas);ro.observe(document.body);sizeCanvas();
 const pos=e=>[e.pageX,e.pageY];
-cv.addEventListener('pointerdown',e=>{if(!P.tool)return;cv.setPointerCapture(e.pointerId);
+cv.addEventListener('pointerdown',e=>{if(!P.tool)return;if(P.tool==='laser'){addLas(e);e.preventDefault();return}cv.setPointerCapture(e.pointerId);
   P.cur={pts:[pos(e)],c:P.color,er:P.tool==='er',w:P.tool==='er'?(P.thick?60:30):(P.thick?10:5)};P.strokes.push(P.cur);paint(P.cur);e.preventDefault()});
-cv.addEventListener('pointermove',e=>{if(!P.cur)return;P.cur.pts.push(pos(e));redraw()});
+cv.addEventListener('pointermove',e=>{if(P.tool==='laser'){addLas(e);return}if(!P.cur)return;P.cur.pts.push(pos(e));redraw()});
 const stopInk=()=>{P.cur=null};cv.addEventListener('pointerup',stopInk);cv.addEventListener('pointercancel',stopInk);
-function setTool(t){P.tool=P.tool===t?null:t;$('tPen').setAttribute('aria-pressed',P.tool==='pen');$('tEr').setAttribute('aria-pressed',P.tool==='er');cv.classList.toggle('on',!!P.tool)}
+function setTool(t){P.tool=P.tool===t?null:t;$('tPen').setAttribute('aria-pressed',P.tool==='pen');$('tEr').setAttribute('aria-pressed',P.tool==='er');
+  $('tLas').setAttribute('aria-pressed',P.tool==='laser');cv.classList.toggle('on',!!P.tool);cv.classList.toggle('las',P.tool==='laser');if(P.tool!=='laser'){trail.length=0}}
+// laser pointer: a glowing red dot with a short fading tail, nothing is kept
+const lc=$('laser'),lx=lc.getContext('2d'),trail=[];let lasRun=false;
+function sizeLas(){const r=devicePixelRatio||1;lc.width=innerWidth*r;lc.height=innerHeight*r;lx.setTransform(r,0,0,r,0,0)}
+sizeLas();addEventListener('resize',sizeLas);
+function addLas(e){trail.push([e.clientX,e.clientY,performance.now()]);if(!lasRun){lasRun=true;requestAnimationFrame(lasLoop)}}
+function lasLoop(now){const LIFE=450;while(trail.length&&now-trail[0][2]>LIFE)trail.shift();
+  lx.clearRect(0,0,innerWidth,innerHeight);
+  if(trail.length){lx.lineCap='round';lx.lineJoin='round';
+    for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i],k=1-(now-b[2])/LIFE;
+      lx.strokeStyle=`rgba(255,40,60,${.55*k})`;lx.lineWidth=4+10*k;lx.beginPath();lx.moveTo(a[0],a[1]);lx.lineTo(b[0],b[1]);lx.stroke()}
+    const h=trail[trail.length-1],k=1-(now-h[2])/LIFE;
+    lx.save();lx.shadowColor='#ff1f3d';lx.shadowBlur=22;lx.fillStyle=`rgba(255,31,61,${Math.max(k,.0)})`;
+    lx.beginPath();lx.arc(h[0],h[1],11,0,7);lx.fill();lx.fillStyle=`rgba(255,255,255,${.85*k})`;lx.beginPath();lx.arc(h[0],h[1],4,0,7);lx.fill();lx.restore();
+    requestAnimationFrame(lasLoop)}else lasRun=false}
+$('tLas').addEventListener('click',()=>setTool('laser'));
 $('tPen').addEventListener('click',()=>setTool('pen'));
 $('tEr').addEventListener('click',()=>setTool('er'));
 for(const b of document.querySelectorAll('.sw'))b.addEventListener('click',()=>{P.color=b.dataset.c;
