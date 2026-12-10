@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Telling Time Worksheet – Lessons 8-6 and 8-7</title>
-<meta name="claude:search" content="An interactive Grade 2 telling-time worksheet with 18 colourful analog clocks. Students type the digital time and build another way to say it, such as minutes after, minutes before, quarter past, half past or quarter to, then check their answers and collect stars. Includes a reminder box, two worked examples, a teacher answer button and a pen for writing on the page.">
+<meta name="claude:search" content="An interactive Grade 2 telling-time worksheet with 18 colourful analog clocks. Students type the digital time and build another way to say it, such as minutes after the hour, quarter past, half past or quarter to, then check their answers and collect stars. Includes a reminder box, two worked examples, a teacher answer button and a pen for writing on the page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -52,15 +52,15 @@ h2{font-size:30px;line-height:1.1;margin:28px 0 12px}
   <ul>
     <li>The short <b style="color:#c62828">red</b> hand shows the <b>hour</b>. The long <b style="color:#1565c0">blue</b> hand shows the <b>minutes</b>.</li>
     <li>Count the minutes by 5s: 5, 10, 15, 20, 25, 30 …</li>
-    <li>Long hand from <b>12 to 6</b> → minutes <b>after</b> the hour.</li>
-    <li>Long hand on <b>9, 10 or 11</b> → minutes <b>before</b> the next hour.</li>
+    <li>Count every minute <b>after</b> the hour, all the way round to 55.</li>
+    <li>Example: 3:50 is <b>50 minutes after 3</b>. At :45 we can also say <b>quarter to</b>.</li>
   </ul>
   <div class="chips">
     <div class="chip" style="background:#e53935"><b>:15</b>quarter past</div>
     <div class="chip" style="background:#1e88e5"><b>:30</b>half past</div>
     <div class="chip" style="background:#43a047"><b>:45</b>quarter to</div>
-    <div class="chip" style="background:#fb8c00"><b>:50</b>10 minutes before</div>
-    <div class="chip" style="background:#8e24aa"><b>:55</b>5 minutes before</div>
+    <div class="chip" style="background:#fb8c00"><b>:50</b>50 minutes after</div>
+    <div class="chip" style="background:#8e24aa"><b>:55</b>55 minutes after</div>
   </div>
 </section>
 
@@ -78,8 +78,8 @@ h2{font-size:30px;line-height:1.1;margin:28px 0 12px}
     <div><h4>Example 1 · after the hour</h4><p>The short hand is just past 4.</p><p>The long hand is on 4. Count by 5s: 5, 10, 15, 20.</p>
     <p class="ans">Time: 4 : 20</p><p class="ans" style="color:var(--blue)">Another way: 20 minutes after 4</p></div></div>
   <div class="ex" style="--c:#1e88e5"><div class="clk" data-h="7" data-m="45" data-c="#1e88e5"></div>
-    <div><h4>Example 2 · before the hour</h4><p>The short hand is almost at 8.</p><p>The long hand is on 9. From 9 to 12: 5, 10, 15.</p>
-    <p class="ans">Time: 7 : 45</p><p class="ans" style="color:var(--blue)">Another way: 15 minutes before 8, or quarter to 8</p></div></div>
+    <div><h4>Example 2 · quarter to</h4><p>The short hand is almost at 8.</p><p>The long hand is on 9. Count by 5s: 5, 10, … 45.</p>
+    <p class="ans">Time: 7 : 45</p><p class="ans" style="color:var(--blue)">Another way: 45 minutes after 7, or quarter to 8</p></div></div>
 </div>
 
 <style>
@@ -159,7 +159,7 @@ h2{font-size:30px;line-height:1.1;margin:28px 0 12px}
 {
 const COLS=["#e53935","#1e88e5","#43a047","#fb8c00","#8e24aa","#00897b","#f4511e","#3949ab","#c0ca33"];
 const T=[[2,10],[9,15],[5,30],[11,25],[3,50],[6,45],[8,5],[1,55],[10,20],[7,15],[4,55],[12,30],[9,50],[3,5],[2,45],[6,25],[11,55],[1,45]];
-const QTY=["5 minutes","10 minutes","15 minutes","20 minutes","25 minutes","30 minutes","quarter","half"];
+const QTY=[5,10,15,20,25,30,35,40,45,50,55].map(n=>n+" minutes").concat(["quarter","half"]);
 const WORDS=["after","past","to"];
 
 function clock(h,m,c){
@@ -183,7 +183,7 @@ grid.innerHTML=T.map(([h,m],i)=>`<div class="q" id="q${i}" style="--c:${COLS[i%9
   <div class="clk">${clock(h,m,COLS[i%9])}</div>
   <div class="row"><span>Time:</span><input inputmode="numeric" maxlength="2" aria-label="Hour" class="hh"><b>:</b><input inputmode="numeric" maxlength="2" aria-label="Minutes" class="mm"></div>
   <div class="row"><span>Another way:</span></div>
-  <div class="row"><select class="qt" aria-label="How many">${opt(QTY,"how many")}</select><select class="wd" aria-label="After or before">${opt(WORDS,"word")}</select><select class="hr" aria-label="Hour">${opt(hrs,"hour")}</select></div>
+  <div class="row"><select class="qt" aria-label="How many">${opt(QTY,"how many")}</select><select class="wd" aria-label="Word">${opt(WORDS,"word")}</select><select class="hr" aria-label="Hour">${opt(hrs,"hour")}</select></div>
   <button class="go" data-i="${i}">Check</button><div class="fb" aria-live="polite"></div></div>`).join("");
 
 function good(i){
@@ -191,10 +191,10 @@ function good(i){
   const hh=+q.querySelector(".hh").value,mm=q.querySelector(".mm").value.trim();
   const timeOk=hh===h&&mm!==""&&+mm===m;
   const qt=q.querySelector(".qt").value,wd=q.querySelector(".wd").value,hr=+q.querySelector(".hr").value;
-  const fwd=wd==="after"||wd==="past",back=wd==="before"||wd==="to",nxt=h%12+1;
-  let way=false;
-  if(m<=30&&fwd&&hr===h){way=qt===m+" minutes"||(m===15&&qt==="quarter")||(m===30&&qt==="half")}
-  if(m>=45&&back&&hr===nxt){way=qt===(60-m)+" minutes"||(m===45&&qt==="quarter")}
+  const nxt=h%12+1;
+  /* every time is said as minutes AFTER the hour; "to" only with quarter (:45), "past" only with quarter and half */
+  const way=(qt===m+" minutes"&&wd==="after"&&hr===h)||(m===15&&qt==="quarter"&&wd==="past"&&hr===h)||
+            (m===30&&qt==="half"&&wd==="past"&&hr===h)||(m===45&&qt==="quarter"&&wd==="to"&&hr===nxt);
   return {timeOk,way};
 }
 let ac;
@@ -233,8 +233,7 @@ document.getElementById("reset").onclick=()=>{celebrated=false;document.querySel
   q.querySelectorAll("input,select").forEach(x=>x.value="");const f=q.querySelector(".fb");f.textContent="";f.className="fb"});update()};
 document.getElementById("key").onclick=()=>{T.forEach(([h,m],i)=>{const q=document.getElementById("q"+i);
   q.querySelector(".hh").value=h;q.querySelector(".mm").value=String(m).padStart(2,"0");
-  q.querySelector(".qt").value=m<=30?m+" minutes":(60-m)+" minutes";q.querySelector(".wd").value=m<=30?"after":"to";
-  q.querySelector(".hr").value=m<=30?h:h%12+1;check(i,true)})};
+  q.querySelector(".qt").value=m+" minutes";q.querySelector(".wd").value="after";q.querySelector(".hr").value=h;check(i,true)})};
 document.getElementById("close").onclick=()=>document.getElementById("win").classList.remove("show");
 
 /* pen */
