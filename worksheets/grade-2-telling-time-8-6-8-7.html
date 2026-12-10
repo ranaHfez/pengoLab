@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Telling Time Worksheet – Lessons 8-6 and 8-7</title>
-<meta name="claude:search" content="An interactive Grade 2 telling-time worksheet with 18 colourful analog clocks. Students type the digital time and build another way to say it, such as minutes after the hour, quarter past, half past or quarter to, then check their answers and collect stars. Includes a reminder box, two worked examples, a teacher answer button and a pen for writing on the page.">
+<meta name="claude:search" content="An interactive Grade 2 telling-time worksheet with 10 colourful analog clocks. Students type the digital time and build another way to say it, such as minutes after the hour, quarter past, half past or quarter to, then check their answers and collect stars. Includes a reminder box, two worked examples, a teacher answer button and a pen for writing on the page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -94,7 +94,7 @@ h2{font-size:30px;line-height:1.1;margin:28px 0 12px}
 .row>span{font-weight:700}
 .q input,.q select{font:inherit;font-size:17px;border:2px solid light-dark(#cfd8dc,#3a4d63);border-radius:10px;padding:6px 6px;background:light-dark(#fff,#0f1e2f);color:var(--ink);min-height:44px}
 .q input{width:58px;text-align:center}
-.q select{flex:1 1 80px}
+.q select{flex:1 1 64px;padding-inline:4px}.q select.qt{flex:2 1 124px}
 .go{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;background:var(--c);color:#fff;min-height:44px;padding:0 18px;cursor:pointer;margin-top:4px}
 .fb{font-weight:700;min-height:26px;margin-top:4px}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
@@ -124,12 +124,12 @@ h2{font-size:30px;line-height:1.1;margin:28px 0 12px}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
 <div class="bar">
-  <b id="score">0 / 18</b><span class="meter"><i id="meter"></i></span>
+  <b id="score">0 / 10</b><span class="meter"><i id="meter"></i></span>
   <button class="fill" id="all">Check all</button>
   <button id="reset">Start again</button>
   <button id="key">Teacher: show answers</button>
 </div>
-<div class="win" id="win"><div><h3>Super job!</h3><p id="winTxt">You read all 18 clocks!</p><button class="go" style="--c:#1565c0" id="close">Close</button></div></div>
+<div class="win" id="win"><div><h3>Super job!</h3><p id="winTxt">You read all 10 clocks!</p><button class="go" style="--c:#1565c0" id="close">Close</button></div></div>
 
 <style>
 .pen{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:6px;align-items:center}
@@ -158,7 +158,7 @@ h2{font-size:30px;line-height:1.1;margin:28px 0 12px}
 <script>
 {
 const COLS=["#e53935","#1e88e5","#43a047","#fb8c00","#8e24aa","#00897b","#f4511e","#3949ab","#c0ca33"];
-const T=[[2,10],[9,15],[5,30],[11,25],[3,50],[6,45],[8,5],[1,55],[10,20],[7,15],[4,55],[12,30],[9,50],[3,5],[2,45],[6,25],[11,55],[1,45]];
+const T=[[4,10],[7,30],[12,15],[9,25],[2,50],[5,45],[11,5],[8,55],[3,20],[6,40]];
 const QTY=[5,10,15,20,25,30,35,40,45,50,55].map(n=>n+" minutes").concat(["quarter","half"]);
 const WORDS=["after","past","to"];
 
@@ -221,7 +221,7 @@ function update(){
 function party(){
   try{window.RM&&RM.progress.done(3)}catch(e){}
   const nm=document.getElementById("sname").value.trim();
-  document.getElementById("winTxt").textContent=(nm?nm+", you":"You")+" read all 18 clocks!";
+  document.getElementById("winTxt").textContent=(nm?nm+", you":"You")+" read all "+T.length+" clocks!";
   document.getElementById("win").classList.add("show");
   for(let k=0;k<70;k++){const d=document.createElement("i");d.className="conf";d.style.left=Math.random()*100+"vw";
     d.style.background=COLS[k%9];d.style.animationDelay=Math.random()*1.2+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
