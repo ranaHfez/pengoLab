@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="shared/theme.css?v=13">
 <link rel="stylesheet" href="shared/home.css?v=12">
 <script src="shared/theme.js?v=12" defer></script>
-<script src="shared/catalog.js?v=19"></script>
+<script src="shared/catalog.js?v=20"></script>
 <style>
   /* Pictures used on this page live in shared/img/ (made from the Pic folder). */
   body.rm-page { background: var(--rm-bg) url("shared/img/pattern-math-doodles.jpg") 0 0 / 520px auto; }
@@ -61,10 +61,12 @@
   .pick.wide .ico { flex: none; width: 76px; height: 76px; margin: 8px 4px 8px 14px; }
   .pick.wide .lab { flex: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center;
                     padding: 10px 14px; font-size: clamp(1.1rem, 2.6vw, 1.5rem); }
-  @media (min-width: 900px) {   /* board and laptop: grades in a row, games and tools stacked beside them */
-    .picker { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; }
-    .pick { grid-column: auto; grid-row: span 2; }
-    .pick.wide { grid-column: 4; grid-row: span 1; }
+  .pick.wide:nth-child(6) { grid-column: span 6; }   /* Interactive Worksheets gets the full row on tablets */
+  @media (min-width: 900px) {   /* board and laptop: grades in a row, games, tools and worksheets stacked beside them */
+    .picker { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, auto); }
+    .pick { grid-column: auto; grid-row: span 3; }
+    .pick.wide, .pick.wide:nth-child(6) { grid-column: 4; grid-row: span 1; min-height: 80px; }
+    .pick.wide .ico { width: 60px; height: 60px; }
   }
   @media (max-width: 520px) {
     .picker { gap: 10px; }
@@ -266,6 +268,6 @@
 
 <footer><img src="shared/img/pengo.png" alt=""> <span data-t="footer">T. Rana Elsisi</span></footer>
 
-<script src="shared/home.js?v=13" defer></script>
+<script src="shared/home.js?v=14" defer></script>
 </body>
 </html>

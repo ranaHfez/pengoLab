@@ -844,5 +844,13 @@ window.CATALOG = {
    "href": "student-tools/area-definition.png",
    "added": "2026-11-15"
   }
+ ],
+ "worksheets": [
+  {
+   "title": "Telling Time: Read the Clock (Grade 2, Lessons 8-6 and 8-7)",
+   "kind": "Interactive worksheet",
+   "href": "worksheets/grade-2-telling-time-8-6-8-7.html",
+   "added": "2026-12-10"
+  }
  ]
 };

@@ -14,6 +14,7 @@
   if (P && !P.gradeOf) P.gradeOf = function () { return ""; };
   var IMG = "shared/img/";
   var TOOLS = C.tools || [];
+  var WORKS = C.worksheets || [];
   var $ = function (id) { return document.getElementById(id); };
 
   function get(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
@@ -38,7 +39,7 @@
     en: {
       title: "Maths Lessons Library", kicker: "enVision Math · Grades 1–3", search: "🔎 Find a lesson…",
       helpBtn: "❓ How to use", langBtn: "عربي", langName: "Switch to Arabic", dark: "Dark mode", light: "Light mode",
-      g: "Grade {g}", games: "Games", tools: "Student Tools", toolsNote: "Tools you can use in any lesson.",
+      g: "Grade {g}", games: "Games", tools: "Student Tools", worksheets: "Interactive Worksheets", toolsNote: "Tools you can use in any lesson.",
       lessonNo: "Lesson {n}", opened: "✓ Opened", done: "⭐ Done", newRibbon: "New!",
       noLessons: "No lessons yet", noMatch: "No lessons match “{q}”.",
       who: "Who is learning today?", whoSub: "Your stars are saved on this device.",
@@ -88,7 +89,7 @@
     ar: {
       title: "مكتبة دروس الرياضيات", kicker: "enVision Math · الصفوف 1–3", search: "🔎 ابحث عن درس…",
       helpBtn: "❓ طريقة الاستخدام", langBtn: "English", langName: "التبديل إلى الإنجليزية", dark: "الوضع الليلي", light: "الوضع النهاري",
-      g: "الصف {g}", games: "الألعاب", tools: "أدوات الطالب", toolsNote: "أدوات تستخدمها في أي درس.",
+      g: "الصف {g}", games: "الألعاب", tools: "أدوات الطالب", worksheets: "أوراق عمل تفاعلية", toolsNote: "أدوات تستخدمها في أي درس.",
       lessonNo: "الدرس {n}", opened: "✓ فتحته", done: "⭐ أنهيته", newRibbon: "جديد!",
       noLessons: "لا توجد دروس بعد", noMatch: "لا توجد دروس تطابق “{q}”.",
       who: "من يتعلّم اليوم؟", whoSub: "نجومك تُحفظ على هذا الجهاز.",
@@ -150,7 +151,8 @@
   var NOUNS = {
     lesson: { en: ["lesson", "lessons"], ar: ["درس", "درسان", "دروس", "درسًا"] },
     game: { en: ["game", "games"], ar: ["لعبة", "لعبتان", "ألعاب", "لعبة"] },
-    tool: { en: ["tool", "tools"], ar: ["أداة", "أداتان", "أدوات", "أداة"] }
+    tool: { en: ["tool", "tools"], ar: ["أداة", "أداتان", "أدوات", "أداة"] },
+    worksheet: { en: ["worksheet", "worksheets"], ar: ["ورقة عمل", "ورقتا عمل", "أوراق عمل", "ورقة عمل"] }
   };
   function count(n, noun) {
     var w = NOUNS[noun][lang];
@@ -174,18 +176,21 @@
     2: { color: "var(--rm-g2)", art: "grade-2.jpg", alt: "Grade 2: Pengo with a hundred chart, coins and a clock" },
     3: { color: "var(--rm-g3)", art: "grade-3.jpg", alt: "Grade 3: Pengo with an array of apples, 3 × 4 = 12" },
     games: { color: "var(--rm-games)", icon: "icon-game.png" },
-    tools: { color: "var(--rm-pink)", icon: "icon-print.png", side: "teacher-and-pengo.jpg", sideAlt: "A teacher and Pengo looking at a hundred chart" }
+    tools: { color: "var(--rm-pink)", icon: "icon-print.png", side: "teacher-and-pengo.jpg", sideAlt: "A teacher and Pengo looking at a hundred chart" },
+    worksheets: { color: "#0f9d8f", icon: "icon-quiz.png" }
   };
-  function gradeLabel(k) { return k === "games" ? t("games") : k === "tools" ? t("tools") : t("g", { g: k }); }
-  var KIND_ICON = { "Games": "icon-game.png", "Practice game": "icon-game.png", "Quiz": "icon-quiz.png", "Practice": "icon-quiz.png", "Printable PDF": "icon-print.png", "Printable poster": "icon-print.png" };
+  var LISTS = { games: C.games, tools: TOOLS, worksheets: WORKS };
+  var NOUN = { games: "game", tools: "tool", worksheets: "worksheet" };
+  function gradeLabel(k) { return LISTS[k] ? t(k) : t("g", { g: k }); }
+  var KIND_ICON = { "Games": "icon-game.png", "Practice game": "icon-game.png", "Quiz": "icon-quiz.png", "Practice": "icon-quiz.png", "Printable PDF": "icon-print.png", "Printable poster": "icon-print.png", "Interactive worksheet": "icon-quiz.png" };
   var tabs = $("tabs"), view = $("view"), search = $("search");
 
-  var counts = { games: C.games.length, tools: TOOLS.length };
+  var counts = { games: C.games.length, tools: TOOLS.length, worksheets: WORKS.length };
   C.grades.forEach(function (g) {
     counts[g.grade] = 0;
     g.topics.forEach(function (tp) { counts[g.grade] += tp.lessons.length; });
   });
-  var keys = C.grades.map(function (g) { return String(g.grade); }).concat(["games"]).concat(TOOLS.length ? ["tools"] : []);
+  var keys = C.grades.map(function (g) { return String(g.grade); }).concat(["games"]).concat(TOOLS.length ? ["tools"] : []).concat(WORKS.length ? ["worksheets"] : []);
   var current = get("rm-home-tab", "1");
   if (P && P.current() && P.gradeOf(P.current())) current = P.gradeOf(P.current());   // start in the child's own grade
   if (keys.indexOf(current) < 0) current = "1";
@@ -196,7 +201,7 @@
     tabs.innerHTML = "";
     keys.forEach(function (k) {
       var G = GRADE[k], b = document.createElement("button"), wide = !G.art;
-      var n = wide ? count(counts[k], k === "games" ? "game" : "tool") : count(counts[k], "lesson");
+      var n = wide ? count(counts[k], NOUN[k]) : count(counts[k], "lesson");
       b.className = "pick" + (wide ? " wide" : ""); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.key = k;
       b.style.setProperty("--c", G.color);
       b.setAttribute("aria-label", gradeLabel(k) + ", " + n);
@@ -252,13 +257,13 @@
 
     shown.forEach(function (k) {
       var G = GRADE[k];
-      if (k === "games" || k === "tools") {
-        var items = (k === "games" ? C.games : TOOLS).filter(function (x) {
+      if (LISTS[k]) {
+        var items = LISTS[k].filter(function (x) {
           return !q || (x.title + " " + (x.skill || "") + " " + (x.kind || "") + " " + gradeLabel(k)).toLowerCase().indexOf(q) >= 0;
         });
         if (!items.length) return;
         var cards = '<div class="grid">' + items.map(function (x) { return card(x, G.color); }).join("") + "</div>";
-        html += head(k, count(items.length, k === "games" ? "game" : "tool"));
+        html += head(k, count(items.length, NOUN[k]));
         html += G.side
           ? '<div class="rm-card panel with-art"><img class="side" src="' + IMG + G.side + '" alt="' + esc(G.sideAlt) + '"><div><p class="panel-note">' + esc(t("toolsNote")) + "</p>" + cards + "</div></div>"
           : '<div class="rm-card panel">' + cards + "</div>";
@@ -369,7 +374,7 @@
   var progressNow = {};
   function mine(item) { return P && P.current() ? progressNow[P.key(RM.root + item.href)] || null : null; }
   function allItems() {
-    var a = C.games.concat(TOOLS);
+    var a = C.games.concat(TOOLS).concat(WORKS);
     C.grades.forEach(function (g) { g.topics.forEach(function (tp) { a = a.concat(tp.lessons); }); });
     return a;
   }
@@ -739,7 +744,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) { el.textContent = t(el.getAttribute("data-t")); });
     search.placeholder = t("search"); search.setAttribute("aria-label", t("search").replace("🔎 ", ""));
     var total = 0; C.grades.forEach(function (g) { total += counts[g.grade]; });
-    $("totals").textContent = count(total, "lesson") + " · " + count(C.games.length, "game") + (TOOLS.length ? " · " + count(TOOLS.length, "tool") : "");
+    $("totals").textContent = count(total, "lesson") + " · " + count(C.games.length, "game") + (TOOLS.length ? " · " + count(TOOLS.length, "tool") : "") + (WORKS.length ? " · " + count(WORKS.length, "worksheet") : "");
     fillHelp(); applyTheme(); buildTabs();
   }
 

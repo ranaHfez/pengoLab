@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telling Time Worksheet – Lessons 8-6 and 8-7</title>
+<meta name="claude:search" content="An interactive Grade 2 telling-time worksheet with 18 colourful analog clocks. Students type the digital time and build another way to say it, such as minutes after, minutes before, quarter past, half past or quarter to, then check their answers and collect stars. Includes a reminder box, two worked examples, a teacher answer button and a pen for writing on the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful classroom worksheet for 7-year-olds, big and clear
+   IDEA: a printed activity sheet that checks itself
+   PICTURE: the clocks themselves, one card each, in the colours of the PDF
+   COLOUR and TYPE: white sheet on sky blue, blue header, one colour per clock; Baloo 2
+   LAYOUT: header, remember strip, examples, grid of clock cards, score bar fixed at bottom */
+:root{color-scheme:light dark;--bg:light-dark(#e3f2fd,#0d1b2a);--card:light-dark(#fff,#16263a);--ink:light-dark(#1b1b1b,#eef3f8);--soft:light-dark(#5f6b77,#a9b8c7);--blue:#1565c0;--ok:#2e7d32;--bad:#d32f2f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(3vw,12px)}
+h2{font-size:30px;line-height:1.1;margin:28px 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- Shared template: Home button and shared pieces. Keep this. -->
+<link rel="stylesheet" href="../shared/theme.css">
+<script src="../shared/theme.js" defer></script>
+</head>
+<body>
+<style>
+.hero{background:var(--blue);color:#fff;border-radius:22px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.hero h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.05}
+.hero p{margin:4px 0 0;font-size:16px;opacity:.92}
+.name{display:flex;gap:8px;align-items:center;font-weight:700}
+.name input{font:inherit;font-size:17px;border:0;border-radius:12px;padding:8px 12px;width:min(240px,60vw)}
+</style>
+<div class="wrap">
+<header class="hero">
+  <div><h1>Telling Time</h1><p>Lesson 8-6: Tell Time to Five Minutes · Lesson 8-7: Tell Time Before and After the Hour</p></div>
+  <label class="name">Name <input id="sname" placeholder="Write your name"></label>
+</header>
+
+<style>
+.rem{background:var(--card);border:3px solid #fb8c00;border-radius:20px;padding:16px 20px;margin-top:18px}
+.rem h3{margin:0 0 6px;color:#e65100;font-size:24px}
+.rem ul{margin:0 0 12px;padding-left:22px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.chip{color:#fff;border-radius:12px;padding:6px;text-align:center;line-height:1.2}
+.chip b{display:block;font-size:22px}
+</style>
+<section class="rem">
+  <h3>Remember</h3>
+  <ul>
+    <li>The short <b style="color:#c62828">red</b> hand shows the <b>hour</b>. The long <b style="color:#1565c0">blue</b> hand shows the <b>minutes</b>.</li>
+    <li>Count the minutes by 5s: 5, 10, 15, 20, 25, 30 …</li>
+    <li>Long hand from <b>12 to 6</b> → minutes <b>after</b> the hour.</li>
+    <li>Long hand on <b>9, 10 or 11</b> → minutes <b>before</b> the next hour.</li>
+  </ul>
+  <div class="chips">
+    <div class="chip" style="background:#e53935"><b>:15</b>quarter past</div>
+    <div class="chip" style="background:#1e88e5"><b>:30</b>half past</div>
+    <div class="chip" style="background:#43a047"><b>:45</b>quarter to</div>
+    <div class="chip" style="background:#fb8c00"><b>:50</b>10 minutes before</div>
+    <div class="chip" style="background:#8e24aa"><b>:55</b>5 minutes before</div>
+  </div>
+</section>
+
+<style>
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.ex{background:var(--card);border-radius:20px;padding:16px;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;border:3px solid var(--c)}
+.ex h4{margin:0;font-size:21px;color:var(--c)}
+.ex p{margin:2px 0}
+.ex .ans{font-weight:800;font-size:19px}
+@media(max-width:600px){.ex{grid-template-columns:110px 1fr}body:has(#penBtn) .rm-dock{bottom:128px}}
+</style>
+<h2>Examples</h2>
+<div class="exs">
+  <div class="ex" style="--c:#e53935"><div class="clk" data-h="4" data-m="20" data-c="#e53935"></div>
+    <div><h4>Example 1 · after the hour</h4><p>The short hand is just past 4.</p><p>The long hand is on 4. Count by 5s: 5, 10, 15, 20.</p>
+    <p class="ans">Time: 4 : 20</p><p class="ans" style="color:var(--blue)">Another way: 20 minutes after 4</p></div></div>
+  <div class="ex" style="--c:#1e88e5"><div class="clk" data-h="7" data-m="45" data-c="#1e88e5"></div>
+    <div><h4>Example 2 · before the hour</h4><p>The short hand is almost at 8.</p><p>The long hand is on 9. From 9 to 12: 5, 10, 15.</p>
+    <p class="ans">Time: 7 : 45</p><p class="ans" style="color:var(--blue)">Another way: 15 minutes before 8, or quarter to 8</p></div></div>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.q{background:var(--card);border:3px solid var(--c);border-radius:20px;padding:14px;position:relative;transition:transform .2s}
+.q.ok{border-color:var(--ok);background:light-dark(#f1f8e9,#14301b)}
+.q.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.num{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
+.q .clk{width:150px;margin:0 auto 6px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.row>span{font-weight:700}
+.q input,.q select{font:inherit;font-size:17px;border:2px solid light-dark(#cfd8dc,#3a4d63);border-radius:10px;padding:6px 6px;background:light-dark(#fff,#0f1e2f);color:var(--ink);min-height:44px}
+.q input{width:58px;text-align:center}
+.q select{flex:1 1 80px}
+.go{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;background:var(--c);color:#fff;min-height:44px;padding:0 18px;cursor:pointer;margin-top:4px}
+.fb{font-weight:700;min-height:26px;margin-top:4px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.star{position:absolute;top:8px;right:12px;font-size:28px;color:#fbc02d;opacity:0;transform:scale(.3);transition:.3s}
+.q.ok .star{opacity:1;transform:scale(1)}
+:focus-visible{outline:3px solid #ff9800;outline-offset:2px}
+</style>
+<h2>Exercises</h2>
+<p style="margin-top:-6px">Read each clock. Write the time. Then choose another way to say it and press <b>Check</b>.</p>
+<div class="grid" id="grid"></div>
+
+<p style="text-align:center;margin-top:28px;font-weight:700;color:var(--soft)">T.Rana Elsisi</p>
+</div>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:10px 12px;z-index:20}
+.bar b{font-size:22px}
+.bar button{font:inherit;font-weight:700;border:2px solid #fff;background:transparent;color:#fff;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+.bar button.fill{background:#fff;color:var(--blue)}
+.meter{width:min(220px,40vw);height:14px;background:rgba(255,255,255,.3);border-radius:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#fbc02d;transition:width .4s}
+.win{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:40}
+.win.show{display:grid}
+.win div{background:#fff;color:#1b1b1b;border-radius:24px;padding:28px 36px;text-align:center;max-width:90vw}
+.win h3{font-size:40px;margin:0;color:var(--blue)}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:39;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<div class="bar">
+  <b id="score">0 / 18</b><span class="meter"><i id="meter"></i></span>
+  <button class="fill" id="all">Check all</button>
+  <button id="reset">Start again</button>
+  <button id="key">Teacher: show answers</button>
+</div>
+<div class="win" id="win"><div><h3>Super job!</h3><p id="winTxt">You read all 18 clocks!</p><button class="go" style="--c:#1565c0" id="close">Close</button></div></div>
+
+<style>
+.pen{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:6px;align-items:center}
+.pen button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25);font:700 13px "Baloo 2",sans-serif}
+.tools{display:none;flex-direction:column;gap:6px;background:var(--card);padding:8px;border-radius:24px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.pen.open .tools{display:flex}
+.tools button.on{outline:3px solid #ff9800}
+#ink{position:absolute;left:0;top:0;z-index:25;pointer-events:none;touch-action:auto}
+#ink.live{pointer-events:auto;touch-action:none;cursor:crosshair}
+</style>
+<div class="pen" id="pen">
+  <button id="penBtn" style="background:#1565c0;color:#fff" aria-label="Pen tools">Pen</button>
+  <div class="tools" id="tools">
+    <button data-col="#d32f2f" style="background:#d32f2f" aria-label="Red pen"></button>
+    <button data-col="#1565c0" style="background:#1565c0" aria-label="Blue pen"></button>
+    <button data-col="#2e7d32" style="background:#2e7d32" aria-label="Green pen"></button>
+    <button data-col="#111" style="background:#111" aria-label="Black pen"></button>
+    <button data-w="3" style="background:#eee">thin</button>
+    <button data-w="7" style="background:#eee">thick</button>
+    <button data-col="erase" style="background:#fff">erase</button>
+    <button id="clr" style="background:#ffcdd2">clear</button>
+  </div>
+</div>
+<canvas id="ink"></canvas>
+
+<script>
+{
+const COLS=["#e53935","#1e88e5","#43a047","#fb8c00","#8e24aa","#00897b","#f4511e","#3949ab","#c0ca33"];
+const T=[[2,10],[9,15],[5,30],[11,25],[3,50],[6,45],[8,5],[1,55],[10,20],[7,15],[4,55],[12,30],[9,50],[3,5],[2,45],[6,25],[11,55],[1,45]];
+const QTY=["5 minutes","10 minutes","15 minutes","20 minutes","25 minutes","30 minutes","quarter","half"];
+const WORDS=["after","past","to"];
+
+function clock(h,m,c){
+  let t="";
+  for(let i=0;i<60;i++){const a=i*6*Math.PI/180,big=i%5==0,r1=big?84:89;
+    t+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+94*Math.sin(a)}" y2="${100-94*Math.cos(a)}" stroke="#333" stroke-width="${big?3:1}"/>`}
+  for(let n=1;n<=12;n++){const a=n*30*Math.PI/180;t+=`<text x="${100+70*Math.sin(a)}" y="${100-70*Math.cos(a)+7}" text-anchor="middle" font-size="21" font-weight="800" fill="#222" font-family="Baloo 2,sans-serif">${n}</text>`}
+  const ma=m*6,ha=(h%12)*30+m*0.5;
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Clock"><circle cx="100" cy="100" r="99" fill="${c}"/><circle cx="100" cy="100" r="90" fill="#fff"/>${t}
+  <line x1="100" y1="100" x2="100" y2="42" stroke="#1565c0" stroke-width="6" stroke-linecap="round" transform="rotate(${ma} 100 100)"/>
+  <line x1="100" y1="100" x2="100" y2="62" stroke="#c62828" stroke-width="10" stroke-linecap="round" transform="rotate(${ha} 100 100)"/>
+  <circle cx="100" cy="100" r="7" fill="#222"/></svg>`;
+}
+document.querySelectorAll(".ex .clk").forEach(d=>d.innerHTML=clock(+d.dataset.h,+d.dataset.m,d.dataset.c));
+
+const opt=(arr,ph)=>`<option value="">${ph}</option>`+arr.map(v=>`<option>${v}</option>`).join("");
+const hrs=[...Array(12)].map((_,i)=>i+1);
+const grid=document.getElementById("grid");
+grid.innerHTML=T.map(([h,m],i)=>`<div class="q" id="q${i}" style="--c:${COLS[i%9]}">
+  <span class="num">${i+1}</span><span class="star">★</span>
+  <div class="clk">${clock(h,m,COLS[i%9])}</div>
+  <div class="row"><span>Time:</span><input inputmode="numeric" maxlength="2" aria-label="Hour" class="hh"><b>:</b><input inputmode="numeric" maxlength="2" aria-label="Minutes" class="mm"></div>
+  <div class="row"><span>Another way:</span></div>
+  <div class="row"><select class="qt" aria-label="How many">${opt(QTY,"how many")}</select><select class="wd" aria-label="After or before">${opt(WORDS,"word")}</select><select class="hr" aria-label="Hour">${opt(hrs,"hour")}</select></div>
+  <button class="go" data-i="${i}">Check</button><div class="fb" aria-live="polite"></div></div>`).join("");
+
+function good(i){
+  const [h,m]=T[i],q=document.getElementById("q"+i);
+  const hh=+q.querySelector(".hh").value,mm=q.querySelector(".mm").value.trim();
+  const timeOk=hh===h&&mm!==""&&+mm===m;
+  const qt=q.querySelector(".qt").value,wd=q.querySelector(".wd").value,hr=+q.querySelector(".hr").value;
+  const fwd=wd==="after"||wd==="past",back=wd==="before"||wd==="to",nxt=h%12+1;
+  let way=false;
+  if(m<=30&&fwd&&hr===h){way=qt===m+" minutes"||(m===15&&qt==="quarter")||(m===30&&qt==="half")}
+  if(m>=45&&back&&hr===nxt){way=qt===(60-m)+" minutes"||(m===45&&qt==="quarter")}
+  return {timeOk,way};
+}
+let ac;
+function beep(ok){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+  const n=ac.currentTime;o.type="triangle";
+  if(ok){o.frequency.setValueAtTime(660,n);o.frequency.setValueAtTime(880,n+.12)}else{o.frequency.setValueAtTime(220,n)}
+  g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+.35);o.start(n);o.stop(n+.36)}catch(e){}}
+function check(i,quiet){
+  const q=document.getElementById("q"+i),fb=q.querySelector(".fb"),{timeOk,way}=good(i);
+  q.classList.remove("no");
+  if(timeOk&&way){q.classList.add("ok");fb.className="fb ok";fb.textContent="Correct! Well done!"}
+  else{q.classList.remove("ok");void q.offsetWidth;q.classList.add("no");fb.className="fb no";
+    fb.textContent=!timeOk&&!way?"Try again: check the time and the other way.":!timeOk?"Look again at the time.":"The time is right! Fix the other way."}
+  if(!quiet)beep(timeOk&&way);
+  update();
+}
+let celebrated=false;
+function update(){
+  const n=document.querySelectorAll(".q.ok").length;
+  document.getElementById("score").textContent=`${n} / ${T.length}`;
+  document.getElementById("meter").style.width=n/T.length*100+"%";
+  if(n===T.length&&!celebrated){celebrated=true;party()}
+}
+function party(){
+  try{window.RM&&RM.progress.done(3)}catch(e){}
+  const nm=document.getElementById("sname").value.trim();
+  document.getElementById("winTxt").textContent=(nm?nm+", you":"You")+" read all 18 clocks!";
+  document.getElementById("win").classList.add("show");
+  for(let k=0;k<70;k++){const d=document.createElement("i");d.className="conf";d.style.left=Math.random()*100+"vw";
+    d.style.background=COLS[k%9];d.style.animationDelay=Math.random()*1.2+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
+}
+grid.addEventListener("click",e=>{const b=e.target.closest(".go");if(b)check(+b.dataset.i)});
+grid.addEventListener("input",e=>{if(e.target.matches(".hh,.mm"))e.target.value=e.target.value.replace(/\D/g,"")});
+document.getElementById("all").onclick=()=>{T.forEach((_,i)=>check(i,true));beep(document.querySelectorAll(".q.ok").length===T.length)};
+document.getElementById("reset").onclick=()=>{celebrated=false;document.querySelectorAll(".q").forEach(q=>{q.classList.remove("ok","no");
+  q.querySelectorAll("input,select").forEach(x=>x.value="");const f=q.querySelector(".fb");f.textContent="";f.className="fb"});update()};
+document.getElementById("key").onclick=()=>{T.forEach(([h,m],i)=>{const q=document.getElementById("q"+i);
+  q.querySelector(".hh").value=h;q.querySelector(".mm").value=String(m).padStart(2,"0");
+  q.querySelector(".qt").value=m<=30?m+" minutes":(60-m)+" minutes";q.querySelector(".wd").value=m<=30?"after":"to";
+  q.querySelector(".hr").value=m<=30?h:h%12+1;check(i,true)})};
+document.getElementById("close").onclick=()=>document.getElementById("win").classList.remove("show");
+
+/* pen */
+const cv=document.getElementById("ink"),cx=cv.getContext("2d"),pen=document.getElementById("pen");
+let col="#d32f2f",w=4,drawing=false,last=null;
+function size(){const W=document.documentElement.scrollWidth,H=document.documentElement.scrollHeight;
+  if(cv.width===W&&cv.height===H)return;const keep=cv.width?cx.getImageData(0,0,cv.width,cv.height):null;
+  cv.width=W;cv.height=H;cv.style.width=W+"px";cv.style.height=H+"px";if(keep)cx.putImageData(keep,0,0)}
+const ro=new ResizeObserver(size);ro.observe(document.body);size();
+document.getElementById("penBtn").onclick=()=>{pen.classList.toggle("open");const on=pen.classList.contains("open");cv.classList.toggle("live",on);
+  document.getElementById("penBtn").textContent=on?"Off":"Pen";size()};
+document.getElementById("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="clr"){cx.clearRect(0,0,cv.width,cv.height);return}
+  if(b.dataset.col){col=b.dataset.col;document.querySelectorAll("[data-col]").forEach(x=>x.classList.toggle("on",x===b))}
+  if(b.dataset.w){w=+b.dataset.w;document.querySelectorAll("[data-w]").forEach(x=>x.classList.toggle("on",x===b))}});
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener("pointerdown",e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drawing)return;const p=pos(e);cx.lineCap="round";cx.lineJoin="round";
+  cx.globalCompositeOperation=col==="erase"?"destination-out":"source-over";cx.strokeStyle=col;cx.lineWidth=col==="erase"?w*5:w;
+  cx.beginPath();cx.moveTo(...last);cx.lineTo(...p);cx.stroke();last=p});
+["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>drawing=false));
+}
+</script>
+</body>
+</html>
