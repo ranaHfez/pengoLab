@@ -851,6 +851,12 @@ window.CATALOG = {
    "kind": "Interactive worksheet",
    "href": "worksheets/grade-2-telling-time-8-6-8-7.html",
    "added": "2026-12-10"
+  },
+  {
+   "title": "Telling Time Worksheet (Grade 2, Lessons 8-6 and 8-7, A4 to print)",
+   "kind": "Printable PDF",
+   "href": "worksheets/grade-2-telling-time-8-6-8-7-printable.pdf",
+   "added": "2026-12-10"
   }
  ]
 };
