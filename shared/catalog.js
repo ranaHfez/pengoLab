@@ -833,6 +833,12 @@ window.CATALOG = {
    "href": "student-tools/clock-tick-tock.html"
   },
   {
+   "title": "Teaching Clock: Move the Hands",
+   "kind": "Interactive tool",
+   "href": "student-tools/teaching-clock.html",
+   "added": "2026-12-10"
+  },
+  {
    "title": "What is Area? (poster)",
    "kind": "Printable poster",
    "href": "student-tools/area-definition.png",
