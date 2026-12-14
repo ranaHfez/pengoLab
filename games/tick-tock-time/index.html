@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tick Tock Time</title>
+<!-- Shared template: colors, fonts, sounds, buttons, mascots. Keep this. -->
+<link rel="stylesheet" href="../../shared/theme.css">
+<script src="../../shared/theme.js" defer></script>
+
+<meta name="claude:search" content="An interactive clock game that teaches children to read the time on an analog clock, step by step, with a slow English voice. The short hour hand is the honest one and the long minute hand jumps five by five from 12. It walks the child through each clock in five guided steps (tap the short hand, tap the hour, tap the long hand, jump by fives, read the time), with endless random clocks and a Test Yourself round of four new clocks with stars and a trophy. Also called a telling-time game or clock reading lesson.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eaf6ff,#0d2236);--card:light-dark(#ffffff,#17344f);--ink:light-dark(#12283c,#eef6ff);--soft:light-dark(#53697e,#a9c0d6);--line:light-dark(#d5e6f3,#2a4b69);--hr:#e5372b;--mn:#1f6fe5;--sun:#ffc928;--ok:#1f9d57}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:light-dark(linear-gradient(#8fd3ff 0,#c9ecff 45%,#e9f8ff 100%),linear-gradient(#0a1830,#13304f)) fixed;color:var(--ink);font:18px/1.5 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,button{font-family:Fredoka,Andika,system-ui,sans-serif}
+button{cursor:pointer;border:0;font-size:20px;color:inherit}
+button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.r{color:var(--hr);font-weight:700}.b{color:var(--mn);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+:root[data-theme=dark] #scene{opacity:.35}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #scene{opacity:.35}}
+.by{display:block;font:600 16px Fredoka,sans-serif;color:#1f6fe5;text-shadow:none;margin-top:4px;letter-spacing:.3px}
+.logo{font-size:36px!important;text-shadow:0 3px 0 rgba(0,0,0,.12)}
+.logo span:nth-child(5n+1){color:#e5372b}.logo span:nth-child(5n+2){color:#ff9f1c}.logo span:nth-child(5n+3){color:#1f9d57}.logo span:nth-child(5n+4){color:#1f6fe5}.logo span:nth-child(5n){color:#c04fd8}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 16px;max-width:1160px;margin:0 auto}
+header h1{margin:0;font-size:30px;line-height:1.05;font-weight:700;flex:1 1 auto}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:var(--card);box-shadow:0 4px 0 rgba(0,0,0,.12);padding:10px 16px;border-radius:999px;font-weight:600;min-height:44px;font-size:17px}
+nav button[aria-current=true]{background:#ff7ab6;color:#fff}
+.stars{display:flex;align-items:center;gap:6px;background:var(--sun);color:#3a2a00;font:700 20px Fredoka,sans-serif;padding:6px 14px;border-radius:999px}
+.stars svg{width:24px;height:24px}
+</style>
+<svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle cx="1080" cy="110" r="70" fill="#ffd84a"/><circle cx="1080" cy="110" r="92" fill="#ffd84a" opacity=".25"/>
+  <g fill="#fff" opacity=".9"><ellipse cx="180" cy="120" rx="90" ry="34"/><ellipse cx="240" cy="98" rx="60" ry="40"/><ellipse cx="620" cy="70" rx="70" ry="26"/><ellipse cx="665" cy="54" rx="44" ry="30"/></g>
+  <path d="M0 690 Q200 600 420 680 T860 660 T1200 640 V800 H0Z" fill="#8ad36b"/><path d="M0 740 Q300 680 600 740 T1200 720 V800 H0Z" fill="#5fbf4a"/>
+  <g fill="#ff7ab6"><circle cx="120" cy="735" r="9"/><circle cx="330" cy="728" r="9"/><circle cx="980" cy="725" r="9"/></g><g fill="#ffd84a"><circle cx="220" cy="750" r="7"/><circle cx="760" cy="752" r="7"/><circle cx="1110" cy="740" r="7"/></g>
+</svg>
+<header>
+  <h1 class="logo"><span>T</span><span>i</span><span>c</span><span>k</span> <span>T</span><span>o</span><span>c</span><span>k</span> <span>T</span><span>i</span><span>m</span><span>e</span><small class="by">by T.Rana Elsisi</small></h1>
+  <nav aria-label="Sections">
+    <button id="tPrac">Practice</button>
+    <button id="tTest">Test yourself</button>
+  </nav>
+  <div class="stars" title="Stars"><svg viewBox="0 0 24 24"><path fill="#e8a400" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><span id="starN">0</span></div>
+</header>
+
+<style>
+main{max-width:1320px;margin:0 auto;padding:0 16px 32px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){main{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}}
+.card{background:var(--card);border-radius:32px;padding:18px;border:5px solid #ffd84a;box-shadow:0 10px 0 rgba(31,111,229,.18)}
+.panel.card{border-color:#ff9fcd}
+.clockbox{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px!important}
+#clock{width:100%;max-width:640px;max-height:62vh;display:block}
+@media(max-width:819px){#clock{max-height:58vh}}
+.hand{pointer-events:none}[data-mode=hand] #hrH,[data-mode=hand] #mnH{pointer-events:all;cursor:pointer}
+#hits circle{pointer-events:none;fill:#ffc928;fill-opacity:0;transition:fill-opacity .3s}[data-mode=num] #hits circle{pointer-events:all;cursor:pointer}
+#hits circle.on{fill-opacity:.55}#hits circle.hint{animation:hint .7s ease-in-out infinite alternate}@keyframes hint{to{fill-opacity:.6}}
+#ghost{transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.hand{transform-origin:170px 170px;transition:transform .65s cubic-bezier(.34,1.56,.64,1),opacity .4s}
+.fade{opacity:.13}
+.glow{animation:glow .8s ease-in-out infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 0 #ffc928)}to{filter:drop-shadow(0 0 9px #ffc928) drop-shadow(0 0 3px #ffc928)}}
+.bub{opacity:0;transition:opacity .3s}
+.showbub .bub{opacity:.35}
+.bub.on{opacity:1!important}
+.bub.on circle{fill:var(--mn)}.bub.on text{fill:#fff}
+.crow{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.crow svg{flex:1 1 auto}
+.jump{flex:none;width:110px;height:110px;border-radius:50%;background:var(--mn);color:#fff;font:700 28px Fredoka,sans-serif;box-shadow:0 7px 0 #1350b0;animation:bounce 1s ease-in-out infinite}
+.jump:active{transform:translateY(5px);box-shadow:0 2px 0 #1350b0}
+.jump[hidden]{display:none}.jump[disabled]{opacity:.45;animation:none}
+@keyframes bounce{50%{transform:translateY(-6px)}}
+@media(max-width:480px){.jump{width:86px;height:86px;font-size:22px}}
+.yt{display:flex;align-items:center;gap:12px;font:700 26px Fredoka,sans-serif;color:var(--mn)}
+.yt i{width:18px;height:18px;border-radius:50%;background:var(--mn);display:block;animation:dot 1s ease-in-out infinite}
+.yt i:nth-child(2){animation-delay:.2s}.yt i:nth-child(3){animation-delay:.4s}
+@keyframes dot{50%{transform:scale(.4);opacity:.4}}
+.mic{display:flex;align-items:center;justify-content:center;gap:12px;min-height:90px;border-radius:24px;background:var(--hr);color:#fff;font:700 28px Fredoka,sans-serif;width:100%;box-shadow:0 7px 0 #a82219}
+.mic svg{width:40px;height:40px}.mic.on{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 7px 0 #a82219,0 0 0 14px rgba(229,55,43,.25)}}
+.heard{font:700 26px Fredoka,sans-serif;text-align:center;min-height:1.3em;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:15px;font-weight:700;border:2px solid currentColor}
+.chip i{width:26px;height:8px;border-radius:4px;background:currentColor;display:block}
+.chip.h{color:var(--hr)}.chip.h i{width:18px;height:11px}
+.chip.m{color:var(--mn)}.chip.m i{width:34px;height:7px}
+#dig{font:700 56px/1 Fredoka,sans-serif;letter-spacing:2px;background:#12283c;color:#ffe680;padding:10px 26px;border-radius:18px;min-width:180px;text-align:center}
+#dig{display:flex;align-items:flex-start;gap:6px;padding:12px 22px 8px!important}
+#dig b{padding-top:2px}.dg{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dg small{font:700 15px Fredoka,sans-serif;letter-spacing:.5px;padding:2px 10px;border-radius:999px;color:#fff}
+.dg.h span{color:#ff6b5e}.dg.h small{background:var(--hr)}.dg.m span{color:#6aa8ff}.dg.m small{background:var(--mn)}
+#dig .q{color:#6e7f90!important}#dig[hidden]{display:none}
+</style>
+<main>
+<section class="card clockbox" aria-label="Clock">
+  <div class="crow">
+  <svg id="clock" viewBox="0 0 340 340" role="img" aria-label="Analog clock">
+    <g id="rim"></g><circle cx="170" cy="170" r="124" fill="#fff"/>
+    <g id="ticks"></g>
+    <g id="nums" font-family="Fredoka,sans-serif" font-weight="700" font-size="33" fill="#12283c" text-anchor="middle" dominant-baseline="central"></g>
+    <g id="bubs" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central"></g>
+    <g id="ghost" class="hand" style="opacity:0"><circle cx="170" cy="18" r="17" fill="none" stroke="#ffc928" stroke-width="6"/></g>
+    <g id="hrH" class="hand" data-tap="hr">
+      <line class="hit" x1="170" y1="190" x2="170" y2="96" stroke="transparent" stroke-width="40" stroke-linecap="round"/>
+      <line x1="170" y1="188" x2="170" y2="122" stroke="#e5372b" stroke-width="19" stroke-linecap="round"/>
+      <circle cx="170" cy="112" r="12" fill="#e5372b"/>
+      <circle cx="166" cy="110" r="2.4" fill="#fff"/><circle cx="174" cy="110" r="2.4" fill="#fff"/>
+      <path d="M165 115 q5 4 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="mnH" class="hand" data-tap="mn">
+      <line class="hit" x1="170" y1="196" x2="170" y2="44" stroke="transparent" stroke-width="34" stroke-linecap="round"/>
+      <line x1="170" y1="194" x2="170" y2="64" stroke="#1f6fe5" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="170" cy="58" r="10" fill="#1f6fe5"/>
+      <circle cx="166.5" cy="56" r="2.2" fill="#fff"/><circle cx="173.5" cy="56" r="2.2" fill="#fff"/>
+      <path d="M166 61 q4 3 8 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </g>
+    <circle cx="170" cy="170" r="9" fill="#12283c"/><circle cx="170" cy="170" r="3.5" fill="#ffc928"/>
+    <g id="hits"></g>
+  </svg>
+  <button class="jump" id="jmp" hidden>Jump!</button>
+  </div>
+  <div class="chips">
+    <span class="chip h"><i></i>Short hand · hour · honest</span>
+    <span class="chip m"><i></i>Long hand · minutes · jumpy</span>
+  </div>
+  <div id="dig" hidden><div class="dg h"><span id="dh">?</span><small>hours</small></div><b>:</b><div class="dg m"><span id="dm">??</span><small>minutes</small></div></div>
+</section>
+
+<style>
+.panel{display:flex;flex-direction:column;gap:16px}
+.steps{display:flex;gap:6px;align-items:center;font-weight:700;color:var(--soft);font-size:15px}
+.steps b{width:34px;height:10px;border-radius:5px;background:var(--line)}
+.steps b.on{background:var(--mn)}
+.path{display:flex;gap:6px;flex-wrap:wrap}.path span{padding:6px 12px;border-radius:999px;font:600 15px Fredoka,sans-serif;background:var(--bg);color:var(--soft)}
+.path span.now{background:var(--sun);color:#3a2a00}.path span.done{background:var(--ok);color:#fff}
+.talkrow{display:flex;gap:12px;align-items:flex-start}
+#talk{font-size:25px;line-height:1.4;margin:0;flex:1;min-height:3em;background:light-dark(#fff6d6,#2a4566);border-radius:22px;padding:12px 16px;position:relative}
+#talk::before{content:"";position:absolute;left:-12px;top:22px;border:8px solid transparent;border-right:12px solid light-dark(#fff6d6,#2a4566);border-left:0}
+#owl{width:92px;height:auto;flex:none;align-self:flex-end}#owl.hop{animation:hop .5s ease 2}@keyframes hop{50%{transform:translateY(-14px) rotate(-6deg)}}
+.say{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.say svg{width:28px;height:28px}
+#ctrl{display:flex;flex-direction:column;gap:14px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.choices.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:420px){.choices.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ch{font-size:32px;font-weight:700;min-height:80px;border-radius:22px;background:light-dark(#fff8df,#203d5c);border:4px solid #ffd84a;box-shadow:0 5px 0 rgba(0,0,0,.12);transition:transform .15s}
+.ch:hover{transform:translateY(-3px)}
+.ch.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.ch.no{opacity:.35;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.nudge .ch:not(.no){animation:nudge 1s ease-in-out 3}
+@keyframes nudge{50%{transform:scale(1.06)}}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:58px;padding:0 24px;border-radius:18px;font-weight:600;background:var(--bg);border:3px solid var(--line)}
+.btn.go{background:var(--mn);color:#fff;border-color:var(--mn)}
+.btn{box-shadow:0 5px 0 rgba(0,0,0,.14)}.btn.big{background:#ff7ab6!important;border-color:#ff7ab6!important;box-shadow:0 7px 0 #d8558f}
+.btn.big{font-size:30px;min-height:86px;flex:1;background:var(--mn);color:#fff;border-color:var(--mn)}
+.btn.next{background:var(--ok);color:#fff;border-color:var(--ok);margin-left:auto}
+.btn[disabled]{opacity:.4;cursor:default}
+.mini{display:flex;gap:6px;align-items:center;font-weight:700;color:var(--soft)}
+.mini svg{width:30px;height:30px}
+input#nm{font:700 30px Fredoka,sans-serif;padding:12px 18px;border-radius:18px;border:4px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.trophy{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.trophy svg{width:150px;height:150px}
+.trophy h2{margin:0;font-size:36px;line-height:1.05}
+.badge{background:var(--sun);color:#3a2a00;padding:8px 18px;border-radius:999px;font:700 20px Fredoka,sans-serif}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.res div{border-radius:16px;padding:8px;text-align:center;font:700 22px Fredoka,sans-serif;background:var(--bg)}
+.res div.y{background:var(--ok);color:#fff}
+.small{font-size:15px;color:var(--soft);margin:0}
+</style>
+<section class="card panel" aria-live="polite">
+  <div class="steps" id="steps"></div>
+  <div class="talkrow">
+    <img id="owl" src="pengo.png" alt="Pengo the penguin">
+    <p id="talk">Hello!</p>
+    <button class="say" id="again" aria-label="Hear it again"><svg viewBox="0 0 24 24"><path fill="#3a2a00" d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+  </div>
+  <div id="ctrl"></div>
+</section>
+</main>
+
+<style>
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.cf{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<div id="fx"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const talk=$('#talk'),ctrl=$('#ctrl'),hrH=$('#hrH'),mnH=$('#mnH'),dig=$('#dig'),clk=$('#clock'),stepsEl=$('#steps');
+const STAR='<svg viewBox="0 0 24 24"><path fill="#ffc928" stroke="#e8a400" stroke-width="1.2" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>';
+const STAR0='<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>';
+
+let name='',stars=0;
+try{name=localStorage.getItem('tt_name')||'';stars=+localStorage.getItem('tt_stars')||0}catch(e){}
+const save=()=>{try{localStorage.setItem('tt_name',name);localStorage.setItem('tt_stars',stars)}catch(e){}};
+$('#starN').textContent=stars;
+
+/* clock face */
+let t='',n='',b='';
+for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?116:108;t+=`<line x1="${170+r1*Math.sin(a)}" y1="${170-r1*Math.cos(a)}" x2="${170+124*Math.sin(a)}" y2="${170-124*Math.cos(a)}" stroke="${i%5?'#5b6b7c':'#12283c'}" stroke-width="${i%5?2.2:5}" stroke-linecap="round"/>`}
+for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;n+=`<text x="${170+82*Math.sin(a)}" y="${170-82*Math.cos(a)}">${i}</text>`}
+for(let i=0;i<12;i++){const a=i*30*Math.PI/180,x=170+152*Math.sin(a),y=170-152*Math.cos(a);b+=`<g class="bub" data-k="${i*5}"><circle cx="${x}" cy="${y}" r="15" fill="#dbe9ff"/><text x="${x}" y="${y}" fill="#1f6fe5">${i===0?'0':i*5}</text></g>`}
+{const cs=['#e5372b','#ff7a1a','#ffc928','#7bc74d','#1f9d57','#1fb5c9','#1f6fe5','#6a5be0','#c04fd8','#ff7ab6','#e5372b','#ff9f1c'];let r='';for(let i=0;i<12;i++){const a1=(i*30-15)*Math.PI/180,a2=(i*30+15)*Math.PI/180,R=131;r+=`<path d="M${170+R*Math.sin(a1)} ${170-R*Math.cos(a1)} A${R} ${R} 0 0 1 ${170+R*Math.sin(a2)} ${170-R*Math.cos(a2)}" stroke="${cs[i]}" stroke-width="14" fill="none"/>`}$('#rim').innerHTML=r}
+$('#ticks').innerHTML=t;$('#nums').innerHTML=n;$('#bubs').innerHTML=b;
+
+let hD=90,mD=0;
+const apply=()=>{hrH.style.transform=`rotate(${hD}deg)`;mnH.style.transform=`rotate(${mD}deg)`};
+const fwd=(cur,tg)=>{tg=((tg%360)+360)%360;let d=cur-((cur%360)+360)%360+tg;if(d<cur)d+=360;return d};
+function setClock(h,m){hD=fwd(hD,(h%12)*30+m*.5);mD=fwd(mD,m*6);apply()}
+function minZero(){mD=fwd(mD,0);apply()}
+function lit(k){document.querySelectorAll('.bub').forEach(g=>{const d=+g.dataset.k;g.classList.toggle('on',d===0||d<=k)})}
+function bubs(on){clk.classList.toggle('showbub',on);if(!on)document.querySelectorAll('.bub').forEach(g=>g.classList.remove('on'))}
+function hand(el,c){el.classList.remove('glow','fade');if(c)el.classList.add(c)}
+function reset(){hand(hrH);hand(mnH);bubs(false);dig.hidden=true}
+apply();
+
+/* voice */
+let voice=null;
+const SS='speechSynthesis' in window;
+function pick(){const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const pref=['Aria Online','Jenny Online','Ava Online','Emma Online','Google US English','Samantha','Microsoft Aria','Microsoft Jenny','Karen','Google UK English Female','Moira','Tessa','Serena','Daniel'];for(const p of pref){const v=vs.find(v=>v.name.includes(p));if(v)return v}return vs.find(v=>/en.US/i.test(v.lang))||vs[0]||null}
+if(SS){voice=pick();speechSynthesis.onvoiceschanged=()=>{voice=pick()}}
+let lastText='';
+function speak(text){lastText=text;return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};
+  if(!SS){setTimeout(fin,400+text.split(' ').length*380);return}
+  speechSynthesis.cancel();
+  const parts=text.split(/(?<=[.!?])\s+/).filter(Boolean);
+  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';u.rate=.8;u.pitch=1.08;if(i===parts.length-1){u.onend=fin;u.onerror=fin}speechSynthesis.speak(u)});
+  setTimeout(fin,2500+text.length*120)})}
+function say(html){talk.innerHTML=html;return speak(html.replace(/<[^>]+>/g,''))}
+$('#again').onclick=()=>speak(lastText);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* dictation */
+let dict=null;
+let curL=null,curEnd=null;
+function initDict(d){if(!d)return;dict=d;d.onPartial(({text})=>{curL&&curL.p(text)});d.onFinal(({text})=>{curL&&curL.f(text)});d.onState(({state})=>{if(state==='idle'&&curL)curL.idle()})}
+try{window.claude&&window.claude.use('dictation').then(initDict).catch(()=>{})}catch(e){}
+const micHTML=l=>dict?`<button class="mic" id="mic" data-l="${l}">${MIC}<span>${l}</span></button><div class="heard" id="hd"></div>`:'';
+function stopListen(){if(curEnd)curEnd('abort')}
+/* call straight from a click */
+function listen(btn,onText,onDone,ms=7000){
+  stopListen();if(SS)speechSynthesis.cancel();clearTimeout(idleT);
+  let p;try{p=dict.start()}catch(e){p=Promise.reject(e)}
+  let fin='',done=false,to=0;const lab=btn.dataset.l;
+  const show=t=>{const e=$('#hd');if(e)e.textContent=t};
+  const end=async why=>{if(done)return;done=true;clearTimeout(to);curL=null;curEnd=null;try{await dict.stop()}catch(e){}
+    btn.classList.remove('on');const sp=btn.querySelector('span');if(sp)sp.textContent=lab;if(why!=='abort')onDone(fin,why)};
+  const bump=()=>{clearTimeout(to);to=setTimeout(()=>end('timeout'),ms)};
+  curL={p:t=>{bump();const x=(fin+' '+t).trim();show(x);if(onText(x))end('ok')},f:t=>{bump();fin=(fin+' '+t).trim();show(fin);if(onText(fin))end('ok')},idle:()=>end('idle')};
+  curEnd=end;btn.classList.add('on');btn.querySelector('span').textContent='Listening...';show('');bump();
+  Promise.resolve(p).catch(()=>{if(done)return;done=true;clearTimeout(to);curL=null;curEnd=null;dict=null;btn.remove();show('');onDone('','denied')});
+}
+const W={zero:0,oh:0,o:0,one:1,two:2,to:2,too:2,three:3,four:4,for:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50};
+function nums(t){t=t.toLowerCase().replace(/o'? ?clock/g,' 00 ');const out=[];const tk=t.match(/\d+|[a-z]+/g)||[];
+  for(let i=0;i<tk.length;i++){let x=tk[i];
+    if(/^\d+$/.test(x)){if(x.length>=3&&x.length<=4){out.push(+x.slice(0,-2),+x.slice(-2))}else out.push(+x);continue}
+    if(x in W){let v=W[x];if(v>=20&&tk[i+1] in W&&W[tk[i+1]]<10&&W[tk[i+1]]>0){v+=W[tk[++i]]}out.push(v)}}
+  return out}
+function heardOk(t,h,m){const a=nums(t);const i=a.indexOf(h);if(i<0)return false;if(m===0)return true;return a.slice(i+1).includes(m)}
+const MIC0='<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9z"/></svg>';
+
+const MIC=MIC0;
+/* sounds + fx */
+let ac=null;
+function tone(f,s,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t0=ac.currentTime+s;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.25,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.start(t0);o.stop(t0+d+.05)}catch(e){}}
+const chime=()=>{const o=document.getElementById('owl');if(o){o.classList.remove('hop');void o.offsetWidth;o.classList.add('hop')}tone(660,0,.25);tone(880,.12,.3);tone(1320,.24,.4)};
+const boop=()=>{tone(300,0,.2);tone(240,.15,.25)};
+const pop=()=>tone(520+Math.random()*200,0,.15);
+function confetti(nn=50){const fx=$('#fx'),cs=['#e5372b','#1f6fe5','#ffc928','#1f9d57','#ff7ab6'];for(let i=0;i<nn;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%5];d.style.animationDuration=(1.6+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.4+'s';fx.appendChild(d);setTimeout(()=>d.remove(),4200)}}
+function addStar(k=1){stars+=k;$('#starN').textContent=stars;save()}
+
+/* helpers */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=(h,m)=>h+':'+String(m).padStart(2,'0');
+const spokenTime=(h,m)=>m===0?`${h} o'clock`:m<10?`${h} oh ${m}`:`${h} ${m}`;
+const N=()=>name||'friend';
+const praise=()=>shuf([`Great job, ${N()}!`,`Super, ${N()}! You are a clock star!`,`Wow, ${N()}! Well done!`,`Yes! You got it, ${N()}!`,`Amazing work, ${N()}!`,`Fantastic, ${N()}! Keep going!`,`I am so proud of you, ${N()}!`])[0];
+const oops=()=>shuf([`Nice try, ${N()}. Let us look again.`,`Almost, ${N()}! You can do it.`,`Oops! Try again, ${N()}. I know you can.`])[0];
+let run=0,idleT=0,cur='';
+function idle(text){clearTimeout(idleT);const id=run;idleT=setTimeout(()=>{if(id===run&&!curL){document.querySelector('.choices')?.classList.add('nudge');speak(text)}},11000)}
+function randTime(){return{h:rnd(1,12),m:rnd(0,11)*5}}
+function hourWords(h,m){return m===0?`The honest <span class="r">short hand</span> points right at ${h}. So the hour is ${h}.`:`The honest <span class="r">short hand</span> has just passed ${h}. So the hour is ${h}.`}
+
+/* choices */
+function choices(list,right,onPick,four){
+  const box=document.createElement('div');box.className='choices'+(four?' four':'');
+  box.innerHTML=list.map(v=>`<button class="ch" data-v="${v}">${v}</button>`).join('');
+  box.onclick=e=>{const btn=e.target.closest('.ch');if(!btn||btn.classList.contains('no')||box.dataset.done)return;clearTimeout(idleT);box.classList.remove('nudge');
+    const okk=btn.dataset.v==String(right);if(okk){btn.classList.add('ok');box.dataset.done=1;chime()}else{btn.classList.add('no');boop()}onPick(okk,btn,box)};
+  return box}
+function timeOpts(h,m,k=3){const c=fmt(h,m),s=new Set([c]);const nx=h%12+1,pv=h===1?12:h-1;
+  const cand=shuf([fmt(m===0?12:m/5,(h*5)%60),fmt(nx,m),m>0&&m<60?fmt(h,m/5):null,fmt(h,(m+15)%60),fmt(pv,m),fmt(h,(m+30)%60)].filter(Boolean));
+  cand.sort((a,b)=>(b===fmt(m===0?12:m/5,(h*5)%60))-(a===fmt(m===0?12:m/5,(h*5)%60)));
+  for(const x of cand){if(s.size>=k)break;s.add(x)}return shuf([...s])}
+
+/* minute count animation */
+async function countTo(m,id){bubs(true);minZero();lit(0);hand(mnH,'glow');await wait(500);
+  for(let k=5;k<=m;k+=5){if(id!==run)return false;mD+=30;apply();lit(k);pop();await speak(String(k));await wait(150)}
+  hand(mnH);return id===run}
+
+function steps(i,total){stepsEl.innerHTML=i?`<span>Step ${i} of ${total}</span>`+Array.from({length:total},(_,k)=>`<b class="${k<i?'on':''}"></b>`).join(''):''}
+function minis(n,total=3){return `<div class="mini">${Array.from({length:total},(_,k)=>k<n?STAR:STAR0).join('')}</div>`}
+
+/* screens */
+const S={};
+function go(k){stopListen();run++;$('#jmp').hidden=true;clearTimeout(idleT);if(SS)speechSynthesis.cancel();reset();hand(document.querySelector('#ghost'));$('#ghost').style.opacity=0;clk.dataset.mode='';hits(false);cur=k;ctrl.innerHTML='';stepsEl.innerHTML='';
+  if(!name&&k!=='hello'){S.hello(k);navUpd();return}S[k]();navUpd();window.scrollTo({top:0,behavior:'smooth'})}
+function navUpd(){const m={tPrac:/^prac/,tTest:/^test/};for(const id in m)$('#'+id).setAttribute('aria-current',m[id].test(cur))}
+$('#tPrac').onclick=()=>go('prac');$('#tTest').onclick=()=>go('test');
+
+/* number hit areas */
+let hh='';for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;hh+=`<circle data-tap="${i}" cx="${170+82*Math.sin(a)}" cy="${170-82*Math.cos(a)}" r="24"/>`}
+$('#hits').innerHTML=hh;
+function hits(clear){document.querySelectorAll('#hits circle').forEach(c=>c.classList.remove('on','hint'))}
+let onTap=null;
+clk.addEventListener('click',e=>{const t=e.target.closest('[data-tap]');if(t&&onTap)onTap(t.dataset.tap,t)});
+
+S.hello=(after='prac')=>{cur='hello';setClock(10,10);
+  talk.innerHTML='Hi! I am Pengo. What is your name?';
+  ctrl.innerHTML=`<input id="nm" maxlength="20" placeholder="Type your name" autocomplete="off" value="${name}"><button class="btn big" id="st">Let's start!</button>`;
+  const f=()=>{const v=$('#nm').value.replace(/[<>&"'`]/g,'').trim();if(!v){$('#nm').focus();return}name=v;save();go(after)};
+  $('#st').onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f()};
+};
+
+/* Practice: guided step by step */
+const PATH=['Short hand','Hour','Long hand','Count','Time'];
+function path(i){stepsEl.innerHTML=`<div class="path">${PATH.map((p,k)=>`<span class="${k<i?'done':k===i?'now':''}">${k+1}. ${p}</span>`).join('')}</div>`}
+let done5=0,lastT='';
+S.prac=()=>{
+  ctrl.innerHTML=`<div id="q"></div><div id="va"></div><div class="row"><button class="btn" id="chg">Change name</button><button class="btn next" id="tt">Test yourself</button></div>`;
+  $('#tt').onclick=()=>go('test');$('#chg').onclick=()=>{name='';go('hello')};
+  clockRound(true);
+};
+async function clockRound(first){
+  stopListen();const id=++run;reset();hits();$('#jmp').hidden=true;onTap=null;clk.dataset.mode='';$('#q').innerHTML='';$('#va').innerHTML='';
+  let h,m;do{({h,m}=randTime())}while(fmt(h,m)===lastT);lastT=fmt(h,m);
+  setClock(h,m);$('#dh').textContent='?';$('#dm').textContent='??';$('#dh').className=$('#dm').className='q';dig.hidden=false;
+  const g=$('#ghost');g.style.opacity=0;
+  const va=$('#va');
+  const mic=(label,onText,onDone,ms)=>{va.innerHTML=micHTML(label);const b=$('#mic');if(b)b.onclick=()=>listen(b,onText,onDone,ms)};
+  const notHeard=()=>say(`I could not hear you, ${N()}. Tap the microphone and say it again.`);
+  /* step 1 */
+  const step1=async()=>{path(0);let miss=0;clk.dataset.mode='hand';
+    const ok=async()=>{onTap=null;clk.dataset.mode='';va.innerHTML='';hand(hrH,'glow');hand(mnH,'fade');pop();const j=++run;await say(`Yes, ${N()}! That is the honest <span class="r">short hand</span>. It tells the hour.`);if(j===run)step2()};
+    const bad=async()=>{miss++;boop();if(miss>=2)hand(hrH,'glow');await say(`That one is the <span class="b">long hand</span>. Find the <span class="r">short</span> one!`)};
+    onTap=v=>{clearTimeout(idleT);v==='hr'?ok():v==='mn'?bad():0};
+    mic('Or say: short hand',t=>/short|long/i.test(t),(t,w)=>{/short/i.test(t)?ok():/long/i.test(t)?bad():w!=='denied'&&notHeard()});
+    await say(`${first?`Hi ${N()}! Let us read this clock together. `:''}Step 1. Find the <span class="r">short hand</span>. Tap it, or say: short hand!`);
+    idle(`${N()}, tap the short red hand.`)};
+  /* step 2 */
+  const step2=async()=>{path(1);let miss=0;clk.dataset.mode='num';const nx=h%12+1;
+    const ok=async()=>{onTap=null;clk.dataset.mode='';va.innerHTML='';hits();document.querySelector(`#hits [data-tap="${h}"]`).classList.add('on');chime();$('#dh').textContent=h;$('#dh').className='';const j=++run;
+      await say(`Great, ${N()}! The hour is ${h}.`);if(j===run)step3()};
+    const bad=async v=>{miss++;boop();if(miss>=2)document.querySelector(`#hits [data-tap="${h}"]`).classList.add('hint');
+      if(m>0&&v===nx)await say(`Not yet! The <span class="r">short hand</span> did not reach ${nx}. Which number did it just pass?`);
+      else await say(`${v?`You said ${v}. `:''}Look again, ${N()}. Follow the <span class="r">red hand</span> to its number.`)};
+    onTap=v=>{v=+v;if(!v)return;clearTimeout(idleT);v===h?ok():bad(v)};
+    mic('Or say the number',t=>nums(t).some(x=>x>=1&&x<=12),(t,w)=>{const n=nums(t).find(x=>x>=1&&x<=12);n===h?ok():n?bad(n):w!=='denied'&&notHeard()});
+    await say(m===0?`Step 2. Where does the <span class="r">short hand</span> point? Tap the number, or say it!`:`Step 2. The <span class="r">short hand</span> is between two numbers. Which number did it just pass? Tap it, or say it!`);
+    idle(`${N()}, what number is the short hand on?`)};
+  /* step 3 */
+  const step3=async()=>{path(2);let miss=0;hand(hrH,'fade');hand(mnH);clk.dataset.mode='hand';
+    const ok=async()=>{onTap=null;clk.dataset.mode='';va.innerHTML='';hand(mnH,'glow');pop();const j=++run;await say(`Yes! The jumpy <span class="b">long hand</span>. It tells the minutes.`);if(j===run)step4()};
+    const bad=async()=>{miss++;boop();if(miss>=2)hand(mnH,'glow');await say(`That is the <span class="r">short hand</span>. Now find the <span class="b">long</span> one!`)};
+    onTap=v=>{clearTimeout(idleT);v==='mn'?ok():v==='hr'?bad():0};
+    mic('Or say: long hand',t=>/short|long/i.test(t),(t,w)=>{/long/i.test(t)?ok():/short/i.test(t)?bad():w!=='denied'&&notHeard()});
+    await say(`Step 3. Now find the <span class="b">long hand</span>. Tap it, or say: long hand!`);idle(`${N()}, tap the long blue hand.`)};
+  /* step 4 */
+  const step4=async()=>{path(3);
+    if(m===0){const j=++run;await say(`Step 4. The <span class="b">long hand</span> is on 12. No jumps! That means o'clock.`);if(j!==run)return;$('#dm').textContent='00';$('#dm').className='';step5();return}
+    bubs(true);lit(0);let k=0;g.style.transition='none';g.style.transform='rotate(0deg)';g.getBoundingClientRect();g.style.transition='';g.style.opacity=1;
+    const jb=$('#jmp');jb.hidden=false;jb.disabled=false;let fin=false;
+    const reached=async()=>{if(fin)return;fin=true;stopListen();va.innerHTML='';jb.disabled=true;$('#dm').textContent=String(m).padStart(2,'0');$('#dm').className='';chime();const j=++run;
+      await say(`${m}! Stop! We reached the <span class="b">long hand</span>. ${m} minutes!`);if(j===run){jb.hidden=true;step5()}};
+    const jumpOnce=()=>{if(k>=m)return;k+=5;g.style.transform=`rotate(${k*6}deg)`;lit(k);pop();talk.innerHTML=`<span class="b">${k}</span>... ${k<m?'Jump again!':''}`};
+    jb.onclick=async()=>{if(k>=m||fin)return;stopListen();clearTimeout(idleT);jumpOnce();const j=++run;
+      if(k<m){await speak(String(k));if(j===run)idle(`Tap Jump, ${N()}!`)}else reached()};
+    mic('Or count out loud: 5, 10, 15...',t=>{let e=5;for(const x of nums(t)){if(x===e&&e<=m)e+=5}while(k<e-5)jumpOnce();return k>=m},
+      (t,w)=>{if(k>=m){reached();return}if(w==='denied')return;say(`Keep going, ${N()}! Tap the microphone and count again, or tap Jump.`)},12000);
+    await say(`Step 4. Start at 12. Count by 5 until we reach the <span class="b">long hand</span>. Tap the blue Jump button, or tap the microphone and count out loud!`);idle(`Tap Jump, ${N()}!`)};
+  /* step 5 */
+  const finish=async(j,heard)=>{va.innerHTML='';addStar();done5++;
+    $('#q').innerHTML=`<button class="btn big" id="nxt">Next clock</button>`;$('#nxt').onclick=()=>clockRound(false);
+    if(done5%5===0){confetti(90);await say(`${heard?`I heard ${fmt(h,m)}! `:''}WOW, ${N()}! ${done5} clocks! You are a super clock reader!`)}
+    else{confetti(25);await say(`${heard?`I heard ${fmt(h,m)}! `:''}${praise()}`)}
+    if(j===run){path(5);idle(`Tap Next clock, ${N()}!`)}};
+  const step5=async()=>{path(4);hand(hrH);hand(mnH);g.style.opacity=0;bubs(false);
+    const j=++run;const T=spokenTime(h,m);
+    await say(`Step 5. The time is <b>${fmt(h,m)}</b>. Listen: ${T}.`);if(j!==run)return;
+    if(dict){micTry(0);return}
+    for(let r=1;r<=2;r++){
+      await say(`${r===1?'Say it with me':'One more time'}: <b>${fmt(h,m)}</b>`);if(j!==run)return;
+      $('#q').innerHTML=`<div class="yt"><i></i><i></i><i></i> Your turn! Say: ${fmt(h,m)}</div>`;
+      await wait(5000);if(j!==run)return;}
+    $('#q').innerHTML='';finish(j,false)};
+  const micTry=async tries=>{const j=++run;const T=spokenTime(h,m);
+    mic('Tap and say the time',t=>heardOk(t,h,m),async(t,w)=>{const k=++run;
+      if(heardOk(t,h,m)){chime();finish(k,true);return}
+      if(w==='denied'){$('#q').innerHTML=`<div class="yt"><i></i><i></i><i></i> Your turn! Say: ${fmt(h,m)}</div>`;await say(`Say it with me: <b>${fmt(h,m)}</b>`);if(k!==run)return;await wait(5000);if(k===run){$('#q').innerHTML='';finish(k,false)}return}
+      boop();
+      if(tries>=1){await say(`Good try, ${N()}! It is ${fmt(h,m)}. ${T}.`);if(k===run)finish(k,false);return}
+      await say(t?`I heard: ${t.replace(/[<>&]/g,'')}. Let us try again. Say: <b>${fmt(h,m)}</b>`:`I could not hear you, ${N()}. Tap the microphone and say it loud: <b>${fmt(h,m)}</b>`);
+      if(k===run)micTry(tries+1)});
+    await say(`${tries?'':'Your turn! '}Tap the red microphone and say: <b>${fmt(h,m)}</b>`);
+    if(j===run)idle(`${N()}, tap the red microphone.`)};
+  step1();
+}
+
+/* Test yourself: 4 different clocks */
+S.test=async()=>{onTap=null;const set=new Set(),qs=[];while(qs.length<4){const{h,m}=randTime(),k=fmt(h,m);if(!set.has(k)&&!qs.some(q=>q.h===h)){set.add(k);qs.push({h,m})}}
+  const res=[];let idx=0;
+  const ask=async()=>{const i=++run;reset();const{h,m}=qs[idx];setClock(h,m);steps(idx+1,4);
+    const box=choices(timeOpts(h,m,4),fmt(h,m),async(okk,btn,bx)=>{stopListen();$('#va').innerHTML='';const j=++run;bx.dataset.done=1;res.push(okk);
+      if(!okk){bx.querySelectorAll('.ch').forEach(c=>{if(c.dataset.v===fmt(h,m))c.classList.add('ok')})}
+      $('#dh').textContent=h;$('#dm').textContent=String(m).padStart(2,'0');$('#dh').className=$('#dm').className='';dig.hidden=false;
+      if(okk){addStar();await say(`${praise()}`)}else await say(`Good try, ${N()}! It is ${spokenTime(h,m)}.`);
+      if(j!==run)return;await wait(400);if(j!==run)return;idx++;idx<4?ask():done()},true);
+    $('#q').replaceChildren(box);
+    $('#va').innerHTML=micHTML('Or say the time');const mb=$('#mic');
+    if(mb)mb.onclick=()=>listen(mb,t=>heardOk(t,h,m),(t,w)=>{if(box.dataset.done)return;
+      if(heardOk(t,h,m)){$('#va').innerHTML='';box.querySelector(`.ch[data-v="${fmt(h,m)}"]`).click()}
+      else if(w!=='denied')say(t?`I heard: ${t.replace(/[<>&]/g,'')}. Try again, or tap your answer.`:`I could not hear you. Try again, or tap your answer.`)});
+    await say(idx===0?`Test yourself, ${N()}! 4 clocks. Clock 1. What time is it?`:`Clock ${idx+1}. What time is it?`);
+    if(i===run)idle(`${N()}, short hand first. Then count the jumps.`)};
+  const done=async()=>{const i=++run;reset();stepsEl.innerHTML='';const sc=res.filter(Boolean).length;addStar(sc===4?3:1);setClock(10,10);
+    confetti(sc>=3?120:60);chime();
+    const title=sc===4?'Clock Champion':sc>=2?'Clock Star':'Clock Explorer';
+    ctrl.innerHTML=`<div class="trophy">
+      <svg viewBox="0 0 120 120"><path d="M30 18h60v26a30 30 0 0 1-60 0z" fill="#ffc928" stroke="#c98a00" stroke-width="3"/><path d="M30 26H16a14 14 0 0 0 16 20M90 26h14a14 14 0 0 1-16 20" fill="none" stroke="#c98a00" stroke-width="5"/><rect x="52" y="72" width="16" height="16" fill="#e8a400"/><rect x="36" y="88" width="48" height="14" rx="4" fill="#1f6fe5"/><path d="M60 28l4.5 9.5 10.5 1.3-7.7 7.1 2 10.3L60 51.1l-9.3 5.1 2-10.3-7.7-7.1 10.5-1.3z" fill="#fff"/></svg>
+      <h2 id="tw"></h2><span class="badge">${title}</span>
+      <div class="res">${res.map((r,k)=>`<div class="${r?'y':''}">${fmt(qs[k].h,qs[k].m)}</div>`).join('')}</div>
+      <p class="small">You earned ${sc===4?3:1} bonus star${sc===4?'s':''}!</p></div>
+      <div class="row"><button class="btn big" id="ag">4 new clocks</button></div><div class="row"><button class="btn" id="pp">Practice more</button></div>`;
+    $('#tw').textContent=`${N()}, you got ${sc} of 4!`;
+    $('#ag').onclick=()=>go('test');$('#pp').onclick=()=>go('prac');
+    const msg=sc===4?`Hooray, ${N()}! 4 out of 4! You are a Clock Champion! I am so proud of you!`:sc>=2?`Great work, ${N()}! You got ${sc} out of 4. You are a Clock Star! Let us play again and get all 4!`:`Good job for trying, ${N()}! You got ${sc} out of 4. Let us practice a little more!`;
+    await say(msg)};
+  ctrl.innerHTML=`<div id="q"></div><div id="va"></div>`;
+  ask();
+};
+
+go(name?'prac':'hello');
+}
+</script>
+</body>
+</html>

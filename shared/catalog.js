@@ -741,6 +741,13 @@ window.CATALOG = {
        "kind": "Interactive lesson",
        "href": "grade-3/topic-7-represent-and-interpret-data/7-4-solve-word-problems-using-graphs/index.html",
        "added": "2026-12-05"
+      },
+      {
+       "lesson": "",
+       "title": "Graphs and Area Quiz (review)",
+       "kind": "Quiz",
+       "href": "grade-3/topic-7-represent-and-interpret-data/graphs-and-area-quiz.html",
+       "added": "2026-12-14"
       }
      ]
     }
@@ -799,6 +806,12 @@ window.CATALOG = {
    "title": "Tens Train Adventure",
    "skill": "Place value",
    "href": "games/tens-train-adventure.html"
+  },
+  {
+   "title": "Tick Tock Time",
+   "skill": "Telling time",
+   "href": "games/tick-tock-time/index.html",
+   "added": "2026-12-14"
   }
  ],
  "tools": [
