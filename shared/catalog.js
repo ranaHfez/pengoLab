@@ -872,7 +872,7 @@ window.CATALOG = {
    "added": "2026-12-10"
   },
   {
-   "title": "Math Fun Review (Grade 2, Lessons 4-6 to 8-7, printable revision sheet)",
+   "title": "Math Fun Review (Grade 2, Lessons 4-6 to 8-7, A4 to print)",
    "kind": "Printable PDF",
    "href": "worksheets/grade-2-math-fun-review-printable.pdf",
    "added": "2026-12-15"
