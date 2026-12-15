@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../../shared/theme.css">
 <script src="../../shared/theme.js" defer></script>
 
-<meta name="claude:search" content="An interactive clock game that teaches children to read the time on an analog clock, step by step, with a slow English voice. The short hour hand is the honest one and the long minute hand jumps five by five from 12. It walks the child through each clock in five guided steps (tap the short hand, tap the hour, tap the long hand, jump by fives, read the time), with endless random clocks and a Test Yourself round of four new clocks with stars and a trophy. Also called a telling-time game or clock reading lesson.">
+<meta name="claude:search" content="An interactive clock game that teaches children to read the time on an analog clock, step by step, with a slow English voice. The short hour hand is the honest one and the long minute hand jumps five by five from 12. It walks the child through each clock in five guided steps (tap the short hand, tap the hour, tap the long hand, jump by fives, read the time), with endless random clocks, an After and Before section (how many minutes after or before the hour), and a Test Yourself round of four new clocks with stars and a trophy. Also called a telling-time game or clock reading lesson.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -50,6 +50,7 @@ nav button[aria-current=true]{background:#ff7ab6;color:#fff}
   <nav aria-label="Sections">
     <button id="tPrac">Practice</button>
     <button id="tTest">Test yourself</button>
+    <button id="tAB">After &amp; Before</button>
   </nav>
   <div class="stars" title="Stars"><svg viewBox="0 0 24 24"><path fill="#e8a400" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><span id="starN">0</span></div>
 </header>
@@ -106,6 +107,8 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 32px;display:grid;gap:16px;gr
   <div class="crow">
   <svg id="clock" viewBox="0 0 340 340" role="img" aria-label="Analog clock">
     <g id="rim"></g><circle cx="170" cy="170" r="124" fill="#fff"/>
+    <g id="halves"><path d="M170 170 L170 46 A124 124 0 0 1 170 294 Z" fill="#c9f2bf"/><path d="M170 170 L170 294 A124 124 0 0 1 170 46 Z" fill="#ffd9b5"/><line x1="170" y1="46" x2="170" y2="294" stroke="#12283c" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="200" y="130" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#16803f" text-anchor="middle">after</text><text x="140" y="130" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#c25a00" text-anchor="middle">before</text></g>
     <g id="ticks"></g>
     <g id="nums" font-family="Fredoka,sans-serif" font-weight="700" font-size="33" fill="#12283c" text-anchor="middle" dominant-baseline="central"></g>
     <g id="bubs" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central"></g>
@@ -133,6 +136,7 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 32px;display:grid;gap:16px;gr
     <span class="chip h"><i></i>Short hand · hour · honest</span>
     <span class="chip m"><i></i>Long hand · minutes · jumpy</span>
   </div>
+  <div id="sent" hidden><b id="sm" class="q">?</b> minutes <b id="sw" class="q">?</b> <b id="sh" class="q">?</b></div>
   <div id="dig" hidden><div class="dg h"><span id="dh">?</span><small>hours</small></div><b>:</b><div class="dg m"><span id="dm">??</span><small>minutes</small></div></div>
 </section>
 
@@ -153,6 +157,13 @@ main{max-width:1320px;margin:0 auto;padding:0 16px 32px;display:grid;gap:16px;gr
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .choices.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:420px){.choices.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#halves{opacity:0;transition:opacity .4s}.halves #halves{opacity:1}
+#sent{font:700 30px/1.2 Fredoka,sans-serif;background:#12283c;color:#fff;padding:12px 22px;border-radius:18px;text-align:center}
+#sent[hidden]{display:none}#sent b{display:inline-block;min-width:1.4em;padding:0 8px;border-radius:10px}
+#sm{background:var(--mn)}#sh{background:var(--hr)}#sw.after{background:#1f9d57}#sw.before{background:#ff7a1a}#sent .q{background:#3d5168;color:#9fb0c2}
+.ch.sm{font-size:21px;min-height:72px;padding:6px}
+.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.btn.aft{background:#1f9d57;color:#fff;border-color:#1f9d57;font-size:28px;min-height:80px;flex:1}.btn.bef{background:#ff7a1a;color:#fff;border-color:#ff7a1a;font-size:28px;min-height:80px;flex:1}
 .ch{font-size:32px;font-weight:700;min-height:80px;border-radius:22px;background:light-dark(#fff8df,#203d5c);border:4px solid #ffd84a;box-shadow:0 5px 0 rgba(0,0,0,.12);transition:transform .15s}
 .ch:hover{transform:translateY(-3px)}
 .ch.ok{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -225,7 +236,7 @@ function minZero(){mD=fwd(mD,0);apply()}
 function lit(k){document.querySelectorAll('.bub').forEach(g=>{const d=+g.dataset.k;g.classList.toggle('on',d===0||d<=k)})}
 function bubs(on){clk.classList.toggle('showbub',on);if(!on)document.querySelectorAll('.bub').forEach(g=>g.classList.remove('on'))}
 function hand(el,c){el.classList.remove('glow','fade');if(c)el.classList.add(c)}
-function reset(){hand(hrH);hand(mnH);bubs(false);dig.hidden=true}
+function reset(){hand(hrH);hand(mnH);bubs(false);dig.hidden=true;const se=document.getElementById('sent');if(se)se.hidden=true;clk.classList.remove('halves')}
 apply();
 
 /* voice */
@@ -320,8 +331,8 @@ function minis(n,total=3){return `<div class="mini">${Array.from({length:total},
 const S={};
 function go(k){stopListen();run++;$('#jmp').hidden=true;clearTimeout(idleT);if(SS)speechSynthesis.cancel();reset();hand(document.querySelector('#ghost'));$('#ghost').style.opacity=0;clk.dataset.mode='';hits(false);cur=k;ctrl.innerHTML='';stepsEl.innerHTML='';
   if(!name&&k!=='hello'){S.hello(k);navUpd();return}S[k]();navUpd();window.scrollTo({top:0,behavior:'smooth'})}
-function navUpd(){const m={tPrac:/^prac/,tTest:/^test/};for(const id in m)$('#'+id).setAttribute('aria-current',m[id].test(cur))}
-$('#tPrac').onclick=()=>go('prac');$('#tTest').onclick=()=>go('test');
+function navUpd(){const m={tPrac:/^prac/,tTest:/^test/,tAB:/^ab/};for(const id in m)$('#'+id).setAttribute('aria-current',m[id].test(cur))}
+$('#tPrac').onclick=()=>go('prac');$('#tTest').onclick=()=>go('test');$('#tAB').onclick=()=>go('ab');
 
 /* number hit areas */
 let hh='';for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;hh+=`<circle data-tap="${i}" cx="${170+82*Math.sin(a)}" cy="${170-82*Math.cos(a)}" r="24"/>`}
@@ -420,6 +431,114 @@ async function clockRound(first){
     if(j===run)idle(`${N()}, tap the red microphone.`)};
   step1();
 }
+
+/* After & Before */
+const PATH2=['Side','Count','Hour','Say it'];
+function path2(i){stepsEl.innerHTML=`<div class="path">${PATH2.map((p,k)=>`<span class="${k<i?'done':k===i?'now':''}">${k+1}. ${p}</span>`).join('')}</div>`}
+const abSentence=(mm,w,hh)=>`${mm} minutes ${w} ${hh}`;
+function sentOk(t,mm,w,hh){const a=nums(t);const wOk=w==='after'?/after|past/i.test(t):/before|\bto\b/i.test(t);return wOk&&a.includes(mm)&&a.includes(hh)}
+function setSlot(id,v,cls){const e=$('#'+id);e.textContent=v;e.className=cls||''}
+let abLast='',abDone=0;
+S.ab=()=>{ctrl.innerHTML=`<div id="q"></div><div id="va"></div><div class="row"><button class="btn next" id="abt">Test after &amp; before</button></div>`;
+  $('#abt').onclick=()=>go('abtest');abRound(true)};
+async function abRound(first){
+  stopListen();const id=++run;reset();hits();$('#jmp').hidden=true;onTap=null;clk.dataset.mode='';$('#q').innerHTML='';$('#va').innerHTML='';
+  let h,m;do{h=rnd(1,12);m=rnd(1,11)*5}while(fmt(h,m)===abLast);abLast=fmt(h,m);
+  setClock(h,m);clk.classList.add('halves');
+  $('#sent').hidden=false;setSlot('sm','?','q');setSlot('sw','?','q');setSlot('sh','?','q');
+  const g=$('#ghost');g.style.opacity=0;const va=$('#va');let w='',mm=0,hh=0;
+  const mic=(label,onText,onDone,ms)=>{va.innerHTML=micHTML(label);const b=$('#mic');if(b)b.onclick=()=>listen(b,onText,onDone,ms)};
+  const notHeard=()=>say(`I could not hear you, ${N()}. Tap the microphone and say it again.`);
+  /* 1: side */
+  const step1=async()=>{path2(0);hand(hrH,'fade');hand(mnH,'glow');
+    $('#q').innerHTML=`<div class="row"><button class="btn aft" id="bA">After</button><button class="btn bef" id="bB">Before</button></div>`;
+    const pick=async c=>{clearTimeout(idleT);const j=++run;
+      if(m<=30&&c==='before'){boop();await say(`Look again, ${N()}. The <span class="b">long hand</span> is on the green side. That is the after side.`);return}
+      $('#q').innerHTML='';va.innerHTML='';w=c;setSlot('sw',c,c);chime();
+      if(m<=30)await say(`Yes! The <span class="b">long hand</span> is on the green side. We say <b>after</b>.`);
+      else if(c==='before')await say(`Yes! The <span class="b">long hand</span> is on the orange side. We can say <b>before</b>. It is going back to 12!`);
+      else await say(`Yes! You can say <b>after</b> too. But on the orange side, <b>before</b> is easier!`);
+      if(j===run)step2()};
+    $('#bA').onclick=()=>pick('after');$('#bB').onclick=()=>pick('before');
+    mic('Or say: after or before',t=>/after|before/i.test(t),(t,wh)=>{/before/i.test(t)?pick('before'):/after/i.test(t)?pick('after'):wh!=='denied'&&notHeard()});
+    await say(`${first?`Hi ${N()}! Let us read the clock in a new way. `:''}How many minutes after, or before? Step 1. Look at the <span class="b">long hand</span>. Green side means <b>after</b>. Orange side means <b>before</b>. Which side is it on?`);
+    idle(`${N()}, is the long hand on the green side or the orange side?`)};
+  /* 2: count */
+  const step2=async()=>{path2(1);const target=w==='after'?m:60-m;const dir=w==='after'?1:-1;
+    bubs(true);document.querySelectorAll('.bub').forEach(b=>b.classList.remove('on'));let k=0;
+    const lightBack=()=>document.querySelectorAll('.bub').forEach(b=>{const d=+b.dataset.k;b.classList.toggle('on',d===0||(dir>0?d<=k:d>=60-k))});
+    lightBack();g.style.transition='none';g.style.transform='rotate(0deg)';g.getBoundingClientRect();g.style.transition='';g.style.opacity=1;
+    const jb=$('#jmp');jb.hidden=false;jb.disabled=false;let fin=false;
+    const reached=async()=>{if(fin)return;fin=true;stopListen();va.innerHTML='';jb.disabled=true;jb.hidden=true;mm=target;setSlot('sm',target);chime();const j=++run;
+      await say(`${target}! Stop! ${target} minutes ${w}.`);if(j===run){g.style.opacity=0;bubs(false);step3()}};
+    const jumpOnce=()=>{if(k>=target)return;k+=5;g.style.transform=`rotate(${dir*k*6}deg)`;lightBack();pop();talk.innerHTML=`<span class="b">${k}</span>... ${k<target?'Jump again!':''}`};
+    jb.onclick=async()=>{if(k>=target||fin)return;stopListen();clearTimeout(idleT);jumpOnce();const j=++run;
+      if(k<target){await speak(String(k));if(j===run)idle(`Tap Jump, ${N()}!`)}else reached()};
+    mic('Or count out loud: 5, 10, 15...',t=>{let e=5;for(const x of nums(t)){if(x===e&&e<=target)e+=5}while(k<e-5)jumpOnce();return k>=target},
+      (t,wh)=>{if(k>=target){reached();return}if(wh==='denied')return;say(`Keep going, ${N()}! Count again, or tap Jump.`)},12000);
+    await say(w==='after'?`Step 2. Start at 12. Jump <b>forward</b> by 5 to the <span class="b">long hand</span>. Tap Jump, or count out loud!`:`Step 2. Start at 12. Jump <b>back</b> by 5 to the <span class="b">long hand</span>. Tap Jump, or count out loud!`);
+    idle(`Tap Jump, ${N()}!`)};
+  /* 3: hour */
+  const step3=async()=>{path2(2);hand(mnH,'fade');hand(hrH,'glow');clk.dataset.mode='num';let miss=0;
+    const tgt=w==='after'?h:h%12+1,other=w==='after'?h%12+1:h;
+    const ok=async()=>{onTap=null;clk.dataset.mode='';va.innerHTML='';hits();document.querySelector(`#hits [data-tap="${tgt}"]`).classList.add('on');chime();hh=tgt;setSlot('sh',tgt);const j=++run;
+      await say(w==='after'?`Great! The <span class="r">short hand</span> just passed ${tgt}. So, after ${tgt}.`:`Great! The <span class="r">short hand</span> is going to ${tgt}. So, before ${tgt}.`);if(j===run)step4()};
+    const bad=async v=>{miss++;boop();if(miss>=2)document.querySelector(`#hits [data-tap="${tgt}"]`).classList.add('hint');
+      if(v===other)await say(w==='after'?`Not that one! For <b>after</b>, we use the number the <span class="r">short hand</span> just passed.`:`Not that one! For <b>before</b>, we use the number the <span class="r">short hand</span> is going to.`);
+      else await say(`Look again, ${N()}. Follow the <span class="r">red hand</span>.`)};
+    onTap=v=>{v=+v;if(!v)return;clearTimeout(idleT);v===tgt?ok():bad(v)};
+    mic('Or say the number',t=>nums(t).some(x=>x>=1&&x<=12),(t,wh)=>{const n=nums(t).find(x=>x>=1&&x<=12);n===tgt?ok():n?bad(n):wh!=='denied'&&notHeard()});
+    await say(w==='after'?`Step 3. Look at the <span class="r">short hand</span>. Which number did it just pass? Tap it, or say it!`:`Step 3. Look at the <span class="r">short hand</span>. Which number is it going to? Tap it, or say it!`);
+    idle(`${N()}, tap the number.`)};
+  /* 4: say it */
+  const finish=async(j,heard)=>{va.innerHTML='';addStar();abDone++;hand(hrH);hand(mnH);
+    $('#q').innerHTML=`<button class="btn big" id="nxt">Next clock</button>`;$('#nxt').onclick=()=>abRound(false);
+    const extra=mm===15?` We also say: quarter ${w==='after'?'past':'to'} ${hh}.`:mm===30?` We also say: half past ${hh}.`:'';
+    confetti(abDone%5===0?90:25);
+    await say(`${heard?`I heard you! `:''}${praise()}${extra}`);if(j===run){path2(4);idle(`Tap Next clock, ${N()}!`)}};
+  const step4=async()=>{path2(3);const S0=abSentence(mm,w,hh);const j=++run;
+    await say(`Step 4. Now say it all: <b>${S0}</b>.`);if(j!==run)return;
+    if(dict){tryMic(0);return}
+    for(let r=1;r<=2;r++){await say(`${r===1?'Say it with me':'One more time'}: <b>${S0}</b>`);if(j!==run)return;
+      $('#q').innerHTML=`<div class="yt"><i></i><i></i><i></i> Your turn! Say: ${S0}</div>`;await wait(6000);if(j!==run)return}
+    $('#q').innerHTML='';finish(j,false)};
+  const tryMic=async tries=>{const j=++run;const S0=abSentence(mm,w,hh);
+    mic('Tap and say it',t=>sentOk(t,mm,w,hh),async(t,wh)=>{const k=++run;
+      if(sentOk(t,mm,w,hh)){chime();finish(k,true);return}
+      if(wh==='denied'){$('#q').innerHTML=`<div class="yt"><i></i><i></i><i></i> Your turn! Say: ${S0}</div>`;await say(`Say it with me: <b>${S0}</b>`);if(k!==run)return;await wait(6000);if(k===run){$('#q').innerHTML='';finish(k,false)}return}
+      boop();if(tries>=1){await say(`Good try, ${N()}! It is ${S0}.`);if(k===run)finish(k,false);return}
+      await say(t?`I heard: ${t.replace(/[<>&]/g,'')}. Try again. Say: <b>${S0}</b>`:`I could not hear you, ${N()}. Say it loud: <b>${S0}</b>`);if(k===run)tryMic(tries+1)});
+    await say(`Tap the red microphone and say: <b>${S0}</b>`);if(j===run)idle(`${N()}, tap the red microphone.`)};
+  step1();
+}
+S.abtest=()=>{const qs=[],seen=new Set();while(qs.length<4){const h=rnd(1,12),m=rnd(1,11)*5,k=fmt(h,m);if(!seen.has(k)&&!qs.some(q=>q.h===h)&&!(qs.filter(q=>q.m>30).length>=2&&m>30)&&!(qs.filter(q=>q.m<=30).length>=2&&m<=30)){seen.add(k);qs.push({h,m})}}
+  const res=[];let idx=0;const nx=h=>h%12+1;
+  const corr=q=>q.m<=30?abSentence(q.m,'after',q.h):abSentence(60-q.m,'before',nx(q.h));
+  const ask=async()=>{const i=++run;reset();const q=qs[idx];setClock(q.h,q.m);clk.classList.add('halves');steps(idx+1,4);
+    const c=corr(q);const pool=q.m<=30?[abSentence(q.m,'before',q.h),abSentence(q.m,'after',nx(q.h)),abSentence(60-q.m,'before',q.h),abSentence(q.m/5,'after',q.h)]:[abSentence(60-q.m,'after',nx(q.h)),abSentence(60-q.m,'before',q.h),abSentence(q.m,'before',nx(q.h)),abSentence((60-q.m)/5,'before',nx(q.h))];
+    const ops=[c];for(const x of shuf(pool)){if(ops.length>=4)break;if(!ops.includes(x)&&x!==abSentence(q.m,'after',q.h))ops.push(x)}
+    const box=choices(shuf(ops),c,async(okk,btn,bx)=>{stopListen();$('#va').innerHTML='';const j=++run;bx.dataset.done=1;res.push(okk);
+      if(!okk)bx.querySelectorAll('.ch').forEach(e=>{if(e.dataset.v===c)e.classList.add('ok')});
+      if(okk){addStar();await say(praise())}else await say(`Good try, ${N()}! It is ${c}.`);
+      if(j!==run)return;await wait(400);if(j!==run)return;idx++;idx<4?ask():done()});
+    box.classList.add('two');box.querySelectorAll('.ch').forEach(e=>e.classList.add('sm'));
+    $('#q').replaceChildren(box);
+    const wd=q.m<=30?'after':'before',mm=q.m<=30?q.m:60-q.m,hh=q.m<=30?q.h:nx(q.h);
+    $('#va').innerHTML=micHTML('Or say it');const mb=$('#mic');
+    if(mb)mb.onclick=()=>listen(mb,t=>sentOk(t,mm,wd,hh)||sentOk(t,q.m,'after',q.h),(t,w2)=>{if(box.dataset.done)return;
+      if(sentOk(t,mm,wd,hh)||sentOk(t,q.m,'after',q.h)){$('#va').innerHTML='';box.querySelector(`.ch[data-v="${c}"]`).click()}
+      else if(w2!=='denied')say(t?`I heard: ${t.replace(/[<>&]/g,'')}. Try again, or tap your answer.`:`I could not hear you. Try again, or tap your answer.`)});
+    await say(idx===0?`Test time, ${N()}! 4 clocks. How many minutes after, or before? Clock 1.`:`Clock ${idx+1}. How many minutes after, or before?`);
+    if(i===run)idle(`${N()}, look at the long hand. Green side, after. Orange side, before.`)};
+  const done=async()=>{++run;reset();stepsEl.innerHTML='';const sc=res.filter(Boolean).length;addStar(sc===4?3:1);setClock(10,10);confetti(sc>=3?120:60);chime();
+    const title=sc===4?'After & Before Champion':sc>=2?'Clock Star':'Clock Explorer';
+    ctrl.innerHTML=`<div class="trophy"><svg viewBox="0 0 120 120"><path d="M30 18h60v26a30 30 0 0 1-60 0z" fill="#ffc928" stroke="#c98a00" stroke-width="3"/><path d="M30 26H16a14 14 0 0 0 16 20M90 26h14a14 14 0 0 1-16 20" fill="none" stroke="#c98a00" stroke-width="5"/><rect x="52" y="72" width="16" height="16" fill="#e8a400"/><rect x="36" y="88" width="48" height="14" rx="4" fill="#1f6fe5"/><path d="M60 28l4.5 9.5 10.5 1.3-7.7 7.1 2 10.3L60 51.1l-9.3 5.1 2-10.3-7.7-7.1 10.5-1.3z" fill="#fff"/></svg>
+      <h2 id="tw"></h2><span class="badge">${title}</span>
+      <div class="res">${res.map((r,k)=>`<div class="${r?'y':''}">${fmt(qs[k].h,qs[k].m)}</div>`).join('')}</div></div>
+      <div class="row"><button class="btn big" id="ag">4 new clocks</button></div><div class="row"><button class="btn" id="pp">Practice after &amp; before</button></div>`;
+    $('#tw').textContent=`${N()}, you got ${sc} of 4!`;$('#ag').onclick=()=>go('abtest');$('#pp').onclick=()=>go('ab');
+    await say(sc===4?`Hooray, ${N()}! 4 out of 4! You are an After and Before Champion!`:`Great work, ${N()}! You got ${sc} out of 4. Let us practice and play again!`)};
+  ctrl.innerHTML=`<div id="q"></div><div id="va"></div>`;ask()};
 
 /* Test yourself: 4 different clocks */
 S.test=async()=>{onTap=null;const set=new Set(),qs=[];while(qs.length<4){const{h,m}=randTime(),k=fmt(h,m);if(!set.has(k)&&!qs.some(q=>q.h===h)){set.add(k);qs.push({h,m})}}

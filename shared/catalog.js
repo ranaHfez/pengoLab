@@ -809,7 +809,7 @@ window.CATALOG = {
   },
   {
    "title": "Tick Tock Time",
-   "skill": "Telling time",
+   "skill": "Telling time, minutes after and before",
    "href": "games/tick-tock-time/index.html",
    "added": "2026-12-14"
   }
