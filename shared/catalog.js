@@ -812,6 +812,12 @@ window.CATALOG = {
    "skill": "Telling time, minutes after and before",
    "href": "games/tick-tock-time/index.html",
    "added": "2026-12-14"
+  },
+  {
+   "title": "Grade 2 Final Revision Games",
+   "skill": "Mixed practice: Topics 4 to 8 revision",
+   "href": "games/grade-2-final-revision-games.html",
+   "added": "2026-12-16"
   }
  ],
  "tools": [

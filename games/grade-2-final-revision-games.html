@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 2 Math Revision Games</title>
+<meta name="claude:search" content="Interactive Grade 2 math revision page with four themed games of ten questions each: adding three or four numbers, the hundred chart, counting back on an open number line, subtracting with tens and ones, story problems, true equations and telling time. Each question has a whiteboard with pens, eraser and backgrounds like a hundred chart or clock, plus step-by-step explanations. Bright cartoon classroom game look.">
+<link rel="stylesheet" href="../shared/theme.css">
+<script src="../shared/theme.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#2a2340);--ink:light-dark(#1d1a2e,#f6f2ff);--card:light-dark(#fff,#3a3156);--soft:light-dark(#fff6d6,#463c66);--th:#1f4fd1;--th2:#d8e3ff;--ok:#1f9d55;--bad:#e03131}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ff6b00;outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{max-width:1240px;margin:auto;padding:24px 16px 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.05;margin:0 0 10px;font-weight:700}
+.hero p{margin:0 0 6px;font-size:18px;max-width:34em}
+.rule{display:inline-block;background:#1d1a2e;color:#ffd23f;border-radius:999px;padding:8px 18px;font-weight:600;margin-top:10px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:26px}
+.gcard{background:var(--c);color:#fff;border-radius:26px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .15s}
+.gcard:hover{transform:translateY(-4px) rotate(-1deg)}
+.gcard svg{width:100%;height:130px}
+.gcard b{font-size:26px;line-height:1.1}
+.gcard span{font-weight:400;font-size:15px;opacity:.95}
+.gcard i{font-style:normal;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;align-self:flex-start;font-size:14px}
+.topics{margin-top:26px;background:var(--card);border-radius:22px;padding:16px 20px}
+.topics h2{margin:0 0 8px;font-size:22px}
+.topics ul{margin:0;padding-left:20px;columns:2 260px}
+footer{text-align:center;padding:18px;font-weight:600}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+<main id="home">
+  <section class="hero">
+    <div>
+      <h1>Math Star Revision Games</h1>
+      <p>Grade 2 · Term 1 final revision. Four games, 10 mixed questions each, from every lesson on the sheet.</p>
+      <p>Every question has a whiteboard for writing and explaining, plus step-by-step help.</p>
+      <span class="rule">First step, check the sign!</span>
+    </div>
+    <svg viewBox="0 0 320 220" aria-label="Smiling clock and number blocks">
+      <rect x="20" y="150" width="280" height="14" rx="7" fill="#1d1a2e" opacity=".15"/>
+      <circle cx="120" cy="95" r="70" fill="#fff" stroke="#1d1a2e" stroke-width="7"/>
+      <g fill="#1d1a2e" font-size="16" font-weight="700" text-anchor="middle" font-family="Fredoka">
+        <text x="120" y="45">12</text><text x="172" y="101">3</text><text x="120" y="155">6</text><text x="68" y="101">9</text></g>
+      <line x1="120" y1="95" x2="120" y2="52" stroke="#e03131" stroke-width="6" stroke-linecap="round"/>
+      <line x1="120" y1="95" x2="150" y2="95" stroke="#1d1a2e" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="98" cy="80" r="5" fill="#1d1a2e"/><circle cx="142" cy="80" r="5" fill="#1d1a2e"/>
+      <path d="M100 115 q20 16 40 0" stroke="#1d1a2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g stroke="#1d1a2e" stroke-width="3">
+        <rect x="215" y="40" width="22" height="110" rx="4" fill="#1f4fd1"/>
+        <rect x="243" y="40" width="22" height="110" rx="4" fill="#1f4fd1"/>
+        <rect x="273" y="128" width="22" height="22" rx="4" fill="#ff8a00"/>
+        <rect x="273" y="102" width="22" height="22" rx="4" fill="#ff8a00"/>
+      </g>
+      <text x="255" y="185" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="20" fill="#1d1a2e">2 tens, 2 ones</text>
+    </svg>
+  </section>
+  <section class="games" id="games"></section>
+  <section class="topics">
+    <h2>What's inside every game</h2>
+    <ul>
+      <li>Add 3 or 4 numbers (4-6)</li>
+      <li>Subtract on a hundred chart (5-1)</li>
+      <li>Count back on an open number line (5-2)</li>
+      <li>Subtract 1-digit numbers with models (6-1)</li>
+      <li>Subtract 2-digit numbers with models (6-2)</li>
+      <li>Story problems: add or subtract? (7-2)</li>
+      <li>Make true equations (7-6)</li>
+      <li>Time to 5 minutes, quarter past, half past, quarter to (8-6, 8-7)</li>
+    </ul>
+  </section>
+  <footer>T.Rana Elsisi · Mnahel Al-Jeel International School</footer>
+</main>
+
+<style>
+#game{max-width:1400px;margin:auto;padding:12px 16px 30px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--th);color:#fff;border-radius:20px;padding:8px 12px}
+.top h2{margin:0;font-size:22px;flex:1 1 160px}
+.top button{background:rgba(255,255,255,.22);color:#fff}
+.score{font-weight:700;background:#fff;color:var(--th);border-radius:999px;padding:6px 14px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.dots button{width:44px;padding:0;background:var(--card);border:3px solid var(--th)}
+.dots button.cur{background:var(--th);color:#fff}
+.dots button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dots button.ok2{background:#9be3b5;border-color:var(--ok);color:#114d2a}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:1fr}}
+.qwrap{position:relative;background:var(--card);border-radius:24px;padding:20px;border:4px solid var(--th);box-shadow:0 6px 0 var(--th)}
+.qwrap.ink{outline:4px dashed #ff6b00;outline-offset:4px}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:20px;touch-action:none;z-index:5}
+.qwrap.ink #ov{pointer-events:auto;cursor:crosshair}
+.tag{display:inline-block;background:var(--th2);color:#1d1a2e;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600}
+.qtext{font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.25;margin:10px 0 12px}
+.pic{display:flex;justify-content:center;margin:6px 0 12px}
+.pic svg{max-width:100%}
+.vert{font-size:46px;font-weight:700;text-align:right;line-height:1.15;display:inline-block;padding:4px 18px;border-bottom:5px solid currentColor;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.opts button{background:var(--soft);border:3px solid var(--th);font-size:24px;min-height:64px}
+.opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ans input{width:130px;font-size:30px;text-align:center;border:4px solid var(--th);border-radius:14px;padding:4px;background:var(--soft)}
+.ans input.t{width:80px}
+.ans b{font-size:30px}
+.go{background:var(--th);color:#fff;font-size:20px}
+.chart{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;max-width:460px;margin:auto}
+.chart button{min-height:36px;padding:0;border-radius:7px;background:var(--soft);font-size:15px;font-weight:600;border:2px solid transparent}
+.chart button.st{background:#ffcc00;color:#1d1a2e;border-color:#1d1a2e}
+.chart button.sel{background:var(--th);color:#fff}
+.chart button.wrong{background:var(--bad);color:#fff}
+.chart button.right{background:var(--ok);color:#fff}
+.fb{min-height:36px;font-size:22px;font-weight:700;margin-top:10px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pop{animation:pp .5s}
+@keyframes pp{50%{transform:scale(1.06)}}
+.help{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.help button{background:var(--soft);border:3px solid var(--th)}
+.ex{margin-top:12px;background:var(--soft);border-radius:18px;padding:12px 16px;border-left:8px solid #ff8a00}
+.ex ol{margin:0;padding-left:24px;font-size:19px}
+.ex li{margin:4px 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.nav button{background:var(--th);color:#fff;font-size:19px}
+</style>
+
+<style>
+.boardbox{background:var(--card);border-radius:24px;padding:10px;border:4px solid #1d1a2e}
+.boardbox.big{position:fixed;inset:0;z-index:50;border-radius:0;display:flex;flex-direction:column}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.tools button{background:var(--soft);padding:6px 12px;font-size:15px;border:2px solid transparent}
+.tools button.on{border-color:#1d1a2e;background:#ffd23f;color:#1d1a2e}
+.sw{width:36px;min-height:36px!important;padding:0!important;border-radius:50%!important;border:3px solid #fff!important;box-shadow:0 0 0 2px #1d1a2e}
+.sw.on{box-shadow:0 0 0 4px #ff6b00}
+.tools select{min-height:44px;border-radius:12px;padding:4px 8px;background:var(--soft);border:2px solid #1d1a2e;font-size:15px}
+.sep{width:2px;height:30px;background:#1d1a2e;opacity:.2}
+.board{position:relative;height:max(420px,62vh);border-radius:16px;overflow:hidden;background:#fff;border:2px solid #cfd4dc}
+.boardbox.big .board{flex:1;height:auto}
+.board canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#bd{cursor:crosshair}
+.hintline{font-size:14px;opacity:.75;margin:6px 4px 0}
+</style>
+
+<main id="game" class="hide">
+  <div class="top">
+    <button id="homeBtn" type="button">← Games</button>
+    <h2 id="gTitle"></h2>
+    <span class="score" id="score">★ 0</span>
+    <button id="snd" type="button">Sound: on</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="play">
+    <section class="qwrap" id="qwrap">
+      <canvas id="ov"></canvas>
+      <div id="qbox"></div>
+    </section>
+    <section class="boardbox" id="boardbox">
+      <div class="tools" id="tools">
+        <button class="sw on" data-c="#1d1a2e" style="background:#1d1a2e" aria-label="Black pen"></button>
+        <button class="sw" data-c="#1f4fd1" style="background:#1f4fd1" aria-label="Blue pen"></button>
+        <button class="sw" data-c="#e03131" style="background:#e03131" aria-label="Red pen"></button>
+        <button class="sw" data-c="#1f9d55" style="background:#1f9d55" aria-label="Green pen"></button>
+        <button class="sw" data-c="#ff8a00" style="background:#ff8a00" aria-label="Orange pen"></button>
+        <span class="sep"></span>
+        <button data-w="3" type="button">Thin</button>
+        <button data-w="6" class="on" type="button">Medium</button>
+        <button data-w="11" type="button">Thick</button>
+        <span class="sep"></span>
+        <button data-m="pen" class="on" type="button">Pen</button>
+        <button data-m="hl" type="button">Marker</button>
+        <button data-m="er" type="button">Eraser</button>
+        <span class="sep"></span>
+        <button id="undo" type="button">Undo</button>
+        <button id="clr" type="button">Clear</button>
+        <select id="bgSel" aria-label="Board background">
+          <option value="blank">Blank board</option>
+          <option value="lines">Lines</option>
+          <option value="grid">Squares</option>
+          <option value="chart">Hundred chart</option>
+          <option value="nline">Open number line</option>
+          <option value="place">Tens | Ones</option>
+          <option value="clock">Clock face</option>
+        </select>
+        <button id="inkQ" type="button">Write on question</button>
+        <button id="bigBtn" type="button">Big board</button>
+      </div>
+      <div class="board" id="board"><canvas id="bg"></canvas><canvas id="bd"></canvas></div>
+      <p class="hintline">Your writing is kept for each question. Use a finger, a pen or the mouse.</p>
+    </section>
+  </div>
+</main>
+
+<style>
+#end{max-width:700px;margin:40px auto;padding:16px;text-align:center}
+#end .box{background:var(--card);border-radius:30px;padding:30px 20px;border:5px solid var(--th);box-shadow:0 8px 0 var(--th)}
+#end h2{font-size:44px;margin:0;line-height:1.1}
+.stars{font-size:60px;color:#ffb400;letter-spacing:6px}
+#end .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+#end button{background:var(--th);color:#fff;font-size:20px}
+.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:60;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<main id="end" class="hide">
+  <div class="box">
+    <h2 id="endT">Great job, Math Star!</h2>
+    <div class="stars" id="endS"></div>
+    <p id="endP" style="font-size:22px"></p>
+    <div class="row">
+      <button id="again" type="button">Play again</button>
+      <button id="review" type="button">Review questions</button>
+      <button id="toHome" type="button">All games</button>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+/* ---------- question bank ---------- */
+const T={add:'Add 3 or 4 numbers',hc:'Hundred chart',nl:'Open number line',m1:'Subtract with models',m2:'Subtract 2-digit',st:'Story problem',eq:'True equations',tm:'Tell time'};
+const GAMES=[
+{name:'Rocket Race',c:'#1f4fd1',c2:'#d8e3ff',blurb:'Blast off through the stars!',art:'rocket',q:[
+{tp:'add',t:'mcq',text:'10 + 30 + 20 = ?',o:['50','60','70'],a:'60',ex:['Add the tens: 1 ten + 3 tens + 2 tens = 6 tens.','6 tens = 60.','10 + 30 + 20 = 60']},
+{tp:'hc',t:'chart',text:'Start at 68. Move UP 2 rows. Tap the box where you land.',start:68,a:48,ex:['Moving up one row = subtract 10.','68 → 58 → 48.','You land on 48.']},
+{tp:'m1',t:'type',text:'35 − 6 = ?',pic:{blocks:35},a:'29',ex:['First step, check the sign: − means take away.','5 ones are not enough to take away 6.','Take 1 ten from the tens house and open it into 10 ones: 2 tens and 15 ones.','15 − 6 = 9 ones, 2 tens left → 29.']},
+{tp:'tm',t:'mcq',text:'What time is it?',pic:{clock:[3,5]},o:['3:05','1:15','3:01'],a:'3:05',ex:['The short hand is just after 3 → the hour is 3.','The long hand is on 1 → count by 5s: 5 minutes.','It is 3:05.']},
+{tp:'nl',t:'type',text:'64 − 21 = ?  Count back on the number line.',pic:{line:64},a:'43',ex:['Start at the bigger number: 64.','Jump back 2 tens: 54, 44.','Jump back 1 one: 43.','64 − 21 = 43']},
+{tp:'eq',t:'type',text:'9 + 6 = 10 + ___',a:'5',ex:['The = sign means "is the same as".','9 + 6 = 15.','10 + 5 = 15, so the missing number is 5.']},
+{tp:'st',t:'type',text:'Mona has 26 stickers. She gets 13 more. How many stickers does she have now?',a:'39',unit:'stickers',ex:['"Gets more" → put together → add (+).','Ones: 6 + 3 = 9. Tens: 2 tens + 1 ten = 3 tens.','26 + 13 = 39 stickers.']},
+{tp:'tm',t:'mcq',text:'"Quarter to 5" is …',o:['4:45','5:15','5:45'],a:'4:45',ex:['Quarter to = 15 minutes before the next hour.','15 minutes before 5:00 is 4:45.']},
+{tp:'m2',t:'type',text:'Solve:',pic:{vert:[53,'−',27]},a:'26',ex:['First step, check the sign: − means take away.','Ones: 3 is not enough to take away 7. Open 1 ten: 4 tens and 13 ones.','13 − 7 = 6 ones.','4 tens − 2 tens = 2 tens → 26.']},
+{tp:'add',t:'type',text:'14 + 6 + 20 + 5 = ?',a:'45',ex:['Look for a 10: 4 + 6 = 10, so 14 + 6 = 20.','20 + 20 = 40.','40 + 5 = 45.']}]},
+{name:'Jungle Jump',c:'#2f9e44',c2:'#d3f9d8',blurb:'Swing from vine to vine!',art:'monkey',q:[
+{tp:'hc',t:'mcq',text:'On a hundred chart, to subtract 1 you move …',o:['one box left','one row up','one box right'],a:'one box left',ex:['Move LEFT one box = subtract 1.','Move UP one row = subtract 10.']},
+{tp:'m1',t:'type',text:'47 − 9 = ?',pic:{blocks:47},a:'38',ex:['First step, check the sign: −.','7 ones are not enough to take away 9.','Open 1 ten into 10 ones: 3 tens and 17 ones.','17 − 9 = 8 ones, 3 tens left → 38.']},
+{tp:'tm',t:'mcq',text:'What time is it?',pic:{clock:[7,30]},o:['7:30','6:30','7:06'],a:'7:30',ex:['The short hand is between 7 and 8 → the hour is 7.','The long hand is on 6 → 30 minutes (half past).','It is 7:30.']},
+{tp:'st',t:'type',text:'There are 52 birds on a tree. 18 birds fly away. How many birds are left?',a:'34',unit:'birds',ex:['"Fly away" → take away → subtract (−).','52 − 18: 2 ones are not enough. Open 1 ten: 4 tens and 12 ones.','12 − 8 = 4 ones. 4 tens − 1 ten = 3 tens.','34 birds are left.']},
+{tp:'eq',t:'mcq',text:'Which equation is true?',o:['4 + 6 = 5 + 5','4 + 6 = 9','7 + 2 = 10'],a:'4 + 6 = 5 + 5',ex:['4 + 6 = 10 and 5 + 5 = 10.','Both sides have the same value → true!']},
+{tp:'add',t:'type',text:'25 + 15 + 32 = ?',a:'72',ex:['Add the ones: 5 + 5 + 2 = 12.','Add the tens: 20 + 10 + 30 = 60.','Put them together: 60 + 12 = 72.']},
+{tp:'hc',t:'chart',text:'86 − 23: start at 86, go up 2 rows and left 3 boxes. Tap where you land.',start:86,a:63,ex:['Up 2 rows (−20): 76, 66.','Left 3 boxes (−3): 65, 64, 63.','86 − 23 = 63']},
+{tp:'eq',t:'type',text:'12 + ___ = 9 + 8',a:'5',ex:['Find the side we know: 9 + 8 = 17.','12 + 5 = 17.','The missing number is 5.']},
+{tp:'tm',t:'mcq',text:'"Half past 9" is …',o:['9:30','9:15','10:30'],a:'9:30',ex:['Half past = 30 minutes after the hour.','30 minutes after 9:00 is 9:30.']},
+{tp:'nl',t:'mcq',text:'75 − 32 = ?  Use the number line.',pic:{line:75},o:['43','53','107'],a:'43',ex:['Start at 75. Jump back 3 tens: 65, 55, 45.','Jump back 2 ones: 44, 43.','75 − 32 = 43']}]},
+{name:'Ocean Dive',c:'#0b7fa0',c2:'#d0f0fa',blurb:'Swim deep with the fish!',art:'fish',q:[
+{tp:'tm',t:'mcq',text:'What time is it?',pic:{clock:[10,15]},o:['10:15','3:10','10:03'],a:'10:15',ex:['The short hand is just after 10 → the hour is 10.','The long hand is on 3 → 15 minutes (quarter past).','It is 10:15.']},
+{tp:'m1',t:'type',text:'62 − 8 = ?',pic:{blocks:62},a:'54',ex:['First step, check the sign: −.','2 ones are not enough to take away 8.','Open 1 ten: 5 tens and 12 ones.','12 − 8 = 4 ones, 5 tens left → 54.']},
+{tp:'st',t:'type',text:'Ali has 41 marbles. Sami has 16 fewer marbles than Ali. How many marbles does Sami have?',a:'25',unit:'marbles',ex:['"Fewer" → compare → subtract (−).','41 − 16: 1 one is not enough. Open 1 ten: 3 tens and 11 ones.','11 − 6 = 5 ones. 3 tens − 1 ten = 2 tens.','Sami has 25 marbles.']},
+{tp:'hc',t:'chart',text:'Start at 44. Move UP 3 rows. Tap where you land.',start:44,a:14,ex:['Each row up = subtract 10.','44 → 34 → 24 → 14.']},
+{tp:'add',t:'type',text:'16 + 24 + 13 = ?',a:'53',ex:['Look for a 10: 6 + 4 = 10, so 16 + 24 = 40.','40 + 13 = 53.']},
+{tp:'tm',t:'mcq',text:'Minute hand on 9 means ___ minutes after the hour.',o:['9','45','30'],a:'45',ex:['Count by 5s for each number: 5, 10, 15, 20, 25, 30, 35, 40, 45.','Minute hand on 9 → 45 minutes.']},
+{tp:'eq',t:'type',text:'7 + 8 = ___ + 10',a:'5',ex:['7 + 8 = 15.','5 + 10 = 15.','The missing number is 5.']},
+{tp:'m2',t:'type',text:'Solve:',pic:{vert:[71,'−',36]},a:'35',ex:['First step, check the sign: −.','1 one is not enough to take away 6. Open 1 ten: 6 tens and 11 ones.','11 − 6 = 5 ones.','6 tens − 3 tens = 3 tens → 35.']},
+{tp:'nl',t:'type',text:'88 − 34 = ?  Count back on the number line.',pic:{line:88},a:'54',ex:['Start at 88. Jump back 3 tens: 78, 68, 58.','Jump back 4 ones: 57, 56, 55, 54.','88 − 34 = 54']},
+{tp:'st',t:'mcq',text:'There are 30 fish. 12 fish swim away. Which equation tells how many are left?',o:['30 − 12','30 + 12','12 − 30'],a:'30 − 12',ex:['"Swim away" → take away → subtract.','Start with the bigger number: 30 − 12.','30 − 12 = 18 fish are left.']}]},
+{name:'Castle Quest',c:'#d9480f',c2:'#ffe3d1',blurb:'Climb to the top of the tower!',art:'castle',q:[
+{tp:'add',t:'type',text:'13 + 7 + 22 + 8 = ?',a:'50',ex:['Make tens first: 13 + 7 = 20 and 22 + 8 = 30.','20 + 30 = 50.']},
+{tp:'tm',t:'mcq',text:'What time is it?',pic:{clock:[1,45]},o:['1:45','9:05','2:45'],a:'1:45',ex:['The short hand is close to 2 but not there yet → the hour is still 1.','The long hand is on 9 → 45 minutes.','It is 1:45 (quarter to 2).']},
+{tp:'m1',t:'type',text:'90 − 7 = ?',pic:{blocks:90},a:'83',ex:['First step, check the sign: −.','There are 0 ones! Open 1 ten: 8 tens and 10 ones.','10 − 7 = 3 ones, 8 tens left → 83.']},
+{tp:'hc',t:'chart',text:'79 − 12: go up 1 row and left 2 boxes. Tap where you land.',start:79,a:67,ex:['Up 1 row (−10): 69.','Left 2 boxes (−2): 68, 67.','79 − 12 = 67']},
+{tp:'tm',t:'mcq',text:'"Quarter past 11" is …',o:['11:15','11:45','10:45'],a:'11:15',ex:['Quarter past = 15 minutes after the hour.','15 minutes after 11:00 is 11:15.']},
+{tp:'st',t:'type',text:'There are 33 boys and 28 girls in the hall. How many children are there in all?',a:'61',unit:'children',ex:['"In all" → put together → add (+).','Ones: 3 + 8 = 11. We found 10 ones, so we send them home to the tens! 1 one stays.','Tens: 3 + 2 + 1 = 6 tens.','33 + 28 = 61 children.']},
+{tp:'m2',t:'type',text:'Solve:',pic:{vert:[64,'−',28]},a:'36',ex:['First step, check the sign: −.','4 ones are not enough to take away 8. Open 1 ten: 5 tens and 14 ones.','14 − 8 = 6 ones.','5 tens − 2 tens = 3 tens → 36.']},
+{tp:'eq',t:'mcq',text:'20 + 5 = 15 + ___',o:['10','5','25'],a:'10',ex:['20 + 5 = 25.','15 + 10 = 25.','The missing number is 10.']},
+{tp:'nl',t:'type',text:'97 − 53 = ?  Count back on the number line.',pic:{line:97},a:'44',ex:['Start at 97. Jump back 5 tens: 87, 77, 67, 57, 47.','Jump back 3 ones: 46, 45, 44.','97 − 53 = 44']},
+{tp:'tm',t:'time',text:'Write the time.',pic:{clock:[8,20]},a:'8:20',ex:['The short hand is just after 8 → the hour is 8.','The long hand is on 4 → count by 5s: 5, 10, 15, 20.','It is 8:20.']}]}
+];
+
+/* ---------- art ---------- */
+const ART={
+rocket:'<svg viewBox="0 0 200 130"><circle cx="30" cy="25" r="3" fill="#fff"/><circle cx="170" cy="40" r="4" fill="#fff"/><circle cx="150" cy="110" r="3" fill="#fff"/><path d="M100 10c25 20 28 55 20 85H80c-8-30-5-65 20-85z" fill="#fff" stroke="#1d1a2e" stroke-width="4"/><circle cx="100" cy="50" r="12" fill="#ffd23f" stroke="#1d1a2e" stroke-width="4"/><path d="M80 70l-18 25h20zM120 70l18 25h-20z" fill="#e03131" stroke="#1d1a2e" stroke-width="4"/><path d="M88 97q12 30 24 0z" fill="#ff8a00"/></svg>',
+monkey:'<svg viewBox="0 0 200 130"><path d="M20 0q10 60 0 130" stroke="#8bd18f" stroke-width="6" fill="none"/><path d="M180 0q-10 60 0 130" stroke="#8bd18f" stroke-width="6" fill="none"/><circle cx="62" cy="62" r="16" fill="#a0522d" stroke="#1d1a2e" stroke-width="4"/><circle cx="138" cy="62" r="16" fill="#a0522d" stroke="#1d1a2e" stroke-width="4"/><circle cx="100" cy="65" r="42" fill="#a0522d" stroke="#1d1a2e" stroke-width="4"/><ellipse cx="100" cy="78" rx="30" ry="24" fill="#f4c99b"/><circle cx="86" cy="58" r="6" fill="#1d1a2e"/><circle cx="114" cy="58" r="6" fill="#1d1a2e"/><path d="M86 84q14 12 28 0" stroke="#1d1a2e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+fish:'<svg viewBox="0 0 200 130"><circle cx="40" cy="30" r="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="55" cy="55" r="4" fill="none" stroke="#fff" stroke-width="3"/><path d="M60 65q40-50 95 0q-55 50-95 0z" fill="#ffd23f" stroke="#1d1a2e" stroke-width="4"/><path d="M150 65l30-25v50z" fill="#ff8a00" stroke="#1d1a2e" stroke-width="4"/><circle cx="85" cy="58" r="6" fill="#1d1a2e"/><path d="M100 45v40M118 47v36" stroke="#ff8a00" stroke-width="5"/><path d="M0 120q25-12 50 0t50 0t50 0t50 0" stroke="#fff" stroke-width="4" fill="none"/></svg>',
+castle:'<svg viewBox="0 0 200 130"><path d="M40 125V50h20v12h14V50h20v12h12V50h20v12h14V50h20v75z" fill="#fff" stroke="#1d1a2e" stroke-width="4"/><path d="M88 125V95q12-16 24 0v30z" fill="#1d1a2e"/><path d="M100 50V15" stroke="#1d1a2e" stroke-width="4"/><path d="M100 15h26l-6 8 6 8h-26z" fill="#ffd23f" stroke="#1d1a2e" stroke-width="3"/><rect x="55" y="75" width="12" height="16" rx="6" fill="#1d1a2e"/><rect x="133" y="75" width="12" height="16" rx="6" fill="#1d1a2e"/></svg>'};
+
+$('#games').innerHTML=GAMES.map((g,i)=>`<button class="gcard" style="--c:${g.c}" data-g="${i}" type="button">${ART[g.art]}<i>Game ${i+1} · 10 questions</i><b>${g.name}</b><span>${g.blurb}</span></button>`).join('');
+
+/* ---------- pictures ---------- */
+function clockSVG(h,m,s=210){
+  let t='';for(let i=1;i<=12;i++){const a=i*Math.PI/6;t+=`<text x="${100+72*Math.sin(a)}" y="${100-72*Math.cos(a)+7}" text-anchor="middle" font-size="19" font-weight="700" fill="#1d1a2e">${i}</text>`}
+  let k='';for(let i=0;i<60;i++){const a=i*Math.PI/30,r1=i%5?88:84;k+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+92*Math.sin(a)}" y2="${100-92*Math.cos(a)}" stroke="#1d1a2e" stroke-width="${i%5?1.5:3}"/>`}
+  let hand='';
+  if(h!=null){const ha=((h%12)+m/60)*Math.PI/6,ma=m*Math.PI/30;
+  hand=`<line x1="100" y1="100" x2="${100+45*Math.sin(ha)}" y2="${100-45*Math.cos(ha)}" stroke="#1d1a2e" stroke-width="8" stroke-linecap="round"/><line x1="100" y1="100" x2="${100+70*Math.sin(ma)}" y2="${100-70*Math.cos(ma)}" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#1d1a2e"/>`}
+  return `<svg width="${s}" height="${s}" viewBox="0 0 200 200" font-family="Fredoka" role="img" aria-label="Clock"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#1d1a2e" stroke-width="6"/>${k}${t}${hand}</svg>`;
+}
+function lineSVG(start){
+  return `<svg viewBox="0 0 420 90" width="420" font-family="Fredoka" role="img" aria-label="Open number line starting at ${start}"><line x1="15" y1="50" x2="400" y2="50" stroke="#1d1a2e" stroke-width="4"/><path d="M15 50l12-8v16z M405 50l-12-8v16z" fill="#1d1a2e"/><line x1="370" y1="38" x2="370" y2="62" stroke="#e03131" stroke-width="5"/><text x="370" y="85" text-anchor="middle" font-size="22" font-weight="700" fill="#e03131">${start}</text><text x="370" y="26" text-anchor="middle" font-size="15" fill="#1d1a2e">start</text></svg>`;
+}
+function blocksSVG(n){
+  const t=Math.floor(n/10),o=n%10;let s='';
+  for(let i=0;i<t;i++){s+=`<rect x="${10+i*24}" y="10" width="18" height="120" rx="3" fill="#1f4fd1" stroke="#1d1a2e" stroke-width="2"/>`;for(let j=1;j<10;j++)s+=`<line x1="${10+i*24}" y1="${10+j*12}" x2="${28+i*24}" y2="${10+j*12}" stroke="#fff" stroke-width="1"/>`}
+  const ox=20+t*24;for(let j=0;j<o;j++)s+=`<rect x="${ox+(j%2)*18}" y="${118-Math.floor(j/2)*18}" width="14" height="14" rx="2" fill="#ff8a00" stroke="#1d1a2e" stroke-width="2"/>`;
+  const w=ox+40;
+  return `<svg viewBox="0 0 ${w} 165" width="${Math.min(w*1.3,420)}" font-family="Fredoka" role="img" aria-label="${t} tens and ${o} ones"><g>${s}</g><text x="${w/2}" y="158" text-anchor="middle" font-size="16" font-weight="600" fill="currentColor">${t} tens, ${o} ones</text></svg>`;
+}
+
+/* ---------- state ---------- */
+let G=0,Q=0,ST=[],sound=true,ac,ink={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function beep(ok){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[523,659,784]:[220,180];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.12+.25);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.3)})}catch(e){}}
+const show=id=>{['home','game','end'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));scrollTo(0,0)};
+
+function startGame(g,keep){
+  G=g;Q=0;const gm=GAMES[g];
+  if(!keep){ST=gm.q.map(()=>({done:0,tries:0,sh:[]}));}
+  document.documentElement.style.setProperty('--th',gm.c);document.documentElement.style.setProperty('--th2',gm.c2);
+  $('#gTitle').textContent=`Game ${g+1}: ${gm.name}`;
+  show('game');render();setTimeout(fitAll,30);
+}
+function score(){return ST.filter(s=>s.done===1).length}
+function dots(){
+  $('#dots').innerHTML=ST.map((s,i)=>`<button type="button" data-q="${i}" class="${i===Q?'cur':''} ${s.done===1?'ok':s.done===2?'ok2':''}" aria-label="Question ${i+1}">${i+1}</button>`).join('');
+  $('#score').textContent='★ '+score()+' / 10';
+}
+
+function render(){
+  const q=GAMES[G].q[Q],s=ST[Q];let h=`<span class="tag">Question ${Q+1} of 10 · ${T[q.tp]}</span><div class="qtext">${esc(q.text)}</div>`;
+  if(q.pic){
+    if(q.pic.clock)h+=`<div class="pic">${clockSVG(...q.pic.clock)}</div>`;
+    if(q.pic.line)h+=`<div class="pic">${lineSVG(q.pic.line)}</div>`;
+    if(q.pic.blocks)h+=`<div class="pic">${blocksSVG(q.pic.blocks)}</div>`;
+    if(q.pic.vert){const[a,op,b]=q.pic.vert;h+=`<div class="pic"><div class="vert">${a}<br>${op} ${b}</div></div>`}
+  }
+  if(q.t==='mcq'){const o=s.ord||(s.ord=[...q.o].sort(()=>Math.random()-.5));h+=`<div class="opts">${o.map(x=>`<button type="button" data-o="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
+  if(q.t==='type')h+=`<div class="ans"><input id="inp" inputmode="numeric" autocomplete="off" aria-label="Your answer">${q.unit?`<span>${q.unit}</span>`:''}<button class="go" id="chk" type="button">Check</button></div>`;
+  if(q.t==='time')h+=`<div class="ans"><input id="hh" class="t" inputmode="numeric" maxlength="2" aria-label="Hour"><b>:</b><input id="mm" class="t" inputmode="numeric" maxlength="2" aria-label="Minutes"><button class="go" id="chk" type="button">Check</button></div>`;
+  if(q.t==='chart'){let c='';for(let n=1;n<=100;n++)c+=`<button type="button" data-n="${n}" class="${n===q.start?'st':''}">${n}</button>`;h+=`<div class="chart" id="chart">${c}</div><div class="ans" style="justify-content:center;margin-top:10px"><button class="go" id="chk" type="button">Check</button></div>`}
+  h+=`<div class="fb" id="fb"></div>
+  <div class="help"><button type="button" id="exBtn">Explain step by step</button><button type="button" id="tryBtn">Try again</button></div>
+  <div class="ex hide" id="ex"><ol id="exl"></ol><div class="help"><button type="button" id="nextStep">Next step</button><button type="button" id="allSteps">Show all</button></div></div>
+  <div class="nav"><button type="button" id="prev" ${Q===0?'disabled style="opacity:.4"':''}>← Back</button><button type="button" id="next">${Q===9?'Finish ★':'Next →'}</button></div>`;
+  $('#qbox').innerHTML=h;
+  if(s.done)markDone(true);
+  dots();loadInk();
+  const i=$('#inp')||$('#hh');if(i&&!s.done&&matchMedia('(hover:hover)').matches)i.focus();
+}
+
+function markDone(silent){
+  const q=GAMES[G].q[Q];
+  $('#fb').className='fb ok';$('#fb').textContent=ST[Q].done===1?'Super! First try ★':'Correct! Well done!';
+  document.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(b.dataset.o===q.a)b.classList.add('right')});
+  const inp=$('#inp');if(inp){inp.value=q.a;inp.disabled=true}
+  if($('#hh')){const[a,b]=q.a.split(':');$('#hh').value=a;$('#mm').value=b;$('#hh').disabled=$('#mm').disabled=true}
+  if(q.t==='chart')document.querySelector(`.chart [data-n="${q.a}"]`).classList.add('right');
+  if(!silent){$('#qwrap').classList.remove('pop');void $('#qwrap').offsetWidth;$('#qwrap').classList.add('pop');beep(true);confetti(18)}
+}
+function judge(ok,el){
+  const s=ST[Q];if(s.done)return;s.tries++;
+  if(ok){s.done=s.tries===1?1:2;markDone();dots()}
+  else{beep(false);$('#fb').className='fb no';$('#fb').textContent=s.tries>1?'Not yet. Tap "Explain step by step" for help.':'Oops! Check the sign and try again.';
+    if(el){el.classList.add('wrong')}const w=$('#qwrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake')}
+}
+function check(){
+  const q=GAMES[G].q[Q];
+  if(q.t==='type'){const v=$('#inp').value.replace(/\s/g,'');if(!v)return;judge(v===q.a)}
+  if(q.t==='time'){const h=+$('#hh').value,m=$('#mm').value.trim();if(!h||!m)return;judge(`${h}:${m.padStart(2,'0')}`===q.a)}
+  if(q.t==='chart'){const sel=document.querySelector('.chart .sel');if(!sel){$('#fb').className='fb no';$('#fb').textContent='Tap a box first.';return}judge(+sel.dataset.n===q.a,sel)}
+}
+function exStep(all){
+  const q=GAMES[G].q[Q],s=ST[Q];$('#ex').classList.remove('hide');
+  s.sh=all?q.ex.length:Math.min((s.sh||0)+1,q.ex.length);
+  $('#exl').innerHTML=q.ex.slice(0,s.sh).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('#nextStep').classList.toggle('hide',s.sh>=q.ex.length);
+}
+
+$('#qbox').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const q=GAMES[G].q[Q];
+  if(b.dataset.o!=null&&!ST[Q].done){judge(b.dataset.o===q.a,b)}
+  else if(b.dataset.n&&!ST[Q].done){document.querySelectorAll('.chart .sel').forEach(x=>x.classList.remove('sel','wrong'));if(+b.dataset.n!==q.start)b.classList.add('sel')}
+  else if(b.id==='chk')check();
+  else if(b.id==='exBtn')exStep();
+  else if(b.id==='nextStep')exStep();
+  else if(b.id==='allSteps')exStep(true);
+  else if(b.id==='tryBtn'){ST[Q]={done:0,tries:0,sh:0,ord:ST[Q].ord};render()}
+  else if(b.id==='prev'&&Q>0){Q--;render()}
+  else if(b.id==='next'){if(Q<9){Q++;render()}else finish()}
+});
+$('#qbox').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')check()});
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){Q=+b.dataset.q;render()}});
+$('#games').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)startGame(+b.dataset.g)});
+$('#homeBtn').onclick=()=>{saveInk();exitBig();show('home')};
+$('#snd').onclick=()=>{sound=!sound;$('#snd').textContent='Sound: '+(sound?'on':'off')};
+
+function finish(){
+  saveInk();exitBig();const n=score(),all=ST.filter(s=>s.done).length;
+  $('#endT').textContent=n>=8?'Great job, Math Star!':n>=5?'Well done!':'Good try, keep going!';
+  $('#endS').textContent='★'.repeat(n>=9?3:n>=6?2:1);
+  $('#endP').textContent=`${n} of 10 correct on the first try · ${all} of 10 solved in all`;
+  show('end');confetti(80);beep(true);try{window.RM&&RM.progress&&RM.progress.done(n>=9?3:n>=6?2:1)}catch(e){}
+}
+$('#again').onclick=()=>{Object.keys(ink).forEach(k=>{if(k.startsWith(G+'-'))delete ink[k]});startGame(G)};
+$('#review').onclick=()=>startGame(G,true);
+$('#toHome').onclick=()=>show('home');
+
+function confetti(n){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cs=['#e03131','#ffd23f','#1f9d55','#1f4fd1','#ff8a00','#e64980'];
+  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%6];d.style.animationDuration=(1.5+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}
+}
+
+/* ---------- drawing ---------- */
+class Pad{
+  constructor(cv){this.cv=cv;this.x=cv.getContext('2d');this.s=[];this.on=true;
+    cv.addEventListener('pointerdown',e=>{if(!this.on)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+      const p=this.pt(e);this.cur={c:tool.c,w:tool.m==='er'?tool.w*4:tool.m==='hl'?tool.w*3:tool.w,m:tool.m,p:[p,p]};this.s.push(this.cur);last=this;this.seg(this.cur,p,p)});
+    cv.addEventListener('pointermove',e=>{if(!this.cur)return;const p=this.pt(e),a=this.cur.p[this.cur.p.length-1];this.cur.p.push(p);this.seg(this.cur,a,p)});
+    const up=()=>{this.cur=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  }
+  pt(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  fit(){const r=this.cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;this.cv.width=r.width*d;this.cv.height=r.height*d;this.x.setTransform(d,0,0,d,0,0);this.draw()}
+  seg(st,a,b){const x=this.x;x.globalCompositeOperation=st.m==='er'?'destination-out':st.m==='hl'?'multiply':'source-over';x.globalAlpha=st.m==='hl'?.35:1;x.strokeStyle=st.c;x.lineWidth=st.w;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+  draw(){this.x.clearRect(0,0,this.cv.width,this.cv.height);for(const st of this.s){if(st.m==='hl'){const x=this.x;x.globalCompositeOperation='multiply';x.globalAlpha=.35;x.strokeStyle=st.c;x.lineWidth=st.w;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(...st.p[0]);st.p.forEach(p=>x.lineTo(...p));x.stroke();x.globalAlpha=1;x.globalCompositeOperation='source-over'}else for(let i=1;i<st.p.length;i++)this.seg(st,st.p[i-1],st.p[i])}}
+}
+const tool={c:'#1d1a2e',w:6,m:'pen'};let last=null;
+const board=new Pad($('#bd')),ov=new Pad($('#ov'));ov.on=false;
+const bgc=$('#bg'),bx=bgc.getContext('2d');let bgMode='blank';
+
+function drawBg(){
+  const r=bgc.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;bgc.width=r.width*d;bgc.height=r.height*d;bx.setTransform(d,0,0,d,0,0);
+  const W=r.width,H=r.height;bx.clearRect(0,0,W,H);bx.strokeStyle='#c9d3e3';bx.fillStyle='#1d1a2e';bx.lineWidth=1.5;bx.font='600 16px Fredoka, sans-serif';bx.textAlign='center';bx.textBaseline='middle';
+  if(bgMode==='lines'){for(let y=56;y<H;y+=56){bx.beginPath();bx.moveTo(10,y);bx.lineTo(W-10,y);bx.stroke()}}
+  if(bgMode==='grid'){for(let x=34;x<W;x+=34){bx.beginPath();bx.moveTo(x,0);bx.lineTo(x,H);bx.stroke()}for(let y=34;y<H;y+=34){bx.beginPath();bx.moveTo(0,y);bx.lineTo(W,y);bx.stroke()}}
+  if(bgMode==='chart'){const s=Math.min((W-20)/10,(H-20)/10),ox=(W-s*10)/2,oy=(H-s*10)/2;bx.font=`600 ${Math.max(12,s*.38)}px Fredoka, sans-serif`;bx.strokeStyle='#9aa8bf';
+    for(let i=0;i<100;i++){const x=ox+(i%10)*s,y=oy+Math.floor(i/10)*s;bx.strokeRect(x,y,s,s);bx.fillText(i+1,x+s/2,y+s/2)}}
+  if(bgMode==='nline'){bx.strokeStyle='#1d1a2e';bx.lineWidth=4;const y=H*.62;bx.beginPath();bx.moveTo(30,y);bx.lineTo(W-30,y);bx.stroke();bx.beginPath();bx.moveTo(30,y);bx.lineTo(44,y-9);bx.lineTo(44,y+9);bx.closePath();bx.fill();bx.beginPath();bx.moveTo(W-30,y);bx.lineTo(W-44,y-9);bx.lineTo(W-44,y+9);bx.closePath();bx.fill()}
+  if(bgMode==='place'){bx.strokeStyle='#1d1a2e';bx.lineWidth=3;const top=60;bx.beginPath();bx.moveTo(W/2,14);bx.lineTo(W/2,H-14);bx.moveTo(14,top);bx.lineTo(W-14,top);bx.stroke();bx.font='700 24px Fredoka, sans-serif';bx.fillStyle='#1f4fd1';bx.fillText('Tens',W/4,top/2+6);bx.fillStyle='#ff8a00';bx.fillText('Ones',W*3/4,top/2+6)}
+  if(bgMode==='clock'){const s=Math.min(W,H)*.85;const img=new Image();img.onload=()=>bx.drawImage(img,(W-s)/2,(H-s)/2,s,s);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(clockSVG(null,0).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}
+}
+function key(){return G+'-'+Q}
+function saveInk(){if(ink[key()])ink[key()].bg=bgMode}
+function loadInk(){const k=ink[key()]||(ink[key()]={b:[],o:[],bg:'blank'});board.s=k.b;ov.s=k.o;bgMode=k.bg;$('#bgSel').value=bgMode;fitAll()}
+function fitAll(){board.fit();ov.fit();drawBg()}
+const ro=new ResizeObserver(()=>fitAll());ro.observe($('#board'));ro.observe($('#qwrap'));
+
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){tool.c=b.dataset.c;if(tool.m==='er')setMode('pen');document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))}
+  if(b.dataset.w){tool.w=+b.dataset.w;document.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b))}
+  if(b.dataset.m)setMode(b.dataset.m);
+});
+function setMode(m){tool.m=m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===m))}
+$('#undo').onclick=()=>{const p=last||board;p.s.pop();p.draw()};
+$('#clr').onclick=()=>{board.s.length=0;ov.s.length=0;board.draw();ov.draw()};
+$('#bgSel').onchange=e=>{bgMode=e.target.value;saveInk();drawBg()};
+$('#inkQ').onclick=()=>{ov.on=!ov.on;$('#qwrap').classList.toggle('ink',ov.on);$('#inkQ').classList.toggle('on',ov.on);$('#inkQ').textContent=ov.on?'Stop writing on question':'Write on question';ov.fit()};
+function exitBig(){$('#boardbox').classList.remove('big');$('#bigBtn').textContent='Big board'}
+$('#bigBtn').onclick=()=>{const big=$('#boardbox').classList.toggle('big');$('#bigBtn').textContent=big?'Close big board':'Big board';setTimeout(fitAll,20)};
+addEventListener('keydown',e=>{if(e.key==='Escape')exitBig()});
+}
+</script>
+</body>
+</html>
