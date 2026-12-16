@@ -819,6 +819,13 @@ window.CATALOG = {
    "href": "games/grade-2-final-revision-games.html",
    "added": "2026-12-16"
   }
+,
+  {
+   "title": "Grade 1 Maths Review Games",
+   "skill": "Mixed practice: Topics 4 to 7 revision",
+   "href": "games/grade-1-final-revision-games.html",
+   "added": "2026-12-16"
+  }
  ],
  "tools": [
   {

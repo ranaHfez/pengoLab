@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 1 Maths Review Games</title>
+<meta name="claude:search" content="Interactive Grade 1 maths final revision page with three review games of eight questions each covering Topics 4 to 7: fact families, missing numbers, adding three numbers, tally marks and picture graphs, counting by 1s and 10s to 120 and the number chart. Each question has a pen, eraser, whiteboard and step-by-step explanation.">
+<link rel="stylesheet" href="../shared/theme.css">
+<script src="../shared/theme.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, simple, big and clear for 6-year-olds
+   IDEA: a game board with three islands, each a mini quiz game
+   PICTURE: each question draws its own picture (house, tallies, graph, chart)
+   COLOUR and TYPE: sky blue ground, orange / green / purple games, Fredoka + Andika
+   LAYOUT: menu of 3 game cards, then one big question card with tools on top */
+:root{color-scheme:light;--bg:#e8f6ff;--ink:#1d2433;--card:#fff;--g1:#f28c28;--g2:#2f9e5b;--g3:#7a4fd0;--ok:#22a55a;--bad:#e2453c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(3vw,14px);background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);position:relative;z-index:30}
+.brand{font-family:Fredoka,sans-serif;font-weight:700;font-size:24px;color:#1f6fb8;margin-right:auto;display:flex;align-items:center;gap:10px}
+.tool{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:2px solid #d5dde8;background:#fff;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.tool.on{background:#1f6fb8;color:#fff;border-color:#1f6fb8}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #c9d3df;cursor:pointer}
+.sw.on{box-shadow:0 0 0 3px #1d2433}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+main{max-width:1100px;margin:0 auto;padding:22px max(3vw,14px) 60px;position:relative}
+h1{font-family:Fredoka,sans-serif;font-size:clamp(30px,4vw,46px);line-height:1.05;margin:6px 0 6px;text-wrap:balance}
+.lead{margin:0 0 22px;font-size:19px;color:#3b4658}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gcard{border:0;border-radius:24px;padding:20px;color:#fff;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:290px;box-shadow:0 8px 0 rgba(0,0,0,.15);transition:transform .15s}
+.gcard:hover{transform:translateY(-4px)}
+.gcard h2{font-family:Fredoka,sans-serif;font-size:28px;margin:0;line-height:1.05}
+.gcard p{margin:0;font-size:16px;opacity:.95}
+.gcard .stars{margin-top:auto;font-family:Fredoka,sans-serif;font-size:20px}
+.gcard svg{width:100%;height:120px}
+.screen{display:none}.screen.show{display:block}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-family:Fredoka,sans-serif;font-weight:600;color:#fff;border-radius:30px;padding:6px 16px;font-size:18px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.dot{width:26px;height:26px;border-radius:50%;background:#d9e3ee;display:grid;place-items:center;font-size:13px;font-weight:700;color:#556}
+.dot.cur{outline:3px solid var(--ink)}
+.dot.ok{background:var(--ok);color:#fff}.dot.bad{background:var(--bad);color:#fff}
+.qcard{background:var(--card);border-radius:26px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px rgba(31,111,184,.12);border:4px solid #fff;position:relative}
+.qnum{font-family:Fredoka,sans-serif;font-weight:700;font-size:22px}
+.qtext{font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.3;margin:6px 0 14px}
+.qtext b{color:#1f6fb8}
+.pic{display:flex;justify-content:center;margin:6px 0 18px;min-height:40px}
+.pic svg{max-width:100%;height:auto}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt{min-height:84px;border-radius:20px;border:3px solid #cfdbea;background:#f6faff;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(24px,3vw,34px);display:flex;align-items:center;justify-content:center;gap:10px;padding:8px}
+.opt .let{font-size:18px;color:#1f6fb8;background:#e2efff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;flex:none}
+.opt.ok{background:#e3f8eb;border-color:var(--ok)}
+.opt.bad{background:#ffe8e6;border-color:var(--bad);animation:shake .4s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:40px;margin-top:14px;font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;text-align:center}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.big{min-height:52px;padding:0 22px;border-radius:16px;border:0;font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;color:#fff;background:#1f6fb8}
+.big.alt{background:#fff;color:#1f6fb8;border:3px solid #1f6fb8}
+.big.exp{background:#ffbf00;color:#3b2a00}
+.explain{display:none;margin-top:16px;border-radius:20px;background:#fff8e1;border:3px dashed #ffbf00;padding:16px 18px}
+.explain.show{display:block}
+.explain h3{margin:0 0 6px;font-family:Fredoka,sans-serif;font-size:22px;color:#8a5a00}
+.explain ol{margin:0;padding-left:24px;font-size:20px}
+.explain li{margin:4px 0}
+.explain .pic{margin:10px 0 0}
+#board{display:none;position:absolute;inset:0;background:#fff;border-radius:26px;z-index:5;border:4px dashed #b9c6d6}
+#board.show{display:block}
+#board span{position:absolute;left:16px;top:10px;color:#8a96a6;font-size:15px}
+#ink{position:absolute;left:0;top:0;z-index:20;pointer-events:none;touch-action:none}
+#ink.drawing{pointer-events:auto;cursor:crosshair}
+.end{text-align:center;padding:20px 0}
+.end .score{font-family:Fredoka,sans-serif;font-size:64px;font-weight:700;color:#1f6fb8}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+.mascot{width:64px;height:64px;flex:none}
+@media(max-width:760px){.games{grid-template-columns:1fr}.gcard{min-height:200px}.opts{grid-template-columns:1fr}.opt{min-height:64px}.brand{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.gcard,.opt{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="26" fill="#ffbf00"/><circle cx="23" cy="30" r="4" fill="#1d2433"/><circle cx="41" cy="30" r="4" fill="#1d2433"/><path d="M22 42q10 9 20 0" stroke="#1d2433" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M14 14l8 8M50 14l-8 8M32 4v9" stroke="#f28c28" stroke-width="4" stroke-linecap="round"/></svg>Grade 1 Maths Review Games</div>
+  <div class="tools" role="toolbar" aria-label="Writing tools">
+    <button class="tool" id="penBtn" type="button" aria-pressed="false">✎ Pen: OFF</button>
+    <span class="sw on" data-c="#e2453c" style="background:#e2453c" role="button" tabindex="0" aria-label="Red pen"></span>
+    <span class="sw" data-c="#1f6fb8" style="background:#1f6fb8" role="button" tabindex="0" aria-label="Blue pen"></span>
+    <span class="sw" data-c="#22a55a" style="background:#22a55a" role="button" tabindex="0" aria-label="Green pen"></span>
+    <span class="sw" data-c="#1d2433" style="background:#1d2433" role="button" tabindex="0" aria-label="Black pen"></span>
+    <button class="tool" id="sizeBtn" type="button">Size: M</button>
+    <button class="tool" id="eraseBtn" type="button" aria-pressed="false">Eraser</button>
+    <button class="tool" id="clearBtn" type="button">Clear</button>
+    <button class="tool" id="boardBtn" type="button" aria-pressed="false">Whiteboard</button>
+    <button class="tool" id="soundBtn" type="button" aria-pressed="true">🔊 Sound</button>
+  </div>
+</div>
+<canvas id="ink"></canvas>
+<canvas id="confetti"></canvas>
+
+<main>
+  <section class="screen show" id="menu">
+    <h1>Pick a game and play!</h1>
+    <p class="lead">Grade 1 · Topics 4 – 7 · 3 review games · each game has questions from <b>all</b> topics · 8 questions each. Use the <b>Pen</b> to write on any question, and tap <b>Explain</b> to see how to solve it.</p>
+    <div class="games" id="games"></div>
+  </section>
+
+  <section class="screen" id="play">
+    <div class="qhead">
+      <button class="big alt" id="homeBtn" type="button">⌂ Games</button>
+      <span class="pill" id="gameName"></span>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="qcard" id="qcard">
+      <div id="board"><span>Whiteboard — write your work here</span></div>
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="pic" id="qpic"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div class="explain" id="explain"></div>
+      <div class="nav">
+        <button class="big alt" id="prevBtn" type="button">← Back</button>
+        <button class="big exp" id="expBtn" type="button">💡 Explain</button>
+        <button class="big" id="nextBtn" type="button">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="done">
+    <div class="qcard end">
+      <h1 id="doneTitle">Great job!</h1>
+      <div class="score" id="doneScore"></div>
+      <p class="lead" id="doneMsg"></p>
+      <div class="nav" style="justify-content:center">
+        <button class="big alt" id="againBtn" type="button">↺ Play again</button>
+        <button class="big" id="menuBtn" type="button">⌂ All games</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+/* ---------- drawing helpers (SVG strings) ---------- */
+const T=(x,y,t,s=22,w=700,a='middle',c='#1d2433')=>`<text x="${x}" y="${y}" font-family="Fredoka,Arial" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}">${t}</text>`;
+function house(top,l,r){return `<svg width="260" height="200" viewBox="0 0 260 200" role="img" aria-label="Fact family house"><polygon points="130,8 22,88 238,88" fill="#ffb347" stroke="#a55300" stroke-width="4" stroke-linejoin="round"/>${T(130,74,top,34)}<rect x="42" y="88" width="176" height="104" fill="#fff4d6" stroke="#a55300" stroke-width="4"/><rect x="60" y="108" width="62" height="58" rx="10" fill="#cfe8ff" stroke="#1f6fb8" stroke-width="3"/>${T(91,147,l,32)}<rect x="138" y="108" width="62" height="58" rx="10" fill="#ffd6e4" stroke="#d9457b" stroke-width="3"/>${T(169,147,r,32)}</svg>`}
+function tally(n,col='#1d2433'){let o='',x=10;for(let g=0;g<Math.floor(n/5);g++){for(let i=0;i<4;i++)o+=`<line x1="${x+i*12}" y1="8" x2="${x+i*12}" y2="48"/>`;o+=`<line x1="${x-6}" y1="42" x2="${x+42}" y2="14"/>`;x+=66}for(let i=0;i<n%5;i++)o+=`<line x1="${x+i*12}" y1="8" x2="${x+i*12}" y2="48"/>`;const w=x+(n%5)*12+10;return `<svg width="${w}" height="56" viewBox="0 0 ${w} 56" role="img" aria-label="tally marks"><g stroke="${col}" stroke-width="5" stroke-linecap="round">${o}</g></svg>`}
+function frames(red,total=20){let o='';for(let f=0;f<2;f++){const ox=10+f*190;o+=`<rect x="${ox}" y="10" width="170" height="70" fill="#fff" stroke="#1f6fb8" stroke-width="3"/>`;for(let i=1;i<5;i++)o+=`<line x1="${ox+i*34}" y1="10" x2="${ox+i*34}" y2="80" stroke="#1f6fb8" stroke-width="2"/>`;o+=`<line x1="${ox}" y1="45" x2="${ox+170}" y2="45" stroke="#1f6fb8" stroke-width="2"/>`;for(let i=0;i<10;i++){const k=f*10+i;if(k<red)o+=`<circle cx="${ox+17+(i%5)*34}" cy="${27+Math.floor(i/5)*35}" r="12" fill="#e2453c"/>`}}return `<svg width="390" height="90" viewBox="0 0 390 90" role="img" aria-label="${red} counters in ten-frames">${o}</svg>`}
+function cards(nums,join=true){let o='';nums.forEach((n,i)=>{const x=10+i*110;o+=`<rect x="${x}" y="10" width="80" height="80" rx="18" fill="#efe6ff" stroke="#7a4fd0" stroke-width="4"/>${T(x+40,64,n,40)}`;if(i<nums.length-1)o+=T(x+95,62,'+',34,700,'middle','#7a4fd0')});const w=nums.length*110;return `<svg width="${w}" height="100" viewBox="0 0 ${w} 100" role="img" aria-label="numbers ${nums.join(', ')}">${o}</svg>`}
+const ICON={apple:(x,y)=>`<circle cx="${x}" cy="${y}" r="14" fill="#e2453c"/><path d="M${x} ${y-13}l2-7" stroke="#6b3e12" stroke-width="3"/><ellipse cx="${x+6}" cy="${y-16}" rx="6" ry="3" fill="#2f9e5b"/>`,
+banana:(x,y)=>`<path d="M${x-17} ${y-6}Q${x} ${y+20} ${x+17} ${y-9}Q${x+2} ${y+5} ${x-17} ${y-6}Z" fill="#ffd23f" stroke="#b58900" stroke-width="2"/>`,
+grape:(x,y)=>`<g fill="#8e5bd6"><circle cx="${x-6}" cy="${y-6}" r="6"/><circle cx="${x+6}" cy="${y-6}" r="6"/><circle cx="${x}" cy="${y+4}" r="6"/><circle cx="${x-8}" cy="${y+5}" r="5"/><circle cx="${x+8}" cy="${y+5}" r="5"/><circle cx="${x}" cy="${y+13}" r="5"/></g>`};
+function pgraph(title,rows){const h=50+rows.length*48;let o=`<rect x="2" y="2" width="456" height="${h-4}" rx="16" fill="#fff" stroke="#9aa9bd" stroke-width="3"/>${T(230,32,title,20)}<line x1="120" y1="44" x2="120" y2="${h-10}" stroke="#9aa9bd" stroke-width="3"/>`;rows.forEach((r,i)=>{const y=70+i*48;o+=T(16,y+7,r[0],19,700,'start');for(let k=0;k<r[2];k++)o+=ICON[r[1]](148+k*42,y);if(i<rows.length-1)o+=`<line x1="10" y1="${y+24}" x2="450" y2="${y+24}" stroke="#e3e8ef" stroke-width="2"/>`});return `<svg width="460" height="${h}" viewBox="0 0 460 ${h}" role="img" aria-label="picture graph">${o}</svg>`}
+function shapes(){const C=[[40,40],[160,30],[100,110],[230,120],[60,170],[190,190]],S=[[90,20],[250,60],[20,100],[150,160]],TR=[[210,30],[120,60],[270,170]];let o='';C.forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y}" r="17" fill="#e2453c"/>`);S.forEach(([x,y])=>o+=`<rect x="${x}" y="${y}" width="32" height="32" rx="4" fill="#1f6fb8"/>`);TR.forEach(([x,y])=>o+=`<polygon points="${x},${y-18} ${x+20},${y+16} ${x-20},${y+16}" fill="#ffbf00" stroke="#b58900" stroke-width="2"/>`);return `<svg width="300" height="220" viewBox="0 0 300 220" role="img" aria-label="circles, squares and triangles">${o}</svg>`}
+function chart(rows,c0,c1,hide,mark){const cw=56,ch=40;let o='';rows.forEach((rs,ri)=>{for(let c=c0;c<=c1;c++){const v=rs+c-1,x=4+(c-c0)*cw,y=4+ri*ch;const hl=mark&&mark.includes(v);o+=`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="${hl?'#ffe9a0':'#fff'}" stroke="#5a6b80" stroke-width="2"/>`;o+=T(x+cw/2,y+27,hide&&hide.includes(v)?'?':v,20,hl?700:500)}});const w=(c1-c0+1)*cw+8,h=rows.length*ch+8;return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="part of a number chart">${o}</svg>`}
+function boxes(n){let o='';for(let i=0;i<n;i++){const x=10+i*70;o+=`<rect x="${x}" y="22" width="56" height="50" rx="6" fill="#ffb347" stroke="#a55300" stroke-width="3"/>${T(x+28,56,'10',22)}<rect x="${x+8}" y="8" width="8" height="18" fill="#e2453c"/><rect x="${x+22}" y="6" width="8" height="20" fill="#1f6fb8"/><rect x="${x+36}" y="10" width="8" height="16" fill="#2f9e5b"/>`}const w=n*70+20;return `<svg width="${w}" height="80" viewBox="0 0 ${w} 80" role="img" aria-label="${n} boxes of 10 crayons">${o}</svg>`}
+function nline(a,b,hops){const W=520,sx=(W-40)/(b-a);let o=`<line x1="20" y1="60" x2="${W-20}" y2="60" stroke="#1d2433" stroke-width="3"/>`;for(let v=a;v<=b;v++){const x=20+(v-a)*sx;o+=`<line x1="${x}" y1="52" x2="${x}" y2="68" stroke="#1d2433" stroke-width="2"/>`+T(x,92,v,16,500)}(hops||[]).forEach(([f,t])=>{const x1=20+(f-a)*sx,x2=20+(t-a)*sx;o+=`<path d="M${x1} 50 Q${(x1+x2)/2} 10 ${x2} 50" fill="none" stroke="#f28c28" stroke-width="3"/>`});return `<svg width="${W}" height="100" viewBox="0 0 ${W} 100" role="img" aria-label="number line">${o}</svg>`}
+const tallyOpt=n=>tally(n).replace('<svg ','<svg style="height:44px;width:auto" ');
+
+/* ---------- the three games ---------- */
+const POOL=[
+{name:'Fact Family House',sub:'Topics 4 & 5 · fact families, missing numbers, adding 3 numbers',col:'var(--g1)',hex:'#f28c28',
+ art:`<svg viewBox="0 0 300 120" aria-hidden="true"><polygon points="150,10 70,60 230,60" fill="#fff" opacity=".9"/><rect x="88" y="60" width="124" height="56" fill="#fff" opacity=".8"/><text x="150" y="50" text-anchor="middle" font-family="Fredoka" font-size="26" font-weight="700" fill="#f28c28">15</text><text x="120" y="98" text-anchor="middle" font-family="Fredoka" font-size="24" font-weight="700" fill="#f28c28">7</text><text x="180" y="98" text-anchor="middle" font-family="Fredoka" font-size="24" font-weight="700" fill="#f28c28">8</text></svg>`,
+ qs:[
+ {q:'Look at the house. Which fact belongs to this family?',pic:()=>house(15,7,8),o:['15 + 7 = 22','8 − 7 = 1','15 − 8 = 7'],a:2,
+  ex:['The house has the numbers 7, 8 and 15.','A fact family uses only these 3 numbers.','15 − 8 = 7 uses 15, 8 and 7. ✔','The other facts use numbers that are not in the house.']},
+ {q:'Which 3 numbers make a fact family?',o:['6, 9, 15','6, 9, 14','6, 9, 16'],a:0,
+  ex:['Add the two small numbers: 6 + 9.','6 + 9 = 15.','So 6, 9 and 15 make a fact family. ✔'],exPic:()=>house(15,6,9)},
+ {q:'Find the missing number:  <b>8 + ? = 13</b>',pic:()=>frames(8),o:['4','5','6'],a:1,
+  ex:['Start at 8.','Count on to 13: 9, 10, 11, 12, 13.','We counted 5 more, so 8 + 5 = 13. ✔','Check: 13 − 8 = 5.'],exPic:()=>nline(8,13,[[8,9],[9,10],[10,11],[11,12],[12,13]])},
+ {q:'Find the missing number:  <b>14 − ? = 6</b>',o:['8','7','9'],a:0,
+  ex:['Think addition: 6 + ? = 14.','From 6, count on to 14: 7, 8, 9, 10, 11, 12, 13, 14.','That is 8. So 14 − 8 = 6. ✔']},
+ {q:'Add:  <b>4 + 6 + 5 = ?</b>',pic:()=>cards([4,6,5]),o:['14','16','15'],a:2,
+  ex:['Look for 10 first: 4 + 6 = 10.','Then add the last number: 10 + 5 = 15. ✔']},
+ {q:'<b>7 + 2 + 3</b>  Which two numbers make 10 first?',pic:()=>cards([7,2,3]),o:['7 and 2','2 and 3','7 and 3'],a:2,
+  ex:['Try each pair:','7 + 2 = 9  ·  2 + 3 = 5  ·  7 + 3 = 10 ✔','So add 7 + 3 = 10 first, then 10 + 2 = 12.']},
+ {q:'Which is the same as  <b>5 + 5 + 4</b>?',o:['10 + 4','5 + 9','10 + 5'],a:0,
+  ex:['5 + 5 is a double. 5 + 5 = 10.','So 5 + 5 + 4 is the same as 10 + 4. ✔','10 + 4 = 14.']},
+ {q:'Sam has <b>9</b> stickers. He gets some more. Now he has <b>12</b>. How many stickers did he get?',o:['3','21','4'],a:0,
+  ex:['Write it: 9 + ? = 12.','Count on from 9: 10, 11, 12.','That is 3 more. Sam got 3 stickers. ✔'],exPic:()=>nline(9,12,[[9,10],[10,11],[11,12]])}
+ ]},
+{name:'Data Detectives',sub:'Topic 6 · tally marks, picture graphs, reading data',col:'var(--g2)',hex:'#2f9e5b',
+ art:`<svg viewBox="0 0 300 120" aria-hidden="true"><g stroke="#fff" stroke-width="7" stroke-linecap="round"><line x1="70" y1="20" x2="70" y2="100"/><line x1="92" y1="20" x2="92" y2="100"/><line x1="114" y1="20" x2="114" y2="100"/><line x1="136" y1="20" x2="136" y2="100"/><line x1="56" y1="90" x2="150" y2="30"/><line x1="190" y1="20" x2="190" y2="100"/><line x1="212" y1="20" x2="212" y2="100"/></g></svg>`,
+ qs:[
+ {q:'What number do these tally marks show?',pic:()=>tally(7),o:['6','7','5'],a:1,
+  ex:['A group with a line across = 5.','Then count on: 6, 7.','So the tally marks show 7. ✔']},
+ {q:'Which tally marks show <b>9</b>?',o:[tallyOpt(8),tallyOpt(10),tallyOpt(9)],a:2,html:true,
+  ex:['9 = 5 + 4.','So we need one group of 5 (with a line across) and 4 more lines.','Count each one: 8, 10 and 9. The last one is 9. ✔']},
+ {q:'Sort the shapes. How many <b>circles</b> are there?',pic:shapes,o:['4','6','3'],a:1,
+  ex:['Look only at the circles.','Touch and count each one: 1, 2, 3, 4, 5, 6.','There are 6 circles. ✔','Tip: make a tally mark for each one.']},
+ {q:'Look at the picture graph. How many children chose <b>Banana</b>?',pic:()=>pgraph('Favorite Fruit',[['Apple','apple',5],['Banana','banana',3],['Grapes','grape',6]]),o:['5','3','6'],a:1,
+  ex:['Find the Banana row.','Count the pictures in that row: 1, 2, 3.','3 children chose Banana. ✔']},
+ {q:'Which fruit did the <b>most</b> children choose?',pic:()=>pgraph('Favorite Fruit',[['Apple','apple',5],['Banana','banana',3],['Grapes','grape',6]]),o:['Grapes','Apple','Banana'],a:0,
+  ex:['Count each row: Apple 5, Banana 3, Grapes 6.','The biggest number is 6.','Grapes has the most. ✔']},
+ {q:'How many <b>more</b> children chose Apple <b>than</b> Banana?',pic:()=>pgraph('Favorite Fruit',[['Apple','apple',5],['Banana','banana',3],['Grapes','grape',6]]),o:['8','3','2'],a:2,
+  ex:['Apple = 5, Banana = 3.','"How many more" means subtract: 5 − 3.','5 − 3 = 2. ✔']},
+ {q:'How many <b>fewer</b> children chose Banana <b>than</b> Grapes?',pic:()=>pgraph('Favorite Fruit',[['Apple','apple',5],['Banana','banana',3],['Grapes','grape',6]]),o:['3','9','2'],a:0,
+  ex:['Banana = 3, Grapes = 6.','"How many fewer" means subtract: 6 − 3.','6 − 3 = 3. ✔']},
+ {q:'How many children are there <b>in all</b>?',pic:()=>pgraph('Favorite Fruit',[['Apple','apple',5],['Banana','banana',3],['Grapes','grape',6]]),o:['13','14','15'],a:1,
+  ex:['"In all" means add every row.','5 + 3 + 6.','Make 10? No pair makes 10, so: 5 + 3 = 8, then 8 + 6 = 14. ✔']}
+ ]},
+{name:'Number Chart Rocket',sub:'Topic 7 · count by 1s and 10s to 120, the number chart',col:'var(--g3)',hex:'#7a4fd0',
+ art:`<svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3">${[0,1,2].map(r=>[0,1,2,3,4].map(c=>`<rect x="${60+c*36}" y="${10+r*34}" width="36" height="34"/>`).join('')).join('')}</g><text x="168" y="62" text-anchor="middle" font-family="Fredoka" font-size="20" font-weight="700" fill="#fff">?</text></svg>`,
+ qs:[
+ {q:'Count by 10s:  <b>20, 30, 40, ___</b>',o:['41','50','60'],a:1,
+  ex:['When we count by 10s, the tens number goes up by 1 each time.','2 tens, 3 tens, 4 tens, … 5 tens.','5 tens = 50. ✔']},
+ {q:'<b>6 tens</b> = ?',o:['6','16','60'],a:2,
+  ex:['Each ten is 10.','Count by 10s six times: 10, 20, 30, 40, 50, 60.','6 tens = 60. ✔']},
+ {q:'Count by 1s:  <b>108, 109, ___</b>',o:['110','100','119'],a:0,
+  ex:['Count on 1 more after 109.','After 9 ones we make a new ten: 109 → 110.','So the answer is 110. ✔']},
+ {q:'On a number chart, which number is just <b>below 74</b>?',pic:()=>chart([71,81],1,5,[84],[74]),o:['75','64','84'],a:2,
+  ex:['On a number chart, moving <b>down</b> one box = 10 more.','74 + 10 = 84.','So the number below 74 is 84. ✔'],html2:true},
+ {q:'On a number chart, which number comes just <b>after 119</b>?',pic:()=>chart([111],5,10,[120],[119]),o:['118','120','129'],a:1,
+  ex:['Moving <b>right</b> one box = 1 more.','119 + 1 = 120. ✔','120 is the last number on the chart.']},
+ {q:'Count by 10s:  <b>35, 45, 55, ___</b>',o:['56','75','65'],a:2,
+  ex:['Counting by 10s from 35: only the tens digit changes.','35, 45, 55, 65.','The ones digit stays 5. ✔']},
+ {q:'Count by 1s:  <b>117, 118, ___, 120</b>',o:['119','121','128'],a:0,
+  ex:['Count on by 1: 117, 118, 119, 120.','The missing number is 119. ✔']},
+ {q:'There are <b>5</b> boxes. Each box has <b>10</b> crayons. How many crayons are there?',pic:()=>boxes(5),o:['15','50','10'],a:1,
+  ex:['Each box = 10.','Count by 10s for 5 boxes: 10, 20, 30, 40, 50.','There are 50 crayons. ✔']}
+ ]}
+];
+
+
+const P=(g,i,over)=>Object.assign({},POOL[g].qs[i],over||{});
+const NOTFAM={q:'Which fact is <b>NOT</b> in the family of <b>4, 9, 13</b>?',pic:()=>house(13,4,9),o:['9 + 4 = 13','9 − 4 = 5','13 − 9 = 4'],a:1,
+  ex:['The family numbers are 4, 9 and 13.','9 − 4 = 5 has the number 5. 5 is not in the house!','So 9 − 4 = 5 is NOT in the family. ✔']};
+const SUB='All topics: fact families · missing numbers · adding 3 numbers · data · counting to 120';
+const GAMES=[
+ {name:'Rainbow Review',sub:SUB,col:'var(--g1)',hex:'#f28c28',art:POOL[0].art,
+  qs:[P(0,0),P(1,0),P(0,2),P(2,0,{o:['50','41','60'],a:0}),P(0,4),P(1,3,{o:['3','5','6'],a:0}),P(2,3),P(0,7)]},
+ {name:'Star Review',sub:SUB,col:'var(--g2)',hex:'#2f9e5b',art:POOL[1].art,
+  qs:[P(0,1),P(2,1),P(0,3,{o:['7','8','9'],a:1}),P(1,1),P(0,5),P(1,4),P(2,4),P(1,5,{o:['8','2','3'],a:1})]},
+ {name:'Rocket Review',sub:SUB,col:'var(--g3)',hex:'#7a4fd0',art:POOL[2].art,
+  qs:[NOTFAM,P(1,2,{o:['4','3','6'],a:2}),P(2,2),P(0,6),P(1,6),P(2,5),P(1,7,{o:['13','15','14'],a:2}),P(2,7)]}
+];
+
+/* ---------- state ---------- */
+const $=id=>document.getElementById(id);
+let G=0,Q=0,answers=GAMES.map(g=>g.qs.map(()=>null)),best=GAMES.map(()=>0),inkStore={};
+try{const s=JSON.parse(localStorage.getItem('rev-best2')||'null');if(Array.isArray(s))best=s}catch(e){}
+
+function renderMenu(){
+  $('games').innerHTML=GAMES.map((g,i)=>`<button class="gcard" type="button" data-g="${i}" style="background:${g.col}">${g.art}<h2>Game ${i+1}: ${g.name}</h2><p>${g.sub}</p><div class="stars">8 questions · best: ${'★'.repeat(best[i])}${'☆'.repeat(3-best[i])}</div></button>`).join('');
+  document.querySelectorAll('.gcard').forEach(b=>b.addEventListener('click',()=>startGame(+b.dataset.g)));
+}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('show',s.id===id));sizeInk()}
+function startGame(i){saveInk();G=i;Q=0;answers[G]=GAMES[G].qs.map(()=>null);Object.keys(wrong).forEach(k=>{if(k.startsWith(G+'-'))delete wrong[k]});GAMES[G].qs.forEach((_,j)=>delete inkStore[`${G}-${j}`]);show('play');renderQ()}
+function renderQ(){
+  const g=GAMES[G],q=g.qs[Q];
+  $('gameName').textContent=`Game ${G+1}: ${g.name}`;$('gameName').style.background=g.col;
+  $('dots').innerHTML=g.qs.map((_,i)=>{const a=answers[G][i];return `<span class="dot ${i===Q?'cur':''} ${a===null?'':(a?'ok':'bad')}">${i+1}</span>`}).join('');
+  $('qnum').textContent=`Question ${Q+1} of ${g.qs.length}`;$('qnum').style.color=g.hex;
+  $('qtext').innerHTML=q.q;
+  $('qpic').innerHTML=q.pic?q.pic():'';
+  $('opts').innerHTML=q.o.map((t,i)=>`<button class="opt" type="button" data-i="${i}"><span class="let">${'abc'[i]}</span><span>${t}</span></button>`).join('');
+  document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.i,b)));
+  $('fb').textContent='';$('fb').className='fb';
+  const ex=$('explain');ex.classList.remove('show');
+  ex.innerHTML=`<h3>💡 How to solve it</h3><ol>${q.ex.map(s=>`<li>${s}</li>`).join('')}</ol>${q.exPic?`<div class="pic">${q.exPic()}</div>`:''}`;
+  $('expBtn').textContent='💡 Explain';
+  $('prevBtn').disabled=Q===0;$('prevBtn').style.opacity=Q===0?.4:1;
+  $('nextBtn').textContent=Q===g.qs.length-1?'Finish ★':'Next →';
+  if(answers[G][Q]!==null)markDone();
+  restoreInk();
+}
+function markDone(){const q=GAMES[G].qs[Q];document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('ok')})}
+function pick(i,btn){
+  const q=GAMES[G].qs[Q];if(answers[G][Q]!==null)return;
+  if(i===q.a){answers[G][Q]=answers[G][Q]===false?false:true;btn.classList.add('ok');$('fb').textContent=['Super! ⭐','Great job! 🎉','You got it! 👏','Well done! 🌟'][Q%4];$('fb').className='fb ok';markDone();beep(true);burst(30)}
+  else{btn.classList.add('bad');btn.disabled=true;$('fb').textContent='Try again! Tap 💡 Explain for help.';$('fb').className='fb bad';beep(false);answers[G][Q]=null;wrong[`${G}-${Q}`]=true;return}
+  if(wrong[`${G}-${Q}`])answers[G][Q]=false;
+  renderDots();
+}
+const wrong={};
+function renderDots(){const g=GAMES[G];$('dots').innerHTML=g.qs.map((_,i)=>{const a=answers[G][i];return `<span class="dot ${i===Q?'cur':''} ${a===null?'':(a?'ok':'bad')}">${i+1}</span>`}).join('')}
+function go(d){saveInk();const n=Q+d;if(n<0)return;if(n>=GAMES[G].qs.length){finish();return}Q=n;renderQ();window.scrollTo({top:0,behavior:'smooth'})}
+function finish(){
+  const right=answers[G].filter(a=>a===true).length,done=answers[G].filter(a=>a!==null).length;
+  const stars=right>=7?3:right>=5?2:right>=3?1:0;best[G]=Math.max(best[G],stars);
+  try{localStorage.setItem('rev-best2',JSON.stringify(best))}catch(e){}
+  $('doneTitle').textContent=stars===3?'Amazing! You are a maths star!':stars>=2?'Great job!':'Good try! Keep practicing!';
+  $('doneScore').textContent=`${right} / 8  ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}`;
+  $('doneMsg').textContent=done<8?`You answered ${done} of 8 questions. First try right: ${right}.`:`First try right: ${right} of 8.`;
+  show('done');beep(true,true);burst(160);renderMenu();
+}
+
+/* ---------- sound ---------- */
+let AC=null,sound=true;
+function beep(ok,big){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?(big?[523,659,784,1047]:[660,880]):[220,180];notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.18,AC.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+i*.12+.2);o.connect(g).connect(AC.destination);o.start(AC.currentTime+i*.12);o.stop(AC.currentTime+i*.12+.22)})}catch(e){}}
+
+/* ---------- confetti ---------- */
+const cf=$('confetti'),cx=cf.getContext('2d');let parts=[],raf=0;
+function burst(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cf.width=innerWidth;cf.height=innerHeight;const cols=['#f28c28','#2f9e5b','#7a4fd0','#ffbf00','#1f6fb8','#e2453c'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-12-3,c:cols[i%6],r:Math.random()*6+4,l:90});if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cf.width,cf.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.4;p.l--;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r*0.6)});parts=parts.filter(p=>p.l>0&&p.y<cf.height+20);if(parts.length)raf=requestAnimationFrame(tick);else{raf=0;cx.clearRect(0,0,cf.width,cf.height)}}
+
+/* ---------- pen on the whole page ---------- */
+const ink=$('ink'),ic=ink.getContext('2d');let penOn=false,erase=false,color='#e2453c',sizes=[3,6,12],si=1,drawing=false,last=null;
+function sizeInk(){const h=Math.max(document.documentElement.scrollHeight,innerHeight),w=document.documentElement.clientWidth;if(ink.width===w&&ink.height===h)return;const img=ink.width?ic.getImageData(0,0,ink.width,ink.height):null;ink.width=w;ink.height=h;ink.style.width=w+'px';ink.style.height=h+'px';if(img)ic.putImageData(img,0,0)}
+const key=()=>$('play').classList.contains('show')?`${G}-${Q}`:'menu';
+function saveInk(){try{inkStore[key()]=ic.getImageData(0,0,ink.width,ink.height)}catch(e){}}
+function restoreInk(){sizeInk();ic.clearRect(0,0,ink.width,ink.height);const d=inkStore[key()];if(d)ic.putImageData(d,0,0)}
+function setPen(on){penOn=on;ink.classList.toggle('drawing',on);$('penBtn').classList.toggle('on',on);$('penBtn').setAttribute('aria-pressed',on);$('penBtn').textContent=on?'✎ Pen: ON':'✎ Pen: OFF';if(!on){erase=false;$('eraseBtn').classList.remove('on')}}
+$('penBtn').addEventListener('click',()=>setPen(!penOn));
+document.querySelectorAll('.sw').forEach(s=>{const f=()=>{color=s.dataset.c;erase=false;$('eraseBtn').classList.remove('on');document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===s));setPen(true)};s.addEventListener('click',f);s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+$('sizeBtn').addEventListener('click',()=>{si=(si+1)%3;$('sizeBtn').textContent='Size: '+'SML'[si]});
+$('eraseBtn').addEventListener('click',()=>{erase=!erase;$('eraseBtn').classList.toggle('on',erase);if(erase)setPen(true),erase=true,$('eraseBtn').classList.add('on')});
+$('clearBtn').addEventListener('click',()=>{ic.clearRect(0,0,ink.width,ink.height);delete inkStore[key()]});
+$('boardBtn').addEventListener('click',()=>{const b=$('board'),on=!b.classList.contains('show');b.classList.toggle('show',on);$('boardBtn').classList.toggle('on',on);$('boardBtn').textContent=on?'Close board':'Whiteboard';if(on)setPen(true)});
+$('soundBtn').addEventListener('click',()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 Sound':'🔇 Sound';$('soundBtn').setAttribute('aria-pressed',sound)});
+const pos=e=>{const r=ink.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ink.addEventListener('pointerdown',e=>{if(!penOn)return;drawing=true;last=pos(e);ink.setPointerCapture(e.pointerId);dot(last)});
+ink.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ic.globalCompositeOperation=erase?'destination-out':'source-over';ic.strokeStyle=color;ic.lineWidth=erase?28:sizes[si];ic.lineCap='round';ic.lineJoin='round';ic.beginPath();ic.moveTo(last.x,last.y);ic.lineTo(p.x,p.y);ic.stroke();last=p});
+ink.addEventListener('pointerup',()=>{drawing=false});ink.addEventListener('pointercancel',()=>{drawing=false});
+function dot(p){ic.globalCompositeOperation=erase?'destination-out':'source-over';ic.fillStyle=color;ic.beginPath();ic.arc(p.x,p.y,(erase?28:sizes[si])/2,0,7);ic.fill()}
+new ResizeObserver(sizeInk).observe(document.body);
+
+/* ---------- buttons ---------- */
+$('prevBtn').addEventListener('click',()=>go(-1));
+$('nextBtn').addEventListener('click',()=>go(1));
+$('expBtn').addEventListener('click',()=>{const e=$('explain'),on=!e.classList.contains('show');e.classList.toggle('show',on);$('expBtn').textContent=on?'Hide help':'💡 Explain';sizeInk()});
+$('homeBtn').addEventListener('click',()=>{saveInk();show('menu');restoreInk();renderMenu()});
+$('menuBtn').addEventListener('click',()=>{show('menu');restoreInk();renderMenu()});
+$('againBtn').addEventListener('click',()=>startGame(G));
+renderMenu();sizeInk();
+}
+</script>
+</body>
+</html>
