@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 3 Final Revision Games</title>
+<meta name="claude:search" content="Three interactive Grade 3 maths general revision rounds, ten questions each, every round mixing division and fact families, multiplication strategies, area, graphs and word problems. Students answer by typing or choosing, see step-by-step explanations, and work out each question on a drawing board with pens and a notes box. Bright island-adventure look with scores and stars, like a classroom quiz game.">
+<link rel="stylesheet" href="../shared/theme.css">
+<script src="../shared/theme.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#1166c4,#0a2a4d);--deep:light-dark(#0b4a91,#061a31);--sun:#ffc83d;--coral:#ff5a4e;--leaf:#2fb565;--paper:#fff;--ink:#14233a;--soft:light-dark(#eef5ff,#e8f0fb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:#fff;font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,button,.f{font-family:Fredoka,Nunito,sans-serif}
+button{font:inherit;font-family:Fredoka,Nunito,sans-serif;cursor:pointer;border:0;border-radius:14px;min-height:44px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home header{padding:28px 0 8px;text-align:center}
+#home h1{font-size:clamp(34px,6vw,54px);line-height:1.05;margin:0 0 8px;color:#fff}
+#home h1 span{color:var(--sun)}
+#home .lead{margin:0 auto;max-width:620px;color:#dbe9ff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;padding:26px 0 40px}
+.card{background:var(--paper);color:var(--ink);border-radius:26px;padding:0 0 20px;text-align:start;display:flex;flex-direction:column;box-shadow:0 10px 0 var(--deep);transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.card .art{border-radius:26px 26px 0 0;height:170px;display:grid;place-items:center}
+.card h2{margin:16px 20px 2px;font-size:28px;line-height:1.1}
+.card .tp{margin:0 20px;color:#4a5b75;font-size:15px}
+.card .go{margin:14px 20px 0;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.card .go b{background:var(--ink);color:#fff;border-radius:12px;padding:8px 16px;font-family:Fredoka}
+.best{font-size:15px;color:#4a5b75}
+footer{text-align:center;color:#cfe0ff;padding:0 0 28px;font-size:15px}
+</style>
+<section id="home">
+  <div class="wrap">
+    <header>
+      <h1>Grade 3 <span>Final Revision</span> Games</h1>
+      <p class="lead">Three general revision rounds, ten questions each, covering every topic. Solve, check, then tap <b>Explain</b> to see the steps. Use the board to show your work!</p>
+    </header>
+    <div class="cards" id="cards"></div>
+  </div>
+  <footer>Term 1 · 2026–2027 · Made by T.Rana Elsisi</footer>
+</section>
+
+<style>
+#play{padding-bottom:30px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 0}
+.top .back{background:rgba(255,255,255,.16);color:#fff;padding:0 16px}
+.top h2{margin:0;font-size:24px;flex:1}
+.score{background:var(--sun);color:var(--ink);font-family:Fredoka;font-weight:700;border-radius:14px;padding:8px 14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:12px}
+.dots button{width:38px;min-height:38px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-weight:600}
+.dots button.cur{background:#fff;color:var(--ink)}
+.dots button.ok{background:var(--leaf);color:#fff}
+.dots button.no{background:var(--coral);color:#fff}
+.dots button.cur.ok,.dots button.cur.no{box-shadow:0 0 0 3px #fff}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.qc,.bd{background:var(--paper);color:var(--ink);border-radius:24px;padding:20px;box-shadow:0 8px 0 var(--deep)}
+.tag{display:inline-block;font-size:14px;font-weight:800;border-radius:10px;padding:3px 10px;color:#fff}
+.qn{color:#5b6b84;font-weight:700;font-size:15px;margin-inline-start:8px}
+.qt{font-family:Fredoka;font-size:clamp(22px,3vw,28px);line-height:1.25;margin:12px 0}
+.vis{background:var(--soft);border-radius:18px;padding:14px;display:flex;justify-content:center;overflow-x:auto;margin-bottom:12px}
+.vis svg{max-width:100%;height:auto}
+.sub{color:#4a5b75;font-weight:700;margin:0 0 10px}
+.ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ans input{font:700 26px Fredoka;width:150px;border:3px solid #c9d6ea;border-radius:14px;padding:6px 12px;color:var(--ink);background:#fff;text-align:center}
+.unit{font-weight:800;color:#4a5b75}
+.check{background:var(--leaf);color:#fff;padding:0 22px;font-size:20px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;width:100%}
+.opt{background:#fff;color:var(--ink);border:3px solid #c9d6ea;font-size:20px;font-weight:600;padding:8px 12px}
+.opt:hover{border-color:var(--sea)}
+.opt.right{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.opt.wrong{background:#ffe1de;border-color:var(--coral);color:#9b1d14}
+.fb{min-height:32px;font-family:Fredoka;font-size:21px;font-weight:600;margin:12px 0 4px}
+.fb.good{color:#16884a}.fb.bad{color:#d23a2e}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pop{animation:pp .5s}
+@keyframes pp{50%{transform:scale(1.15)}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.acts .ex{background:var(--sun);color:var(--ink);padding:0 18px;font-weight:600}
+.acts .nv{background:var(--ink);color:#fff;padding:0 18px}
+.acts .nv[disabled]{opacity:.35;cursor:default}
+.acts .sp{flex:1}
+.expl{margin-top:14px;background:#fff8df;border:3px dashed var(--sun);border-radius:18px;padding:12px 16px}
+.expl h3{margin:0 0 6px;font-size:20px}
+.expl ol{margin:0;padding-inline-start:22px}
+.expl li{margin:6px 0;font-weight:700;opacity:0;animation:in .4s forwards}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.key{display:flex;align-items:center;gap:6px;justify-content:center;font-weight:700;font-size:15px;margin:8px 0 0;color:#14233a}
+.sq{display:inline-block;width:18px;height:18px;background:#e6efff;border:2px solid #2f5fd0}
+.pg{border-collapse:collapse;background:#fff;color:#14233a;font-size:15px}
+.pg td,.pg th{border:2px solid #4b78d0;padding:6px 10px;text-align:start}
+.pg th{background:#dfe8ff}
+.ci{display:inline-block;width:20px;height:20px;border-radius:50%;background:#b9a9ee;border:2px solid #6a55c0;margin-inline-end:4px;vertical-align:middle}
+.tk{display:inline-block;width:40px;height:20px;border-radius:4px;background:#ffd257;border:2px solid #c99512;margin-inline-end:3px;vertical-align:middle;font:700 8px/16px Nunito;color:#8a5a00;text-align:center}
+.tk.s{width:20px}
+</style>
+<section id="play" class="hide">
+  <div class="wrap">
+    <div class="top">
+      <button class="back" id="back">← Games</button>
+      <h2 id="gname"></h2>
+      <div class="score" id="score">★ 0</div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="stage">
+      <div class="qc" id="qc"></div>
+      <div class="bd">
+        <style>
+        .bh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+        .bh h3{margin:0;font-size:21px;flex:1;min-width:140px}
+        .pen{width:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #c9d6ea}
+        .pen.on{box-shadow:0 0 0 3px var(--ink)}
+        .tool{background:var(--soft);color:var(--ink);padding:0 12px;font-weight:600}
+        .tool.on{background:var(--ink);color:#fff}
+        #cv{width:100%;height:340px;border-radius:16px;border:3px solid #c9d6ea;touch-action:none;display:block;background:#fff linear-gradient(#e9eef7 1px,transparent 1px) 0 0/100% 32px;cursor:crosshair}
+        #note{width:100%;margin-top:10px;font:600 17px Nunito;border:3px solid #c9d6ea;border-radius:14px;padding:10px;min-height:84px;color:var(--ink);background:#fff;resize:vertical}
+        .nl{font-weight:800;margin:12px 0 0;display:block}
+        </style>
+        <div class="bh">
+          <h3>My working board</h3>
+          <button class="pen on" data-c="#14233a" style="background:#14233a" aria-label="Black pen"></button>
+          <button class="pen" data-c="#1166c4" style="background:#1166c4" aria-label="Blue pen"></button>
+          <button class="pen" data-c="#e0362a" style="background:#e0362a" aria-label="Red pen"></button>
+          <button class="pen" data-c="#1f9a52" style="background:#1f9a52" aria-label="Green pen"></button>
+          <button class="tool" id="eraser">Eraser</button>
+          <button class="tool" id="clear">Clear</button>
+        </div>
+        <canvas id="cv"></canvas>
+        <label class="nl" for="note">Explain how you solved it</label>
+        <textarea id="note" placeholder="First I… then I…"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#end{position:fixed;inset:0;background:rgba(6,26,49,.75);display:grid;place-items:center;padding:16px;z-index:9}
+.eb{background:var(--paper);color:var(--ink);border-radius:28px;padding:28px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 0 var(--deep)}
+.eb h2{font-size:40px;margin:0;line-height:1.05}
+.stars{font-size:48px;color:var(--sun);letter-spacing:6px;margin:10px 0;-webkit-text-stroke:2px #c99512}
+.eb p{font-size:20px;font-weight:700;margin:6px 0 18px}
+.eb .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.eb .row button{padding:0 20px;font-weight:600}
+.cf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.6s linear forwards;z-index:10}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<div id="end" class="hide">
+  <div class="eb">
+    <h2 id="et">Great job!</h2>
+    <div class="stars" id="es"></div>
+    <p id="ep"></p>
+    <div class="row">
+      <button id="again" style="background:var(--sun);color:var(--ink)">Play again</button>
+      <button id="review" style="background:var(--soft);color:var(--ink)">Review answers</button>
+      <button id="tohome" style="background:var(--ink);color:#fff">All games</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+/* ---------- pictures (never show the answer) ---------- */
+const grid=(r,c)=>{const u=40;let s='';for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+=`<rect x="${4+j*u}" y="${4+i*u}" width="${u}" height="${u}" fill="#e6efff" stroke="#2f5fd0" stroke-width="2"/>`;return `<div><svg viewBox="0 0 ${c*u+8} ${r*u+8}" width="${c*u+8}">${s}</svg><p class="key"><span class="sq"></span> = 1 square centimeter</p></div>`};
+const rect=(w,h,top,left,mid='')=>{const k=Math.min(220/w,140/h),W=w*k,H=h*k;const col=t=>t.includes('?')?'#e0362a':'#14233a';
+ return `<svg viewBox="0 0 ${W+90} ${H+50}" width="${W+90}"><rect x="70" y="34" width="${W}" height="${H}" fill="#e6efff" stroke="#2f5fd0" stroke-width="3"/><text x="${70+W/2}" y="24" text-anchor="middle" font="" font-family="Fredoka" font-weight="700" font-size="18" fill="${col(top)}">${top}</text><text x="62" y="${34+H/2+6}" text-anchor="end" font-family="Fredoka" font-weight="700" font-size="18" fill="${col(left)}">${left}</text><text x="${70+W/2}" y="${34+H/2+5}" text-anchor="middle" font-style="italic" font-size="15" fill="#7a8aa5">${mid}</text></svg>`};
+const split=(r,a,b)=>{const u=22,c=a+b,x0=40,y0=46;let s='';for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+=`<rect x="${x0+j*u}" y="${y0+i*u}" width="${u}" height="${u}" fill="${j<a?'#d8f3e2':'#e6efff'}" stroke="#9fb6d8"/>`;
+ const W=c*u,H=r*u;return `<svg viewBox="0 0 ${W+60} ${H+60}" width="${W+60}">${s}<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="none" stroke="#1f9a52" stroke-width="3"/><line x1="${x0+a*u}" y1="${y0}" x2="${x0+a*u}" y2="${y0+H}" stroke="#1f9a52" stroke-width="3"/>
+ <text x="${x0+a*u/2}" y="${y0-10}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="17" fill="#14233a">${a}</text><text x="${x0+a*u+b*u/2}" y="${y0-10}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="17" fill="#14233a">${b}</text><text x="${x0+W/2}" y="18" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="17" fill="#14233a">${c}</text>
+ <text x="${x0-10}" y="${y0+H/2+6}" text-anchor="end" font-family="Fredoka" font-weight="700" font-size="17" fill="#14233a">${r}</text></svg>`};
+const tri=(p,a,b)=>`<svg viewBox="0 0 220 170" width="220"><polygon points="110,14 20,156 200,156" fill="#fff1c9" stroke="#e0a400" stroke-width="4" stroke-linejoin="round"/><text x="110" y="62" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="28" fill="#e0362a">${p}</text><text x="60" y="142" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="26" fill="#1166c4">${a}</text><text x="160" y="142" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="26" fill="#1166c4">${b}</text><text x="110" y="142" text-anchor="middle" font-size="22" fill="#7a5a00">×</text></svg>`;
+const groups=(n,lab)=>{let s='';for(let i=0;i<n;i++){const x=10+i*62;s+=`<path d="M${x} 40 h50 l-7 34 h-36z" fill="#d79a52" stroke="#8a5a20" stroke-width="2"/><path d="M${x+8} 40 q17 -26 34 0" fill="none" stroke="#8a5a20" stroke-width="3"/><text x="${x+25}" y="96" text-anchor="middle" font-size="13" font-family="Nunito" font-weight="700" fill="#4a5b75">${lab} ${i+1}</text>`}return `<svg viewBox="0 0 ${n*62+14} 104" width="${n*62+14}">${s}</svg>`};
+const kids=n=>{let s='';for(let i=0;i<n;i++){const x=20+i*40;s+=`<circle cx="${x}" cy="40" r="11" fill="#ffcf9e" stroke="#a36a2f" stroke-width="2"/><path d="M${x-13} 78 q13 -36 26 0z" fill="${['#ff5a4e','#1166c4','#2fb565'][i%3]}"/><line x1="${x+10}" y1="34" x2="${x+16}" y2="8" stroke="#7a8aa5"/><ellipse cx="${x+16}" cy="6" rx="6" ry="7" fill="${['#ffc83d','#b9a9ee','#ff8fb1'][i%3]}"/>`}return `<svg viewBox="0 0 ${n*40+10} 88" width="${n*40+10}">${s}</svg>`};
+const vbar=(title,d,max)=>{const x0=46,y0=24,h=150,k=h/max;let s='';
+ for(let v=0;v<=max;v+=2){const y=y0+h-v*k;s+=`<line x1="${x0}" x2="300" y1="${y}" y2="${y}" stroke="#dde4f0"/><text x="${x0-8}" y="${y+5}" text-anchor="end" font-size="13" fill="#4a5b75">${v}</text>`}
+ d.forEach(([n,v,c],i)=>{const x=x0+22+i*82;s+=`<rect x="${x}" y="${y0+h-v*k}" width="54" height="${v*k}" fill="${c}" stroke="#14233a"/><text x="${x+27}" y="${y0+h+20}" text-anchor="middle" font-size="14" font-weight="700" fill="#14233a">${n}</text>`});
+ return `<svg viewBox="0 0 310 214" width="310"><text x="175" y="14" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="16" fill="#14233a">${title}</text>${s}<line x1="${x0}" x2="${x0}" y1="${y0}" y2="${y0+h}" stroke="#14233a"/><line x1="${x0}" x2="300" y1="${y0+h}" y2="${y0+h}" stroke="#14233a"/></svg>`};
+const STK=[['Stars',12,'#f0b400'],['Hearts',8,'#e85a9b'],['Moons',4,'#5b8de0']];
+const stickBar=()=>vbar("Sara's Stickers",STK,12);
+const stickPic=()=>`<div><p class="key" style="margin:0 0 6px;font-family:Fredoka;font-size:16px">Sara's Stickers</p><table class="pg"><tr><th>Sticker</th><th>Number of stickers</th></tr>${STK.map(([n,v])=>`<tr><td>${n}</td><td>${'<span class="ci"></span>'.repeat(v/2)}</td></tr>`).join('')}</table><p class="key">Each <span class="ci"></span> = 2 stickers</p></div>`;
+const ice=()=>{const d=[['Vanilla',6,'#f6e7b4'],['Chocolate',14,'#7a4a2a'],['Strawberry',10,'#f58fb0'],['Mango',8,'#f5a623'],['Mint',4,'#7fd6b0']],x0=90,k=14.5;let s='';
+ for(let v=0;v<=16;v+=2){const x=x0+v*k;s+=`<line x1="${x}" x2="${x}" y1="24" y2="184" stroke="#dde4f0"/><text x="${x}" y="200" text-anchor="middle" font-size="12" fill="#4a5b75">${v}</text>`}
+ d.forEach(([n,v,c],i)=>{const y=32+i*31;s+=`<text x="${x0-8}" y="${y+16}" text-anchor="end" font-size="13" font-weight="700" fill="#14233a">${n}</text><rect x="${x0}" y="${y}" width="${v*k}" height="22" fill="${c}" stroke="#14233a"/>`});
+ return `<svg viewBox="0 0 340 222" width="340"><text x="205" y="14" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="16" fill="#14233a">Ice Cream Sold</text>${s}<line x1="${x0}" x2="${x0}" y1="24" y2="186" stroke="#14233a"/><text x="205" y="218" text-anchor="middle" font-size="12" fill="#4a5b75">Number of cups</text></svg>`};
+const books=()=>`<div><p class="key" style="margin:0 0 6px;font-family:Fredoka;font-size:16px">Books Borrowed from the Library</p><table class="pg"><tr><th>Day</th><th>Number of books</th></tr>${[[3,1],[5,0],[4,1],[6,0],[2,1],[4,0]].map(([b,s],i)=>`<tr><td>Day ${i+1}</td><td>${'<span class="tk">BOOK</span>'.repeat(b)}${'<span class="tk s"></span>'.repeat(s)}</td></tr>`).join('')}</table><p class="key"><span class="tk">BOOK</span> = 20 books &nbsp; <span class="tk s"></span> = 10 books</p></div>`;
+const barModel=()=>`<div style="width:min(100%,360px);color:#14233a;font-weight:800;text-align:center"><div style="border:3px solid #1166c4;border-radius:8px;padding:8px;background:#e6efff">42 flowers</div><div style="display:flex;gap:4px;margin-top:6px">${'<div style="flex:1;border:3px solid #ff5a4e;border-radius:8px;padding:6px 0;background:#ffe9e6">6</div>'.repeat(3)}<div style="flex:3;border:3px dashed #9fb6d8;border-radius:8px;padding:6px 0">…</div></div><div style="margin-top:6px;color:#4a5b75;font-size:14px">6 flowers in each pot</div></div>`;
+
+/* ---------- questions ---------- */
+const TP={4:['Topic 4 · Division','#ff5a4e'],5:['Topic 5 · Strategies','#e07a00'],6:['Topic 6 · Area','#1f9a52'],7:['Topic 7 · Graphs','#8c5bd0'],M:['Mixed problems','#1166c4']};
+const Q={
+ d1:{tp:4,t:'n',q:'32 ÷ 8 = ?',a:4,s:['Division is the opposite of multiplication.','Think: 8 × ? = 32','Skip count by 8: 8, 16, 24, 32 → 4 jumps.','So 32 ÷ 8 = 4']},
+ d2:{tp:4,t:'n',q:'54 ÷ 9 = ?',a:6,s:['Think: 9 × ? = 54','9 × 6 = 54','So 54 ÷ 9 = 6']},
+ d3:{tp:4,t:'m',q:'49 ÷ 7 = ?',o:['6','7','8'],a:'7',s:['Think: 7 × ? = 49','7 × 7 = 49','So 49 ÷ 7 = 7']},
+ ff1:{tp:4,t:'m',q:'Fact family for 7 × 8 = 56. Which fact does NOT belong?',v:tri(56,7,8),o:['8 × 7 = 56','56 ÷ 7 = 8','56 ÷ 8 = 7','56 ÷ 4 = 14'],a:'56 ÷ 4 = 14',s:['A fact family uses the SAME 3 numbers: 7, 8 and 56.','The family: 7 × 8 = 56, 8 × 7 = 56, 56 ÷ 7 = 8, 56 ÷ 8 = 7','56 ÷ 4 = 14 uses 4 and 14, so it does not belong.']},
+ ff2:{tp:4,t:'n',q:'Fact family for 3 × 6 = 18. Complete: 18 ÷ 6 = ?',v:tri(18,3,6),a:3,s:['The family uses 3, 6 and 18.','3 × 6 = 18, so 18 ÷ 6 = 3','The other facts: 6 × 3 = 18 and 18 ÷ 3 = 6']},
+ ev:{tp:4,t:'m',q:'6 × 5 = 30. Is the product even or odd?',o:['Even','Odd'],a:'Even',s:['Look at the factors: 6 is even, 5 is odd.','If at least ONE factor is even, the product is even.','30 ends in 0, so 30 is even.']},
+ od:{tp:4,t:'m',q:'7 × 3 = 21. Is the product even or odd?',o:['Even','Odd'],a:'Odd',s:['Look at the factors: 7 is odd and 3 is odd.','odd × odd = odd','21 ends in 1, so it is odd.']},
+ rel:{tp:4,t:'n',q:'Use a related multiplication fact: 42 ÷ 6 = ?',sub:'Hint: 6 × ___ = 42',a:7,s:['Find the missing factor: 6 × ? = 42','6 × 7 = 42','So 42 ÷ 6 = 7']},
+ bal:{tp:4,t:'n',q:'48 balloons are shared equally among 6 children. How many balloons does each child get?',v:kids(6),unit:'balloons',a:8,s:['"Shared equally" → division.','48 ÷ 6 = ?','6 × 8 = 48','Each child gets 8 balloons.']},
+ k1:{tp:5,t:'n',q:'5 × 6 = 30. Use this known fact: 6 × 6 = ?',a:36,s:['6 × 6 is ONE more group of 6 than 5 × 6.','30 + 6 = 36','So 6 × 6 = 36']},
+ k2:{tp:5,t:'n',q:'4 × 9 = 36. Use this known fact: 5 × 9 = ?',a:45,s:['5 × 9 is ONE more group of 9 than 4 × 9.','36 + 9 = 45','So 5 × 9 = 45']},
+ opS:{tp:5,t:'m',q:'63 pencils are put equally into 7 boxes. Which operation?',o:['Addition','Multiplication','Division'],a:'Division',s:['We know the total (63) and the number of groups (7).','"Put equally" means we split the total into equal groups.','That is division: 63 ÷ 7 = 9']},
+ opC:{tp:5,t:'m',q:'There are 6 shelves with 8 books on each shelf. Which operation?',o:['Addition','Multiplication','Division'],a:'Multiplication',s:['We have equal groups: 6 shelves, 8 on each.','We want the total → multiplication.','6 × 8 = 48 books']},
+ opM:{tp:5,t:'m',q:'32 eggs are placed equally in 4 nests. Which operation?',o:['Addition','Multiplication','Division'],a:'Division',s:['We know the total (32) and the number of groups (4).','"Placed equally" → split into equal groups.','That is division: 32 ÷ 4 = 8']},
+ brk:{tp:5,t:'n',q:'Break apart: 6 × 7 = (6 × 5) + (6 × ?)',a:2,s:['Break 7 into 5 + 2.','6 × 7 = (6 × 5) + (6 × 2)','= 30 + 12','= 42']},
+ brk2:{tp:5,t:'n',q:'Break apart: 9 × 8 = (9 × 5) + (9 × 3) = 45 + 27 = ?',a:72,s:['8 is broken into 5 + 3.','9 × 5 = 45 and 9 × 3 = 27','45 + 27 = 72']},
+ ag:{tp:6,t:'n',q:'Find the area of the shape.',v:grid(3,4),unit:'sq cm',a:12,s:['Area = how many unit squares cover the shape.','There are 3 rows with 4 squares in each row.','3 × 4 = 12 square centimeters']},
+ ar:{tp:6,t:'n',q:'Find the area of the rectangle.',v:rect(8,4,'8 ft','4 ft'),unit:'sq ft',a:32,s:['Area = length × width','8 × 4 = 32','Area = 32 square feet']},
+ as:{tp:6,t:'n',q:'Find the area of the square.',v:rect(6,6,'6 cm','','square'),unit:'sq cm',a:36,s:['All sides of a square are equal, so every side is 6 cm.','Area = 6 × 6','= 36 square centimeters']},
+ m1:{tp:6,t:'n',q:'The area is 40 square meters. What is the missing side?',v:rect(8,5,'8 m','? m'),unit:'m',a:5,s:['Area = side × side, so 8 × ? = 40','Use division: 40 ÷ 8 = ?','8 × 5 = 40, so the missing side is 5 m']},
+ m2:{tp:6,t:'n',q:'This square has an area of 64 square inches. What is the missing side?',v:rect(8,8,'? in.','8 in.'),unit:'in.',a:8,s:['All sides of a square are equal.','8 × ? = 64','8 × 8 = 64, so the missing side is 8 in.']},
+ sp:{tp:6,t:'n',q:'Find the total area: 4 × 7 = (4 × 3) + (4 × 4) = ?',v:split(4,3,4),unit:'square units',a:28,s:['The rectangle is split into two parts: 4 × 3 and 4 × 4.','4 × 3 = 12 and 4 × 4 = 16','12 + 16 = 28 square units']},
+ cb:{tp:7,t:'m',q:'Look at the bar graph. Which sticker does Sara have the MOST of?',v:stickBar(),o:['Stars','Hearts','Moons'],a:'Stars',s:['Find the tallest bar.','The Stars bar reaches 12.','Sara has the most stars: 12 stars.']},
+ cp:{tp:7,t:'n',q:'Look at the picture graph. How many hearts does Sara have?',v:stickPic(),unit:'hearts',a:8,s:['Read the key: each circle = 2 stickers.','The Hearts row has 4 circles.','Skip count by 2: 2, 4, 6, 8 → 8 hearts']},
+ cm:{tp:7,t:'n',q:'How many MORE stars than moons does Sara have?',v:stickBar(),a:8,s:['Stars = 12, Moons = 4','"How many more" → subtract.','12 − 4 = 8 more stars']},
+ jm:{tp:7,t:'m',q:'Which ice cream flavor is the MOST popular?',v:ice(),o:['Strawberry','Chocolate','Vanilla','Mango'],a:'Chocolate',s:['The most popular flavor has the longest bar.','Chocolate reaches 14 cups.','Chocolate is the most popular.']},
+ jg:{tp:7,t:'n',q:'How many cups of mango ice cream were sold?',v:ice(),unit:'cups',a:8,s:['Find the Mango bar.','Follow the end of the bar down to the numbers.','It ends at 8 → 8 cups']},
+ t14:{tp:7,t:'n',q:'How many books were borrowed on Days 2 and 5 altogether?',v:books(),unit:'books',a:150,s:['Key: big book = 20, small square = 10','Day 2: 5 big → 5 × 20 = 100','Day 5: 2 big + 1 small → 40 + 10 = 50','"Altogether" → add: 100 + 50 = 150']},
+ z:{tp:'M',t:'m',q:'0 ÷ 5 = ?',o:['0','5','50'],a:'0',s:['0 shared into 5 groups → each group gets nothing.','Zero divided by any number is 0.','0 ÷ 5 = 0']},
+ pen:{tp:'M',t:'m',q:'Lina wants to buy 8 notebooks. Each notebook costs 5 riyals. How much will the 8 notebooks cost?',o:['40 riyals','13 riyals','35 riyals'],a:'40 riyals',s:['8 equal groups of 5 riyals → multiply.','8 × 5 = 40','The notebooks cost 40 riyals.']},
+ cow:{tp:'M',t:'n',q:'A gardener has 42 flowers. She puts 6 flowers in each pot. How many pots does she need?',v:barModel(),unit:'pots',a:7,s:['Total = 42, each pot = 6 → division.','42 ÷ 6 = ?','6 × 7 = 42','She needs 7 pots.']},
+};
+const pick=ks=>ks.map(k=>Q[k]);
+const G=[
+{name:'Revision Round 1',c:'#ff5a4e',bg:'#ffe3df',qs:pick(['d1','k1','ag','cb','ev','opS','m1','ff1','cp','pen'])},
+{name:'Revision Round 2',c:'#1f9a52',bg:'#dbf5e5',qs:pick(['d2','k2','ar','cm','od','opC','m2','ff2','jm','z'])},
+{name:'Revision Round 3',c:'#8c5bd0',bg:'#ece3fb',qs:pick(['d3','brk','as','jg','rel','opM','sp','bal','t14','cow'])}];
+
+const badge=(x,y,c,inner)=>`<circle cx="${x}" cy="${y}" r="30" fill="${c}"/>${inner}`;
+const sym={d:(x,y)=>`<text x="${x}" y="${y+12}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="36" fill="#fff">÷</text>`,
+ m:(x,y)=>`<text x="${x}" y="${y+12}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="34" fill="#fff">×</text>`,
+ a:(x,y)=>[0,1].map(i=>[0,1].map(j=>`<rect x="${x-15+j*15}" y="${y-15+i*15}" width="14" height="14" fill="#fff"/>`).join('')).join(''),
+ g:(x,y)=>`<rect x="${x-15}" y="${y}" width="8" height="12" fill="#fff"/><rect x="${x-4}" y="${y-14}" width="8" height="26" fill="#fff"/><rect x="${x+7}" y="${y-6}" width="8" height="18" fill="#fff"/>`};
+const art=k=>{const pos=[[60,45],[200,45],[60,115],[200,115]];const cols=['#ff5a4e','#e07a00','#1f9a52','#8c5bd0'];const ord=[['d','m','a','g'],['a','d','g','m'],['g','a','m','d']][k];
+ return `<svg viewBox="0 0 260 160" width="250">${pos.map(([x,y],i)=>badge(x,y,cols['dmag'.indexOf(ord[i])],sym[ord[i]](x,y))).join('')}<circle cx="130" cy="80" r="40" fill="#fff" stroke="${G[k].c}" stroke-width="6"/><text x="130" y="96" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="46" fill="${G[k].c}">${k+1}</text></svg>`};
+
+/* ---------- state ---------- */
+let g=0,i=0,R=[],boards=[],notes=[];
+let best={};try{best=JSON.parse(localStorage.getItem('g3rev-best')||'{}')}catch(e){}
+const reset=()=>{R=G[g].qs.map(()=>({done:false,first:null,tries:0,pick:null,ex:false}));boards=[];notes=[]};
+
+/* ---------- sound ---------- */
+let ac;const tone=(f,d,t='sine',w=0)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.type=t;o.frequency.value=f;v.gain.setValueAtTime(.15,ac.currentTime+w);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+w+d);o.connect(v).connect(ac.destination);o.start(ac.currentTime+w);o.stop(ac.currentTime+w+d)}catch(e){}};
+const yay=()=>{tone(523,.15,'triangle');tone(659,.15,'triangle',.12);tone(784,.25,'triangle',.24)};
+const nope=()=>{tone(220,.25,'square')};
+
+/* ---------- home ---------- */
+const home=()=>{$('#cards').innerHTML=G.map((x,k)=>`<button class="card" data-g="${k}"><div class="art" style="background:${x.bg}">${art(k)}</div><h2 style="color:${x.c}">${x.name}</h2><p class="tp">Mixed review: division, strategies, area, graphs and word problems · 10 questions</p><div class="go"><span class="best">${best[k]!=null?'Best: ★ '+best[k]+' / 10':'Not played yet'}</span><b>Play</b></div></button>`).join('');
+ $('#home').classList.remove('hide');$('#play').classList.add('hide');$('#end').classList.add('hide');scrollTo(0,0)};
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;g=+b.dataset.g;i=0;reset();start()});
+const start=()=>{$('#home').classList.add('hide');$('#play').classList.remove('hide');$('#gname').textContent=G[g].name;$('#gname').style.color='#fff';show();fit()};
+
+/* ---------- question ---------- */
+const score=()=>R.filter(r=>r.first===true).length;
+const show=()=>{const x=G[g],q=x.qs[i],r=R[i];
+ $('#score').textContent='★ '+score();
+ $('#dots').innerHTML=R.map((r,k)=>`<button data-k="${k}" class="${k===i?'cur ':''}${r.done?(r.first?'ok':'no'):''}" aria-label="Question ${k+1}">${k+1}</button>`).join('');
+ let ans;
+ if(q.t==='n')ans=`<div class="ans"><input id="inp" inputmode="numeric" autocomplete="off" aria-label="Your answer" value="${r.done?q.a:''}" ${r.done?'disabled':''}>${q.unit?`<span class="unit">${q.unit}</span>`:''}<button class="check" id="chk" ${r.done?'disabled':''}>Check</button></div>`;
+ else ans=`<div class="opts">${q.o.map(o=>`<button class="opt ${r.done&&o===q.a?'right':''}" data-o="${o}">${o}</button>`).join('')}</div>`;
+ $('#qc').innerHTML=`<span class="tag" style="background:${TP[q.tp][1]}">${TP[q.tp][0]}</span><span class="qn">Question ${i+1} of 10</span>
+ <div class="qt">${q.q}</div>${q.v?`<div class="vis">${q.v}</div>`:''}${q.sub?`<p class="sub">${q.sub}</p>`:''}${ans}
+ <div class="fb ${r.done?'good':''}" id="fb">${r.done?'Correct answer: '+q.a+(q.unit?' '+q.unit:''):''}</div>
+ <div class="acts"><button class="ex" id="ex">${r.ex?'Hide steps':'Explain'}</button><span class="sp"></span><button class="nv" id="prev" ${i===0?'disabled':''}>← Back</button><button class="nv" id="next">${i===9?'Finish':'Next →'}</button></div>
+ <div id="expl"></div>`;
+ if(r.ex)explain(false);
+ const inp=$('#inp');if(inp&&!r.done)inp.focus({preventScroll:true});
+ $('#note').value=notes[i]||'';loadBoard()};
+
+const explain=tog=>{const r=R[i];if(tog)r.ex=!r.ex;const q=G[g].qs[i];
+ $('#expl').innerHTML=r.ex?`<div class="expl"><h3>Let's solve it step by step</h3><ol>${q.s.map((s,k)=>`<li style="animation-delay:${k*.35}s">${s}</li>`).join('')}</ol></div>`:'';
+ $('#ex').textContent=r.ex?'Hide steps':'Explain'};
+
+const praise=['Super!','Math star!','Brilliant!','You got it!','Awesome!','Great thinking!'];
+const answer=val=>{const q=G[g].qs[i],r=R[i];if(r.done)return;r.tries++;
+ const ok=q.t==='n'?(parseInt(String(val).trim(),10)===q.a):val===q.a;const fb=$('#fb');
+ if(ok){r.done=true;if(r.first===null)r.first=true;yay();fb.className='fb good';fb.textContent=praise[Math.floor(Math.random()*praise.length)]+' '+(r.first?'+1 ★':'');
+  $('#score').textContent='★ '+score();$('#score').classList.remove('pop');void $('#score').offsetWidth;$('#score').classList.add('pop');
+  if(q.t==='n'){$('#inp').disabled=true;$('#chk').disabled=true}
+  document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.o===q.a)b.className='opt right'});
+  $('#dots').querySelector(`[data-k="${i}"]`).classList.add('ok')}
+ else{r.first=false;nope();const box=q.t==='n'?$('#inp'):$(`.opt[data-o="${CSS.escape(val)}"]`);if(box){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');if(q.t==='m')box.classList.add('wrong')}
+  fb.className='fb bad';
+  if(r.tries>=2){r.done=true;r.ex=true;explain(false);fb.textContent='The answer is '+q.a+(q.unit?' '+q.unit:'')+'. Read the steps!';
+   if(q.t==='n'){$('#inp').value=q.a;$('#inp').disabled=true;$('#chk').disabled=true}
+   document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.o===q.a)b.className='opt right'});
+   $('#dots').querySelector(`[data-k="${i}"]`).classList.add('no')}
+  else{fb.textContent='Not yet — try again! Use the board to work it out.';if(q.t==='n'){$('#inp').select()}}}};
+
+$('#qc').addEventListener('click',e=>{const t=e.target;
+ if(t.closest('.opt'))answer(t.closest('.opt').dataset.o);
+ else if(t.id==='chk')answer($('#inp').value);
+ else if(t.id==='ex')explain(true);
+ else if(t.id==='prev'&&i>0){save();i--;show()}
+ else if(t.id==='next'){save();if(i<9){i++;show();scrollTo({top:0,behavior:'smooth'})}else finish()}});
+$('#qc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='inp')answer(e.target.value)});
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;save();i=+b.dataset.k;show()});
+$('#back').addEventListener('click',()=>{save();home()});
+$('#note').addEventListener('input',e=>{notes[i]=e.target.value});
+
+/* ---------- end ---------- */
+const finish=()=>{const s=score();best[g]=Math.max(best[g]||0,s);try{localStorage.setItem('g3rev-best',JSON.stringify(best))}catch(e){}
+ const st=s>=9?3:s>=6?2:s>=3?1:0;$('#es').textContent='★'.repeat(st)+'☆'.repeat(3-st);
+ $('#et').textContent=s>=9?'Math champion!':s>=6?'Great job!':'Good try!';
+ $('#ep').textContent=`You got ${s} of 10 right on the first try.`;$('#end').classList.remove('hide');
+ if(s>=6){yay();for(let k=0;k<40;k++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=['#ffc83d','#ff5a4e','#2fb565','#1166c4','#8c5bd0'][k%5];d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}}};
+$('#again').addEventListener('click',()=>{$('#end').classList.add('hide');i=0;reset();show()});
+$('#review').addEventListener('click',()=>{$('#end').classList.add('hide');i=0;show()});
+$('#tohome').addEventListener('click',home);
+
+/* ---------- board ---------- */
+const cv=$('#cv'),cx=cv.getContext('2d');let color='#14233a',erase=false,down=false;
+const fit=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);loadBoard()};
+const save=()=>{if(cv.width)boards[i]=cv.toDataURL()};
+const loadBoard=()=>{const r=cv.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height);const u=boards[i];if(u){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,r.width,r.height);im.src=u}};
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);const[x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);stroke()});
+cv.addEventListener('pointermove',e=>{if(!down)return;const[x,y]=pos(e);cx.lineTo(x,y);stroke()});
+const up=()=>{if(down){down=false;save()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+function stroke(){cx.lineCap=cx.lineJoin='round';cx.globalCompositeOperation=erase?'destination-out':'source-over';cx.lineWidth=erase?24:4;cx.strokeStyle=color;cx.stroke()}
+document.querySelectorAll('.pen').forEach(b=>b.addEventListener('click',()=>{color=b.dataset.c;erase=false;document.querySelectorAll('.pen').forEach(p=>p.classList.toggle('on',p===b));$('#eraser').classList.remove('on')}));
+$('#eraser').addEventListener('click',()=>{erase=!erase;$('#eraser').classList.toggle('on',erase)});
+$('#clear').addEventListener('click',()=>{const r=cv.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height);boards[i]=null});
+const ro=new ResizeObserver(()=>{save();fit()});ro.observe(cv);
+
+home();
+}
+</script>
+</body>
+</html>

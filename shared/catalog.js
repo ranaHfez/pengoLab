@@ -825,6 +825,12 @@ window.CATALOG = {
    "skill": "Mixed practice: Topics 4 to 7 revision",
    "href": "games/grade-1-final-revision-games.html",
    "added": "2026-12-16"
+  },
+  {
+   "title": "Grade 3 Final Revision Games",
+   "skill": "Mixed practice: Topics 4 to 7 revision",
+   "href": "games/grade-3-final-revision-games.html",
+   "added": "2026-12-16"
   }
  ],
  "tools": [
